@@ -15,7 +15,7 @@
 <div class="layout">
 <aside class="toc" aria-label="Contents">
   <div id="tocmark"></div>
-  <span class="ver" id="ver">Brand Book 2.0</span>
+  <span class="ver" id="ver">Brand Book 2.0</span><a href="edition.html" style="font:500 12px var(--ef-font-family-mono);color:#2E5E8E;margin-bottom:14px;display:block">Print edition RC3 →</a>
   <nav id="toc"></nav>
   <div class="tools"><a href="../editor/index.html">Card editor →</a><a href="../gallery/index.html">Application gallery →</a><a href="../viz/index.html">Visualization gallery →</a><a href="../dist/ef-tokens.json">Design tokens (JSON) →</a><a href="../characters/catalog.json">Character catalog →</a></div>
 </aside>
@@ -170,7 +170,7 @@
   <header><div><span class="no">08</span><h2>Illustration system</h2></div><p>The cat is an independent communication element plugged into the existing design. ChatGPT creates every character; Claude composes them, and never draws, generates or sources other cats.</p></header>
   <div class="g2">
     <div><h3 class="sub" style="margin-top:0">Style lock</h3>
-      <table class="tb"><tr><td>Line</td><td>Thick graphite outline #111111, uniform weight</td></tr><tr><td>Fill</td><td>Flat: Acid Lime, Hot Pink or Electric Cyan only</td></tr><tr><td>Face</td><td>Deadpan, half-closed eyes; never cute or angry</td></tr><tr><td>Props</td><td>Off White, Graphite or EF Blue; simple shapes</td></tr><tr><td>Never</td><td>Text inside the art, gradients, shading, realism, logos</td></tr><tr><td>File</td><td>Transparent PNG ≥ 2048 px, no background</td></tr></table></div>
+      <table class="tb"><tr><td>Line</td><td>Thick graphite outline #111111, uniform weight</td></tr><tr><td>Fill</td><td>Flat: any of the six expressive colours; fill differs from the ground by ΔE ≥ 60</td></tr><tr><td>Expression</td><td>The full range drawn in the approved library, including irritation and anger</td></tr><tr><td>Props</td><td>Off White, Graphite or EF Blue; simple shapes</td></tr><tr><td>Never</td><td>Text inside the art, gradients, shading, realism, logos</td></tr><tr><td>File</td><td>Transparent PNG ≥ 2048 px, no background</td></tr></table></div>
     <div><h3 class="sub" style="margin-top:0">Anchors</h3><div class="g3" id="anchors"></div>
       <p class="t" style="margin-top:14px"><b>Floor</b>: stands on the bottom margin. <b>Bleed</b>: cut by the bottom edge, as in Perceptio. <b>Free</b>: in motion, with its own shadow.</p></div>
   </div>
@@ -185,7 +185,7 @@
   <h3 class="sub">Selection by meaning</h3>
   <div class="g2"><div><p class="t">The generator reads the headline and the concept label, scores every eligible character (concept +10, approved headline +6, related concept +4, semantic tag in English or Russian +3, partial tag +1, recently used −3) and picks the best at score ≥ 6. Ground compatibility, approval state and Research mode are hard filters.</p><p class="t">If nothing qualifies, it writes an asset request for ChatGPT instead of picking at random.</p></div>
   <pre class="spec" id="req"></pre></div>
-  <div class="note warn" style="margin-top:28px"><b>Open point.</b> Card 11 uses the label “Alternativa”, which is not a term of EF_GLOSSARY.json. The Production Standard (3.2) does not allow new Latin terms without your decision. Options: approve the term, or relabel the card with a canonical concept.</div>
+  <div class="note warn" style="margin-top:28px"><b>Resolved (RC3).</b> “Alternativa” is not part of the EF canon. “What else?” stays a communication headline with no Latin label; the production gate rejects the term.</div>
 </section>
 
 <!-- 10 -->

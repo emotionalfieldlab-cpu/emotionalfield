@@ -452,7 +452,7 @@
  {
   "name": "sq_11_en_paper",
   "headline": "What else?",
-  "label": "Alternativa",
+  "label": "",
   "ground": "paper",
   "format": "gumroad-thumb",
   "character": "EF-CHR-S01-11",
@@ -461,7 +461,7 @@
  {
   "name": "sq_11_en_pink",
   "headline": "What else?",
-  "label": "Alternativa",
+  "label": "",
   "ground": "pink",
   "format": "gumroad-thumb",
   "character": "EF-CHR-S01-11",
@@ -470,7 +470,7 @@
  {
   "name": "sq_11_en_violet",
   "headline": "What else?",
-  "label": "Alternativa",
+  "label": "",
   "ground": "violet",
   "format": "gumroad-thumb",
   "character": "EF-CHR-S01-11",
@@ -479,7 +479,7 @@
  {
   "name": "sq_11_ru_paper",
   "headline": "Что ещё?",
-  "label": "Alternativa",
+  "label": "",
   "ground": "paper",
   "format": "gumroad-thumb",
   "character": "EF-CHR-S01-11",
@@ -488,7 +488,7 @@
  {
   "name": "sq_11_ru_pink",
   "headline": "Что ещё?",
-  "label": "Alternativa",
+  "label": "",
   "ground": "pink",
   "format": "gumroad-thumb",
   "character": "EF-CHR-S01-11",
@@ -829,9 +829,59 @@
   "group": "neg"
  },
  {
-  "name": "neg_noncanonical_label",
+  "name": "neg_rejected_term",
   "headline": "What|else?",
   "label": "Alternativa",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-11",
+  "expect": "error",
+  "group": "neg"
+ },
+ {
+  "name": "neg_rejected_term_in_copy",
+  "headline": "Alternativa",
+  "label": "",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-11",
+  "expect": "error",
+  "group": "neg"
+ },
+ {
+  "name": "neg_unknown_id",
+  "headline": "Find|a way.",
+  "label": "Via minima",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S09-99",
+  "expect": "error",
+  "group": "neg"
+ },
+ {
+  "name": "neg_unknown_mode",
+  "headline": "Find|a way.",
+  "label": "Via minima",
+  "ground": "ink",
+  "format": "square",
+  "mode": "advert",
+  "expect": "error",
+  "group": "neg"
+ },
+ {
+  "name": "neg_ground_mode",
+  "headline": "EF Foundations",
+  "label": "",
+  "ground": "lime",
+  "format": "square",
+  "mode": "research",
+  "expect": "error",
+  "group": "neg"
+ },
+ {
+  "name": "neg_noncanonical_label",
+  "headline": "What|else?",
+  "label": "Fortuna",
   "ground": "paper",
   "format": "square",
   "character": "EF-CHR-S01-11",

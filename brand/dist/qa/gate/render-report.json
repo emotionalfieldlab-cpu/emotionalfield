@@ -1,0 +1,56 @@
+[
+  {
+    "name": "gate_prototype_character",
+    "production": true,
+    "exported": false,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not a production master. Production export blocked."
+      }
+    ]
+  },
+  {
+    "name": "gate_noncanonical_label",
+    "production": true,
+    "exported": false,
+    "character": null,
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Notice",
+      "more."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "non-canonical-term",
+        "msg": "Label \"Fortuna\" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision."
+      }
+    ]
+  },
+  {
+    "name": "gate_clean_typographic",
+    "production": true,
+    "exported": true,
+    "character": null,
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 157,
+    "issues": []
+  }
+]

@@ -28,3 +28,25 @@ Everything else was decided in production, as the brief allows (§15). These ite
 | A9 | Data visualization grammar and data palette | New: approve viz/ as the EF chart standard |
 | A10 | EF Editions series template and authorship rule | New: approve; titles 02–06 are illustrative |
 | A11 | ChatGPT remarks on RC2 | Not found in the Knowledge Engine on 12.12.2026; will be merged when provided |
+
+
+## RC3 status (12.12.2026)
+
+Supersedes the RC2 table above where they differ.
+
+| # | Item | Status in RC3 | Evidence |
+|---|---|---|---|
+| A1 | Approve EF Brand System as the standard | **For approval**: RC3 print edition | book/edition.html · dist/EF_Brand_Book_RC3.pdf |
+| A2 | Cyrillic companion Onest | Open | book §06 |
+| A3 | Functional colours for light grounds | Open | book §05 |
+| A4 | Light two-tone mark | Open, optional; not used anywhere | logo/PROPOSED-… |
+| A5 | Label “Alternativa” | **Resolved by the author**: not canonical. “What else?” stays a communication headline, no Latin label. Gate rejects the term | characters/catalog.json · lib/ef-card.js REJECTED_TERMS · tests/rc3-policy.test.mjs |
+| A6 | Character fills vs tokens | Open until Library v1 rc2 production files are integrated | — |
+| A7 | Palette extension | Decided by the author: added | tokens |
+| A8 | Website preview | **For approval**: RC3 private preview, not deployed | branch claude/project-thread-kgtibn · private artifact |
+| A9 | Visualization grammar | **Superseded** by Graphic Language RC3b (approved as art standard) | graphics/ · verification 37/37 |
+| A10 | Editions template and authorship rule | Covers direction approved by the author; spine system **for approval** | editions/spines.html |
+| A11 | ChatGPT remarks on RC2 | Merged into RC3 (see RC3 report) | EF_Brand_System_RC3_Report.md |
+| A12 | Graphic Language RC3b, seven rules, three modes | **Approved by the author** as art standard; no further redesign cycle | graphics/ |
+| A13 | Character Library v1 rc2 (24 characters) | **BLOCKED**: archive not readable from the workspace | — |
+| A14 | Brand book p.22 restriction (three fills, no angry faces) | **Removed**: six fills, full range of expressions | book/edition.html §11 |

@@ -15,3 +15,12 @@ First release candidate of EF Brand System 2.0, for the author's strategic appro
 - New viz/: scientific & data visualization grammar, validated data palettes (Graphite and Paper), eight computed figures with hover and CSV export.
 - Editions: series template from the master cover (cli/examples/editions-series.json), authorship rule enforced by the engine, byline and mark protected from character overlap.
 - Website: Bold Editorial layer and Explore EF tiles on branch claude/project-thread-kgtibn (private preview, not deployed).
+
+## 2.0.0-rc.3 · 12.12.2026
+- Graphic Language RC3b locked as the art standard (author's approval): visual standard sheet, seven rules as a proportional grammar, three modes (Editorial, Scientific Figures, Interactive), exports SVG/PDF/PNG/HTML with data, independent verification 37/37 (graphics/).
+- Production gate: in production every validation error blocks export (unknown IDs, unapproved assets, forbidden combinations, rejected and non-canonical terms); drafts are prefixed DRAFT_. "Alternativa" removed from the catalogue; "What else?" stays a headline without a Latin label.
+- EF Editions spine system (editions/spines.html): shelf-aligned number, rule, title, author and mark; width from page count.
+- Website RC3 private preview: Editions 01 hero, Explore EF routes with real materials only, Editions shelf, status chips, Tools in navigation, mobile layout. Not deployed.
+- Brand book print edition (book/edition.html, dist/EF_Brand_Book_RC3.pdf): 46 fixed A4-landscape pages, 7 parts, 23 chapters, contents with links, running heads, page numbers, PDF bookmarks. Graphic Language, figures, spines and site integrated. Character style lock corrected: six expressive fills, full range of expressions.
+- viz/ (RC2 visualization gallery) is superseded by graphics/ for every new figure.
+- Character Library v1 rc2 (24): BLOCKED, archive not readable from the workspace.
