@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 // EF card renderer (CLI). Same engine as the editor.
-// Usage: node brand/cli/render.mjs <specs.json> <outDir> [--formats png,webp,svg,pdf,html] [--scale 1]
+// Usage: node brand/cli/render.mjs <specs.json> <outDir> [--formats png,webp,svg,pdf,html] [--scale 1] [--draft]
+// Production is the default: any policy error (unapproved asset, unknown ID, forbidden combination, non-canonical
+// or rejected term, asset checksum mismatch) blocks the export of that spec and the run exits with code 1.
+// --draft renders prototypes for review; draft files are written to <outDir>/DRAFT_* and never count as production.
 // specs.json: one spec or an array. Spec = { name?, headline, label, ground, format, character? | auto:true, mode, eyebrow?, sub?, signature?, flip? }
 import { chromium } from 'playwright';
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { fileURLToPath } from 'node:url';
 import { selectCharacter } from '../lib/ef-select.js';
+import crypto from 'node:crypto';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 if (args.length < 2) { console.error('usage: render.mjs <specs.json> <outDir> [--formats png,svg] [--scale 2]'); process.exit(2); }
 const opt = (k, d) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : d; };
-const formats = opt('--formats', 'png,svg').split(','); const scale = +opt('--scale', '1'); const strict = args.includes('--strict');
+const formats = opt('--formats', 'png,svg').split(','); const scale = +opt('--scale', '1'); const draft = args.includes('--draft'); const strict = !draft || args.includes('--strict');
 let specs = JSON.parse(fs.readFileSync(args[0], 'utf8')); if (!Array.isArray(specs)) specs = [specs];
 const outDir = args[1]; fs.mkdirSync(outDir, { recursive: true });
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'characters/catalog.json'), 'utf8'));
@@ -20,12 +24,14 @@ const browser = await chromium.launch(); const page = await browser.newPage();
 await page.goto(`${base}/cli/render.html`); await page.waitForFunction(() => window.ready);
 const report = []; let errors = 0;
 for (const [i, s0] of specs.entries()) {
-  const s = { mode: 'communication', ...s0 };
+  const s = { mode: 'communication', ...s0, production: !draft };
   if (s.auto && !s.character && s.mode !== 'research') { const sel = selectCharacter(catalog, { text: (s.headline || '').replace(/\|/g, ' '), concept: s.label, ground: s.ground, production: !!s.production }); s.character = sel.pick?.id; if (!sel.pick) { const rp = path.join(outDir, `${s.name || i}.asset-request.json`); fs.writeFileSync(rp, JSON.stringify(sel.request, null, 2)); } }
-  const name = s.name || `${String(i + 1).padStart(2, '0')}_${s.format}_${s.ground}`;
+  const name = (draft ? 'DRAFT_' : '') + (s.name || `${String(i + 1).padStart(2, '0')}_${s.format}_${s.ground}`);
   const res = await page.evaluate(async (spec) => { const r = await window.E.renderSVG(spec, { embedFonts: true }); return { svg: r.svg, issues: r.issues, W: r.layout.W, H: r.layout.H, lines: r.layout.head.lines, size: r.layout.head.size }; }, s);
+  if (s.character) { const it = catalog.items.find(x => x.id === s.character); const fp = it && path.join(root, 'characters', it.file);
+    if (it && (!fs.existsSync(fp) || crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') !== it.sha256)) res.issues.push({ level: 'error', code: 'asset-integrity', msg: `${it.id}: file missing or SHA-256 differs from the catalog.` }); }
   const errs = res.issues.filter(x => x.level === 'error'); errors += errs.length;
-  report.push({ name, character: s.character || null, W: res.W, H: res.H, headline_lines: res.lines, headline_px: Math.round(res.size), issues: res.issues });
+  report.push({ name, production: !draft, exported: !(errs.length && strict), character: s.character || null, W: res.W, H: res.H, headline_lines: res.lines, headline_px: Math.round(res.size), issues: res.issues });
   if (errs.length && strict) continue;
   if (formats.includes('svg')) fs.writeFileSync(path.join(outDir, `${name}.svg`), res.svg);
   if (formats.includes('html')) fs.writeFileSync(path.join(outDir, `${name}.html`), await page.evaluate((svg) => window.E.htmlDoc(svg), res.svg));
@@ -43,5 +49,5 @@ for (const [i, s0] of specs.entries()) {
 }
 fs.writeFileSync(path.join(outDir, 'render-report.json'), JSON.stringify(report, null, 2));
 await browser.close(); server.close();
-console.log(`rendered ${report.length} spec(s) → ${outDir}; errors: ${errors}`);
+console.log(`${draft ? 'DRAFT' : 'PRODUCTION'}: ${report.filter(r => r.exported).length}/${report.length} spec(s) exported → ${outDir}; blocking errors: ${errors}`);
 if (errors && strict) process.exit(1);

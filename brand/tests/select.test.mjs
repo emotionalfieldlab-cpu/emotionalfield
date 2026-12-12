@@ -38,6 +38,7 @@ test('catalog integrity', async () => {
 test('every concept label exists in the canonical glossary', () => {
   const g = JSON.parse(fs.readFileSync(new URL('../data/glossary-latin.json', import.meta.url)));
   for (const it of cat.items) if (it.concept) assert.ok(g.includes(it.concept.latin), it.concept.latin);
-  const blocked = cat.items.filter(i => !i.concept).map(i => i.reference_card.label);
-  assert.deepEqual(blocked, ['Alternativa']);
+  // RC3: the one card without a canonical concept (11, "What else?") carries no Latin label at all
+  const noConcept = cat.items.filter(i => !i.concept);
+  assert.deepEqual(noConcept.map(i => [i.id, i.reference_card.label]), [['EF-CHR-S01-11', '']]);
 });

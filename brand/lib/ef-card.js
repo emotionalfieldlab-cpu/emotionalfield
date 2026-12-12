@@ -105,19 +105,30 @@ async function fontFaceCss() {
 }
 
 // ---------- validation ----------
+// Production policy (RC3). Draft mode reports problems; production mode (spec.production === true) turns every
+// policy problem into a blocking error, and the CLI refuses to export a spec that has any error.
+export const MODES = ['products', 'communication', 'editions', 'research', 'digital'];
+// Terms the author has ruled out of the canon. They may never appear as labels or in copy as scientific terms.
+export const REJECTED_TERMS = ['Alternativa'];
+const words = s => String(s || '').replace(/[|\n]/g, ' ');
 export function validate(spec) {
-  const issues = [];
+  const issues = []; const prod = spec.production === true; const strictLevel = prod ? 'error' : 'warn';
   const g = EF.grounds[spec.ground];
-  if (!g) issues.push({ level: 'error', msg: `Unknown ground "${spec.ground}"` });
+  if (!g) issues.push({ level: 'error', code: 'unknown-ground', msg: `Unknown ground "${spec.ground}"` });
   const fmt = EF.formats[spec.format];
-  if (!fmt) issues.push({ level: 'error', msg: `Unknown format "${spec.format}"` });
+  if (!fmt) issues.push({ level: 'error', code: 'unknown-format', msg: `Unknown format "${spec.format}"` });
+  if (spec.mode && !MODES.includes(spec.mode)) issues.push({ level: 'error', code: 'unknown-mode', msg: `Unknown mode "${spec.mode}". Allowed: ${MODES.join(', ')}.` });
+  if (g && spec.mode && !g.modes.includes(spec.mode)) issues.push({ level: 'error', code: 'ground-mode', msg: `The ${spec.ground} ground is not used in ${spec.mode} mode (allowed: ${g.modes.join(', ')}).` });
   const item = spec.character ? character(spec.character) : null;
-  if (spec.mode === 'research' && item) issues.push({ level: 'error', msg: 'Research mode never uses characters.' });
-  if (spec.byline && spec.mode !== 'editions') issues.push({ level: 'error', msg: 'Authorship rule: the author name appears only on authored EF Editions (mode "editions"), never on communication or product cards.' });
-  if (item && !item.compatible_grounds.includes(spec.ground)) issues.push({ level: 'error', msg: `${item.id} is not compatible with the ${spec.ground} ground (${item.fills.join('/')} fill or black details).` });
-  if (item && item.approval.file !== 'approved') issues.push({ level: 'warn', msg: `${item.id}: prototype file cut from the sheet. Drafts only until ChatGPT delivers the production asset.` });
-  if (spec.label && EF.glossary && !EF.glossary.includes(spec.label)) issues.push({ level: 'warn', msg: `Label "${spec.label}" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision.` });
-  if (spec.format === 'gumroad-thumb' && spec.headline && spec.headline.replace(/[|\n]/g, ' ').length > 28) issues.push({ level: 'warn', msg: 'Thumbnail headline over 28 characters will not read at 120–240 px.' });
+  if (spec.character && !item) issues.push({ level: 'error', code: 'unknown-id', msg: `Unknown character ID "${spec.character}" (not in characters/catalog.json).` });
+  if (spec.mode === 'research' && spec.character) issues.push({ level: 'error', code: 'research-character', msg: 'Research mode never uses characters.' });
+  if (spec.byline && spec.mode !== 'editions') issues.push({ level: 'error', code: 'authorship', msg: 'Authorship rule: the author name appears only on authored EF Editions (mode "editions"), never on communication or product cards.' });
+  if (item && !item.compatible_grounds.includes(spec.ground)) issues.push({ level: 'error', code: 'forbidden-combination', msg: `${item.id} is not compatible with the ${spec.ground} ground (${item.fills.join('/')} fill or black details).` });
+  if (item && item.approval.subject !== 'approved') issues.push({ level: 'error', code: 'unapproved-subject', msg: `${item.id}: subject not approved by the author.` });
+  if (item && item.approval.file !== 'approved') issues.push({ level: strictLevel, code: 'unapproved-asset', msg: `${item.id}: ${item.approval.file} file, not a production master. ${prod ? 'Production export blocked.' : 'Drafts only.'}` });
+  for (const t of REJECTED_TERMS) if (new RegExp(`\\b${t}\\b`, 'i').test(`${words(spec.label)} ${words(spec.headline)} ${words(spec.sub)} ${words(spec.eyebrow)}`)) issues.push({ level: 'error', code: 'rejected-term', msg: `"${t}" is not part of the EF canon (author decision). Use "What else?" as a communication headline without a Latin label.` });
+  if (spec.label && EF.glossary && !EF.glossary.includes(spec.label) && !REJECTED_TERMS.includes(spec.label)) issues.push({ level: strictLevel, code: 'non-canonical-term', msg: `Label "${spec.label}" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision.` });
+  if (spec.format === 'gumroad-thumb' && spec.headline && words(spec.headline).length > 28) issues.push({ level: 'warn', code: 'thumb-length', msg: 'Thumbnail headline over 28 characters will not read at 120–240 px.' });
   return issues;
 }
 
