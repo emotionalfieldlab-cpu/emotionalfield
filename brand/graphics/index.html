@@ -28,19 +28,25 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
 const P = (pts, X, Y) => pts.map((p, i) => (i ? 'L' : 'M') + f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('');
 const mark = (x, y, h, d, r) => `<svg x="${x}" y="${y}" height="${h}" width="${h * 976 / 910}" viewBox="${EF.mark.viewBox}"><path d="${EF.mark.partial}" fill="${d}"/><path d="${EF.mark.rho}" fill="${r}"/></svg>`;
-function frame({ bg, fg, sub, no, kind, title, tag, method, note, body, markR }) {
-  const lines = title.split('|');
+// THE SHEET CANON — one structure for every composition (see rules sheet)
+// 1 micro label · 2 headline · 3 subline · 4 visual field (y 560–1640) · 5 explanatory zone (y 1560–1760) · 6 footer · 7 mark
+const Y_RULE = 1832, Y_FOOT = 1900, MARK_H = 60;
+const isDark = c => [K.ink, K.black].includes(c);
+function frame({ bg, fg, no, kind, title, subline, note, tag, method, body, demo = true }) {
+  const dark = isDark(bg), accent = dark ? K.blue : fg, lines = title.split('|');
+  const tw = tag.length * 13.2 + 26;
   return `<svg class="poster" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${H}" fill="${bg}"/>
-  <text class="mono" x="${PAD}" y="${PAD + 18}" font-size="22" font-weight="500" letter-spacing="3.5" fill="${sub}">EF GRAPHIC LANGUAGE · ${no} · ${kind}</text>
+  <text class="mono" x="${PAD}" y="${PAD + 18}" font-size="22" font-weight="500" letter-spacing="3.5" fill="${accent}">EF · ${no} · ${kind}</text>
   ${lines.map((l, i) => `<text x="${PAD - 6}" y="${PAD + 150 + i * 122}" font-size="134" font-weight="700" letter-spacing="-4.2" fill="${fg}">${esc(l)}</text>`).join('')}
+  <text x="${PAD}" y="${PAD + 150 + lines.length * 122 - 22}" font-size="36" font-weight="500" letter-spacing="-.4" fill="${fg}">${esc(subline)}</text>
   ${body}
-  <line x1="${PAD}" y1="${H - 178}" x2="${W - PAD}" y2="${H - 178}" stroke="${fg}" stroke-opacity=".25" stroke-width="2"/>
-  <rect x="${PAD}" y="${H - 148}" width="${tag.length * 15.5 + 28}" height="38" fill="none" stroke="${fg}" stroke-width="2.5"/>
-  <text class="mono" x="${PAD + 14}" y="${H - 122}" font-size="20" font-weight="500" letter-spacing="2.4" fill="${fg}">${tag}</text>
-  <text class="mono" x="${PAD + tag.length * 15.5 + 52}" y="${H - 122}" font-size="20" fill="${fg}" fill-opacity=".85">${esc(method)}</text>
-  <text class="mono" x="${PAD}" y="${H - 76}" font-size="20" fill="${fg}" fill-opacity=".7">${esc(note)}</text>
-  ${mark(W - PAD - 76, H - 150, 70, fg, markR || fg)}
+  ${note ? `<text x="${PAD}" y="1712" font-size="30" font-weight="700" fill="${fg}">${esc(note)}</text>` : ''}
+  <line x1="${PAD}" y1="${Y_RULE}" x2="${W - PAD}" y2="${Y_RULE}" stroke="${fg}" stroke-opacity=".3" stroke-width="2"/>
+  <rect x="${PAD}" y="${Y_FOOT - 25}" width="${f1(tw)}" height="34" rx="17" fill="${fg}"/>
+  <text class="mono" x="${PAD + tw / 2}" y="${Y_FOOT - 2}" font-size="17" font-weight="500" letter-spacing="2" fill="${bg}" text-anchor="middle">${tag}</text>
+  <text x="${PAD + tw + 22}" y="${Y_FOOT}" font-size="22" font-weight="500" fill="${fg}">${esc(method)}${demo ? '<tspan fill-opacity=".6">  ·  Demonstration, not an EF result</tspan>' : ''}</text>
+  ${mark(W - PAD - MARK_H * 976 / 910, Y_FOOT + 9 - MARK_H, MARK_H, fg, dark ? K.blue : fg)}
 </svg>`;
 }
 const DEMO = 'Demonstration of standard mathematics · not an EF result';
@@ -67,7 +73,7 @@ const out = [];
     <text x="${x + 60}" y="${yR - 2}" font-size="30" font-weight="700" fill="${K.paper}">${n}</text>
     <text x="${x}" y="${yR + 118}" font-size="132" font-weight="700" letter-spacing="-4" fill="${c}">${v}</text>
     <text class="mono" x="${x}" y="${yR + 160}" font-size="20" fill="${K.paper}" fill-opacity=".7">PERIODS TO SETTLE · ${z}</text>`; });
-  out.push(frame({ bg: K.ink, fg: K.paper, sub: K.blue, markR: K.blue, no: '01', kind: 'MATHEMATICAL DEPENDENCE', title: 'Critical damping|settles first.', tag: 'ANALYTIC', method: "x″ + 2ζω₀x′ + ω₀²x = 0 · x(0) = 1 · settling: |x| < 0.02 for good", note: DEMO, body: b }));
+  out.push(frame({ bg: K.ink, fg: K.paper, no: '01', kind: 'MATHEMATICAL DEPENDENCE', title: 'Critical damping|settles first.', subline: 'One spring, three levels of friction. The middle setting comes to rest fastest.', tag: 'ANALYTIC', method: 'Exact solution of the damped oscillator', body: b }));
 }
 
 // 02 · COMPARISON · tail risk, exact
@@ -85,8 +91,7 @@ const out = [];
   const yA = 1500;
   for (let e = 0; e <= 6; e++) b += `<line x1="${f1(X(e))}" y1="${yA - 14}" x2="${f1(X(e))}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text x="${f1(X(e))}" y="${yA + 40}" font-size="28" font-weight="700" fill="${K.ink}" text-anchor="middle">${['1', '10', '100', '1k', '10k', '100k', '1M'][e]}</text>`;
   b += `<line x1="${x0}" y1="${yA}" x2="${x1}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text class="mono" x="${x0}" y="${yA + 84}" font-size="20" fill="${K.ink}" fill-opacity=".75">BAR LENGTH · LOG SCALE · HOW RARE THE EVENT IS</text>`;
-  b += `<text x="${PAD}" y="${1680}" font-size="34" font-weight="500" fill="${K.ink}">All three have mean 0 and variance 1.</text>`;
-  out.push(frame({ bg: K.lime, fg: K.ink, sub: K.ink, no: '02', kind: 'COMPARISON OF MAGNITUDES', title: 'Same variance.|Different risk.', tag: 'ANALYTIC', method: 'P(|X| > k) from closed-form CDFs · t rescaled to unit variance', note: DEMO, body: b }));
+  out.push(frame({ bg: K.lime, fg: K.ink, no: '02', kind: 'COMPARISON', title: 'Same variance.|Different risk.', subline: 'Three distributions with mean 0 and variance 1 disagree about rare events.', note: 'Beyond 5 SD, the normal curve calls an event about 1,500× rarer than Laplace does.', tag: 'ANALYTIC', method: 'Closed-form tail probabilities', body: b }));
 }
 
 // 03 · DISTRIBUTION · seeded sample vs exact density
@@ -102,30 +107,30 @@ const out = [];
   for (const t of [-3, -2, -1, 0, 1, 2, 3, 4]) b += `<text x="${f1(X(t))}" y="${yB + 52}" font-size="30" font-weight="700" fill="${K.ink}" text-anchor="middle">${String(t).replace('-', '−')}</text>`;
   const lab = (x, y, a, b2) => `<text x="${f1(X(x))}" y="${f1(Y(y))}" font-size="84" font-weight="700" letter-spacing="-3" fill="${K.ink}" text-anchor="middle">${a}</text><text class="mono" x="${f1(X(x))}" y="${f1(Y(y) + 40)}" font-size="22" fill="${K.ink}" text-anchor="middle">${b2}</text>`;
   b += lab(-1, 0.535, '60 %', 'CENTRED AT −1 · SD 0.5') + lab(2.55, 0.30, '40 %', 'CENTRED AT 1.5 · SD 0.8');
-  b += `<rect x="${x0}" y="${1560}" width="44" height="28" fill="${K.lime}"/><text x="${x0 + 60}" y="${1584}" font-size="30" font-weight="700" fill="${K.ink}">20,000 random draws</text>
-  <rect x="${x0 + 520}" y="${1568}" width="44" height="10" fill="${K.ink}"/><text x="${x0 + 580}" y="${1584}" font-size="30" font-weight="700" fill="${K.ink}">the density they were drawn from</text>`;
-  out.push(frame({ bg: K.violet, fg: K.ink, sub: K.ink, no: '03', kind: 'DISTRIBUTION', title: 'A sample finds|its shape.', tag: 'SIMULATED', method: 'seed 20261212 · mulberry32 + Box–Muller · bin 0.1 · line: exact mixture density', note: DEMO, body: b }));
+  b += `<rect x="${x0}" y="${1684}" width="44" height="28" fill="${K.lime}"/><text x="${x0 + 60}" y="${1712}" font-size="30" font-weight="700" fill="${K.ink}">20,000 random draws</text>
+  <rect x="${x0 + 520}" y="${1694}" width="44" height="10" fill="${K.ink}"/><text x="${x0 + 580}" y="${1712}" font-size="30" font-weight="700" fill="${K.ink}">the density they were drawn from</text>`;
+  out.push(frame({ bg: K.violet, fg: K.ink, no: '03', kind: 'DISTRIBUTION', title: 'A sample finds|its shape.', subline: '20,000 random draws settle onto the curve they were drawn from.', tag: 'SIMULATED', method: 'Seeded random draws, exact density', body: b }));
 }
 
-// 04 · FIELD · analytic potential, numerical field lines
+// 04 · FIELD · analytic potential (equal-step iso-bands), numerical field lines
 {
-  const d = M.dipole({ nx: 1392, ny: 950, x0: -2.2, x1: 2.2, y0: -1.5, y1: 1.5 });
-  const x0 = PAD, x1 = W - PAD, yT = 570, w = x1 - x0, h = w * (d.y1 - d.y0) / (d.x1 - d.x0), yB = yT + h; const X = sc(d.x0, d.x1, x0, x1), Y = sc(d.y0, d.y1, yB, yT);
-  const lv = [-1.6, -1, -0.55, -0.2, 0.2, 0.55, 1, 1.6];
-  const warm = [K.paper, '#FFD3BC', '#FFA97F', K.orange, '#E2580F'], cool = [K.paper, '#BFF6F9', '#5BEEF4', K.cyan, '#00A9B4'];
+  const yT = 560, yB = 1640, fw = W, fh = yB - yT, xr = 2.2, yr = xr * fh / fw, SS = 2;
+  const d = M.dipole({ nx: fw * SS, ny: fh * SS, x0: -xr, x1: xr, y0: -yr, y1: yr });
+  const X = sc(-xr, xr, 0, fw), Y = sc(-yr, yr, yB, yT), STEP = 0.3;
   const cv = document.createElement('canvas'); cv.width = d.nx; cv.height = d.ny; const c = cv.getContext('2d'); const img = c.createImageData(d.nx, d.ny);
-  const hex = h2 => [1, 3, 5].map(i => parseInt(h2.slice(i, i + 2), 16));
-  for (let k = 0; k < d.nx * d.ny; k++) { const v = d.grid[k]; let band = 0; for (const L of lv) if (Math.abs(v) > Math.abs(L) && Math.sign(v) === Math.sign(L)) band++; band = Math.min(4, band); const rgb = hex((v >= 0 ? warm : cool)[band]); img.data.set([...rgb, 255], k * 4); }
-  c.putImageData(img, 0, 0); const big = document.createElement('canvas'); big.width = d.nx; big.height = d.ny; const bc = big.getContext('2d'); bc.imageSmoothingEnabled = false; bc.drawImage(cv, 0, 0, big.width, big.height);
-  let b = `<image href="${big.toDataURL()}" x="${x0}" y="${yT}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="none"/>`;
-  for (const l of d.lines) b += `<path d="${P(l.filter(p => p[1] >= d.y0 && p[1] <= d.y1), X, Y)}" fill="none" stroke="${K.ink}" stroke-width="5" stroke-linecap="round"/>`;
-  for (const [x, s, cc] of [[-d.a, '+', K.orange], [d.a, '−', K.cyan]]) b += `<circle cx="${f1(X(x))}" cy="${f1(Y(0))}" r="52" fill="${K.ink}"/><text x="${f1(X(x))}" y="${f1(Y(0) + 26)}" font-size="76" font-weight="700" fill="${cc}" text-anchor="middle">${s}</text>`;
-  b += `<rect x="${x0}" y="${yT}" width="${f1(w)}" height="${f1(h)}" fill="none" stroke="${K.ink}" stroke-width="4"/>`;
-  const yl = yB + 86; b += `<text x="${x0}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">Potential</text>`;
-  [...cool.slice(1).reverse(), ...warm.slice(1)].forEach((cc, i) => b += `<rect x="${x0 + 170 + i * 62}" y="${yl - 28}" width="58" height="34" fill="${cc}"/>`);
-  b += `<text class="mono" x="${x0 + 170}" y="${yl + 40}" font-size="20" fill="${K.ink}">LOW</text><text class="mono" x="${x0 + 170 + 8 * 62 - 4}" y="${yl + 40}" font-size="20" fill="${K.ink}" text-anchor="end">HIGH</text>
-  <line x1="${x0 + 760}" y1="${yl - 11}" x2="${x0 + 840}" y2="${yl - 11}" stroke="${K.ink}" stroke-width="5"/><text x="${x0 + 860}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">Field line</text>`;
-  out.push(frame({ bg: K.paper, fg: K.ink, sub: K.ink, no: '04', kind: 'SPATIAL FIELD', title: 'Lines leave +|and land on −.', tag: 'ANALYTIC + NUMERICAL', method: 'potential φ = ln r₋ − ln r₊ analytic · field lines RK4, h = 0.01', note: DEMO, body: b }));
+  const INK = [17, 17, 17], OR = [255, 120, 51], CY = [0, 229, 239];
+  for (let k = 0; k < d.nx * d.ny; k++) { const v = d.grid[k], band = Math.floor(Math.abs(v) / STEP); img.data.set([...(band % 2 ? (v > 0 ? OR : CY) : INK), 255], k * 4); }
+  c.putImageData(img, 0, 0);
+  let b = `<defs><clipPath id="fld"><rect x="0" y="${yT}" width="${fw}" height="${fh}"/></clipPath></defs>
+  <image href="${cv.toDataURL()}" x="0" y="${yT}" width="${fw}" height="${fh}" preserveAspectRatio="none"/><g clip-path="url(#fld)">`;
+  for (const l of d.lines) b += `<path d="${P(l, X, Y)}" fill="none" stroke="${K.paper}" stroke-width="6" stroke-linecap="round"/>`;
+  b += `</g>`;
+  for (const [x, sg] of [[-d.a, '+'], [d.a, '−']]) b += `<circle cx="${f1(X(x))}" cy="${f1(Y(0))}" r="58" fill="${K.paper}"/><text x="${f1(X(x))}" y="${f1(Y(0) + 28)}" font-size="84" font-weight="700" fill="${K.ink}" text-anchor="middle">${sg}</text>`;
+  const yl = 1712; const sw = (x, a) => `<rect x="${x}" y="${yl - 30}" width="22" height="36" fill="${a}"/><rect x="${x + 22}" y="${yl - 30}" width="22" height="36" fill="${K.ink}" stroke="${K.paper}" stroke-opacity=".35"/><rect x="${x + 44}" y="${yl - 30}" width="22" height="36" fill="${a}"/>`;
+  b += sw(PAD, K.orange) + `<text x="${PAD + 86}" y="${yl}" font-size="30" font-weight="700" fill="${K.paper}">positive potential</text>`
+     + sw(PAD + 420, K.cyan) + `<text x="${PAD + 506}" y="${yl}" font-size="30" font-weight="700" fill="${K.paper}">negative potential</text>`
+     + `<line x1="${PAD + 850}" y1="${yl - 12}" x2="${PAD + 920}" y2="${yl - 12}" stroke="${K.paper}" stroke-width="6" stroke-linecap="round"/><text x="${PAD + 942}" y="${yl}" font-size="30" font-weight="700" fill="${K.paper}">field line</text>`;
+  out.push(frame({ bg: K.ink, fg: K.paper, no: '04', kind: 'SPATIAL FIELD', title: 'Lines leave +|and land on −.', subline: 'Each stripe is one equal step of potential. Field lines cross every stripe at a right angle.', tag: 'ANALYTIC + NUMERICAL', method: 'Exact potential, field lines by RK4', body: b }));
 }
 
 // 05 · NETWORK · Watts–Strogatz, seeded rewiring
@@ -150,30 +155,54 @@ const out = [];
   const ny = my + N * cs + 110;
   b += `<text x="${mx}" y="${ny}" font-size="104" font-weight="700" letter-spacing="-3" fill="${K.lime}">${L1.toFixed(2)}</text><text class="mono" x="${mx}" y="${ny + 38}" font-size="20" fill="${K.paper}">MEAN STEPS BETWEEN NODES</text><text class="mono" x="${mx}" y="${ny + 66}" font-size="20" fill="${K.paper}" fill-opacity=".7">RING ALONE: ${L0.toFixed(2)}</text>`;
   b += `<text x="${mx}" y="${ny + 190}" font-size="104" font-weight="700" letter-spacing="-3" fill="${K.paper}">${C1.toFixed(2)}</text><text class="mono" x="${mx}" y="${ny + 228}" font-size="20" fill="${K.paper}">CLUSTERING KEPT</text><text class="mono" x="${mx}" y="${ny + 256}" font-size="20" fill="${K.paper}" fill-opacity=".7">RING ALONE: ${C0.toFixed(2)}</text>`;
-  b += `<line x1="${PAD}" y1="1610" x2="${PAD + 70}" y2="1610" stroke="${K.lime}" stroke-width="12" stroke-linecap="round"/><text x="${PAD + 92}" y="1620" font-size="30" font-weight="700" fill="${K.paper}">${short.size} rewired shortcuts</text><line x1="${PAD + 520}" y1="1610" x2="${PAD + 590}" y2="1610" stroke="${K.paper}" stroke-opacity=".55" stroke-width="4"/><text x="${PAD + 612}" y="1620" font-size="30" font-weight="700" fill="${K.paper}">neighbour links</text>`;
-  out.push(frame({ bg: K.ink, fg: K.paper, sub: K.blue, markR: K.blue, no: '05', kind: 'NETWORK OF INTERACTIONS', title: `${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][short.size] || short.size} shortcuts|shrink the world.`, tag: 'SIMULATED', method: `Watts–Strogatz · N = ${N}, k = 4, p = ${p} · seed 20261212 · paths by BFS`, note: DEMO, body: b }));
+  b += `<line x1="${PAD}" y1="1700" x2="${PAD + 70}" y2="1700" stroke="${K.lime}" stroke-width="12" stroke-linecap="round"/><text x="${PAD + 92}" y="1712" font-size="30" font-weight="700" fill="${K.paper}">${short.size} rewired shortcuts</text><line x1="${PAD + 520}" y1="1700" x2="${PAD + 590}" y2="1700" stroke="${K.paper}" stroke-opacity=".55" stroke-width="4"/><text x="${PAD + 612}" y="1712" font-size="30" font-weight="700" fill="${K.paper}">neighbour links</text>`;
+  out.push(frame({ bg: K.ink, fg: K.paper, no: '05', kind: 'NETWORK', title: `${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][short.size] || short.size} shortcuts|shrink the world.`, subline: `Rewiring ${short.size} of ${E.size} neighbour links cuts the average distance by ${Math.round((1 - L1 / L0) * 100)} %.`, tag: 'SIMULATED', method: 'Watts–Strogatz small-world model, seeded', body: b }));
 }
 
-// 06 · DYNAMIC TRANSFORMATION · Gray–Scott
+// 06 · DYNAMIC TRANSFORMATION · Gray–Scott — final state as the focal image, earlier states as a time column
 {
-  const G = M.grayScott({ snaps: [300, 1200, 3500, 9000] });
-  const x0 = PAD, gap = 24, cw = 560, yT = 500, UP = 5, n = G.n, m = n * UP;
-  let b = '';
-  G.out.forEach((s, i) => { const cv = document.createElement('canvas'); cv.width = m; cv.height = m; const c = cv.getContext('2d'); const img = c.createImageData(m, m);
-    // bilinear interpolation of the computed field (periodic grid), then the same three thresholds — smooth edges, same data
-    for (let y = 0; y < m; y++) { const fy = y / UP - .5, j0 = Math.floor(fy), ty = fy - j0; const ja = (j0 + n) % n, jb = (j0 + 1 + n) % n;
-      for (let x = 0; x < m; x++) { const fx = x / UP - .5, i0 = Math.floor(fx), tx = fx - i0; const ia = (i0 + n) % n, ib = (i0 + 1 + n) % n;
+  const G = M.grayScott({ snaps: [300, 1200, 3500, 9000] }); const n = G.n;
+  const tile = (s, UP) => { const m = n * UP, cv = document.createElement('canvas'); cv.width = m; cv.height = m; const c = cv.getContext('2d'); const img = c.createImageData(m, m);
+    // bilinear interpolation of the computed field (periodic grid), then three fixed thresholds — smooth edges, same data
+    for (let y = 0; y < m; y++) { const fy = y / UP - .5, j0 = Math.floor(fy), ty = fy - j0, ja = (j0 + n) % n, jb = (j0 + 1 + n) % n;
+      for (let x = 0; x < m; x++) { const fx = x / UP - .5, i0 = Math.floor(fx), tx = fx - i0, ia = (i0 + n) % n, ib = (i0 + 1 + n) % n;
         const v = (s.v[ja * n + ia] * (1 - tx) + s.v[ja * n + ib] * tx) * (1 - ty) + (s.v[jb * n + ia] * (1 - tx) + s.v[jb * n + ib] * tx) * ty;
-        const rgb = v > 0.26 ? [17, 17, 17] : v > 0.12 ? [167, 139, 250] : [0, 229, 239]; img.data.set([...rgb, 255], (y * m + x) * 4); } }
-    c.putImageData(img, 0, 0);
-    const x = x0 + (i % 2) * (cw + gap), y = yT + Math.floor(i / 2) * (cw + gap);
-    b += `<image href="${cv.toDataURL()}" x="${f1(x)}" y="${y}" width="${cw}" height="${cw}"/>
-    <rect x="${f1(x)}" y="${y + cw - 64}" width="${s.t >= 1000 ? 210 : 180}" height="64" fill="${K.ink}"/><text x="${f1(x + 18)}" y="${y + cw - 18}" font-size="40" font-weight="700" fill="${K.paper}">t ${s.t.toLocaleString('en')}</text>`; });
-  const lx = x0 + 2 * cw + gap + 56, ly = yT + 2 * cw + gap - 250;
-  b += `<text x="${lx}" y="${ly}" font-size="30" font-weight="700" fill="${K.ink}">Inhibitor v</text>`;
-  [[K.cyan, 'below 0.12'], [K.violet, '0.12–0.26'], [K.ink, 'above 0.26']].forEach(([cc, t], k) => b += `<rect x="${lx}" y="${ly + 40 + k * 64}" width="44" height="44" fill="${cc}" stroke="${K.ink}" stroke-width="2"/><text x="${lx + 60}" y="${ly + 73 + k * 64}" font-size="26" font-weight="700" fill="${K.ink}">${t}</text>`);
-  b += `<text x="${lx}" y="${yT + 30}" font-size="96" font-weight="700" letter-spacing="-3" fill="${K.ink}">→</text><text class="mono" x="${lx}" y="${yT + 80}" font-size="20" fill="${K.ink}">TIME STEPS</text>`;
-  out.push(frame({ bg: K.orange, fg: K.ink, sub: K.ink, no: '06', kind: 'DYNAMIC TRANSFORMATION', title: 'Six seeds|become a pattern.', tag: 'NUMERICAL', method: `Gray–Scott · F = ${G.F}, k = ${G.k}, Du = ${G.Du}, Dv = ${G.Dv} · Euler Δt = 1 · ${G.n}² grid`, note: 'Seed 20261212 · ' + DEMO, body: b }));
+        img.data.set([...(v > 0.26 ? [17, 17, 17] : v > 0.12 ? [167, 139, 250] : [0, 229, 239]), 255], (y * m + x) * 4); } }
+    c.putImageData(img, 0, 0); return cv.toDataURL(); };
+  const yT = 560, big = 1040, gap = 24, tw = W - 2 * PAD - big - gap, tg = (big - 3 * tw) / 2;
+  const chip = (x, y, t, fs) => `<rect x="${x}" y="${y - fs * 1.6}" width="${f1(fs * (t.length * .56 + 1))}" height="${f1(fs * 1.6)}" fill="${K.ink}"/><text x="${f1(x + fs * .5)}" y="${f1(y - fs * .45)}" font-size="${fs}" font-weight="700" fill="${K.paper}">${t}</text>`;
+  const last = G.out[3];
+  let b = `<image href="${tile(last, 7)}" x="${PAD}" y="${yT}" width="${big}" height="${big}"/>` + chip(PAD, yT + big, `t ${last.t.toLocaleString('en')}`, 56);
+  G.out.slice(0, 3).forEach((s, i) => { const x = PAD + big + gap, y = yT + i * (tw + tg);
+    b += `<image href="${tile(s, 3)}" x="${f1(x)}" y="${f1(y)}" width="${f1(tw)}" height="${f1(tw)}"/>` + chip(x, y + tw, `t ${s.t.toLocaleString('en')}`, 30); });
+  const yl = 1712;
+  b += `<text x="${PAD}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">Inhibitor level</text>`;
+  [[K.cyan, 'low'], [K.violet, 'middle'], [K.ink, 'high']].forEach(([cc, t], k) => { const x = PAD + 270 + k * 230; b += `<rect x="${x}" y="${yl - 30}" width="40" height="36" fill="${cc}" stroke="${K.ink}" stroke-width="2"/><text x="${x + 56}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">${t}</text>`; });
+  out.push(frame({ bg: K.orange, fg: K.ink, no: '06', kind: 'TRANSFORMATION', title: 'Six seeds|become a pattern.', subline: 'One reaction rule, repeated 9,000 times, turns six small seeds into a labyrinth.', tag: 'NUMERICAL', method: 'Gray–Scott reaction–diffusion, seeded', body: b }));
+}
+
+// 00 · RULES SHEET — the canon every composition follows
+{
+  const k = 0.3, ox = PAD, oy = 600, sw = W * k, sh = H * k, R = (y0, y1, c, n, x0 = PAD, x1 = W - PAD) => `<rect x="${f1(ox + x0 * k)}" y="${f1(oy + y0 * k)}" width="${f1((x1 - x0) * k)}" height="${f1((y1 - y0) * k)}" fill="${c}"/><text class="mono" x="${f1(ox + x1 * k + 14)}" y="${f1(oy + (y0 + y1) / 2 * k + 8)}" font-size="22" font-weight="500" fill="${K.paper}">${n}</text>`;
+  let b = `<rect x="${ox}" y="${oy}" width="${sw}" height="${sh}" fill="${K.paper}" fill-opacity=".06" stroke="${K.paper}" stroke-opacity=".4" stroke-width="2"/>`;
+  b += R(104, 126, K.blue, '1') + R(170, 400, K.paper, '2', PAD, 1100) + R(440, 480, K.paper, '3', PAD, 1300) + R(560, 1640, K.lime, '4', 0, W) + R(1684, 1716, K.pink, '5') + R(1874, 1906, K.cyan, '6', PAD, 900) + R(1850, 1910, K.violet, '7', W - PAD - 64, W - PAD);
+  const rows = [['1', 'Micro label', 'DM Mono · EF · number · kind'], ['2', 'Headline', 'DM Sans 700 · 134 px · states the finding'], ['3', 'Subline', 'DM Sans 500 · 36 px · one sentence that explains it'],
+    ['4', 'Visual field', 'One dominant object · bleed allowed · built as a poster'], ['5', 'Explanatory zone', 'Legend, key numbers or one sentence · one baseline'],
+    ['6', 'Footer', 'Provenance · method in one line · not an EF result'], ['7', 'Mark', '∂ρ · 60 px · bottom right · graphite: ρ in EF Blue, else one colour']];
+  rows.forEach(([n, a, c2], i) => { const y = 640 + i * 96; b += `<text x="720" y="${y}" font-size="34" font-weight="700" fill="${K.paper}"><tspan fill="${K.blue}">${n}  </tspan>${a}</text><text x="768" y="${y + 36}" font-size="24" font-weight="500" fill="${K.paper}" fill-opacity=".72">${esc(c2)}</text>`; });
+  const yv = 1350; b += `<text x="${PAD}" y="${yv}" font-size="34" font-weight="700" fill="${K.paper}">Provenance, always shown</text>`;
+  [['ANALYTIC', 'closed-form solution'], ['NUMERICAL', 'integrated step by step'], ['SIMULATED', 'seeded random process']].forEach(([t, d2], i) => { const x = PAD + i * 470, tw = t.length * 13.2 + 26;
+    b += `<rect x="${x}" y="${yv + 34}" width="${f1(tw)}" height="34" rx="17" fill="${K.paper}"/><text class="mono" x="${f1(x + tw / 2)}" y="${yv + 57}" font-size="17" font-weight="500" letter-spacing="2" fill="${K.ink}" text-anchor="middle">${t}</text><text x="${x}" y="${yv + 110}" font-size="26" font-weight="500" fill="${K.paper}" fill-opacity=".8">${d2}</text>`; });
+  b += `<text x="${PAD}" y="${yv + 160}" font-size="24" font-weight="500" fill="${K.paper}" fill-opacity=".8">Layers of different origin are joined with +, as in ANALYTIC + NUMERICAL.</text>`;
+  const ym = 1590, P6 = ['01  x″ + 2ζω₀x′ + ω₀²x = 0 · ζ = 0.1, 1, 2 · settling |x| < 0.02 · 6.11 / 0.93 / 2.37 periods',
+    '02  P(|X| > k), k = 3, 5 · Normal, Student t (3 df, rescaled), Laplace · all variance 1',
+    '03  0.6·N(−1, 0.5²) + 0.4·N(1.5, 0.8²) · 20,000 draws · mulberry32 + Box–Muller · bin 0.1',
+    '04  φ = ln r₋ − ln r₊ · stripe step 0.3 · 16 field lines, RK4, h = 0.01',
+    '05  Watts–Strogatz · N 24 · k 4 · p 0.15 · mean path and clustering by BFS',
+    '06  Gray–Scott · F 0.035 · k 0.06 · Du 0.16 · Dv 0.08 · Euler Δt 1 · 160² grid · t 300–9,000'];
+  b += `<text x="${PAD}" y="${ym}" font-size="34" font-weight="700" fill="${K.paper}">Full parameters · random seed 20261212</text>`;
+  P6.forEach((t, i) => b += `<text class="mono" x="${PAD}" y="${ym + 44 + i * 30}" font-size="19" fill="${K.paper}" fill-opacity=".8">${esc(t)}</text>`);
+  out.push(frame({ bg: K.ink, fg: K.paper, no: '00', kind: 'SYSTEM RULES', title: 'One sheet,|seven rules.', subline: 'Build the graphic as a poster made of data, never decorate a chart.', tag: 'CANON', method: 'EF Graphic Language rc3 · direction approved, sheets pending final lock', body: b, demo: false }));
 }
 
 document.getElementById('out').innerHTML = out.join('');
