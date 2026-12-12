@@ -1,0 +1,19 @@
+# Emotional Field Theory (EF)
+
+> EF is a field-based framework of informational organization by Elena Pavlova (ORCID 0009-0008-0372-166X). The current canonical foundation is EF Foundations v3.0: Foundations of Informational Reality (12 December 2026), DOI 10.5281/zenodo.25114051; concept DOI (all versions) 10.5281/zenodo.25114050.
+
+Every scientific statement in EF carries a status: authorial ontological position [ONT], definition [DEF], model assumption [MA], conditional theorem [T], computational experiment [CE], external fact [FACT], hypothesis [HYP], open question [OQ], scope limit [SL]. A conclusion is never stronger than its weakest premise. The universality of EF is a hypothesis (U-H01), not an established result. The EF v2.0 corpus (distinguishability, ΔIA = I·P − S, Emotion = ∂ρ/∂t) is a historical model, corrected by EF Errata v1.0, and is not the current foundation.
+
+## Canon (verbatim sections, English)
+- [Foundations](https://emotionalfield.org/foundations/): claim statuses, central goal, order of construction, positions N-A1 to N-A3, definitions, Tempus
+- [Leges Interactionis](https://emotionalfield.org/principles/): Part VIII, general principles of interaction and register of principles
+- [Research](https://emotionalfield.org/research/): proved conditional results, closed problems, research programme
+- [Concepts](https://emotionalfield.org/concepts/): 75 concepts of §8, §27 and §28, each with a permanent page, definition, status and the verbatim statements of the canon that name it
+
+## Publications
+- [Publications](https://emotionalfield.org/publications/) and [publications.json](https://emotionalfield.org/publications.json)
+- [EF Foundations v3.0, English PDF](https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf)
+- [EF Foundations v3.0, Russian PDF](https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_RU.pdf)
+
+## Optional
+- [EF v2.0, historical branch](https://emotionalfield.org/history/)
