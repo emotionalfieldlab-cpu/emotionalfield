@@ -49,7 +49,7 @@
 <body class="p-{{ (here or key) | replace('/', '-') }}">
 <a class="skip" href="#main">{{ 'Skip to content' if lang == 'en' else 'К содержанию' }}</a>
 {% if ef.preview %}<div class="pv">{{ ef.s.ui[lang].preview }}</div>{% endif %}
-{%- set items %}{% for k in ['foundations', 'principles', 'concepts', 'research', 'publications', 'about'] %}<a href="{{ k | url(lang) }}"{% if (here or key) == k %} aria-current="page"{% endif %}>{{ n[k] }}</a>{% endfor %}{% endset %}
+{%- set items %}{% for k in ['foundations', 'principles', 'concepts', 'research', 'publications', 'tools', 'about'] %}<a href="{{ k | url(lang) }}"{% if (here or key) == k %} aria-current="page"{% endif %}>{{ n[k] }}</a>{% endfor %}{% endset %}
 {%- set sw %}{% if ef.multilingual %}<a class="lang" href="{{ ak | url(other) }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{{ n.lang_label }}">{{ n.lang }}</a>{% endif %}{% endset %}
 <header class="nav"><div class="wrap"><a href="{{ 'home' | url(lang) }}" class="brand" aria-label="{{ ef.s.site[lang].name }}">{% include "mark.njk" %}<span>Emotional Field</span></a>
 <nav class="links" aria-label="Main">{{ items | safe }}{{ sw | safe }}</nav>

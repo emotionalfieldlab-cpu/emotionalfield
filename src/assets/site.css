@@ -358,3 +358,57 @@ details.hist summary{font-weight:600}
 .pub.main{grid-template-columns:minmax(0,1fr)}.pub .t,.pub .d{overflow-wrap:anywhere;min-width:0}
 .pub.main .eds{flex-wrap:wrap;gap:8px 24px}
 .pub.main .eds>a{font-size:16px;font-weight:500;padding:0;border:0}
+
+/* ==== EF Brand System RC3 · site (preview) ====
+   Hero carries the approved Editions 01 cover; Explore EF routes by audience with real materials only. */
+.hero-rc3 .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(32px,5vw,88px);align-items:end}
+.hero-rc3 h1{max-width:10.5ch}
+.hero-cover{margin:0;justify-self:end;width:min(100%,380px)}
+.hero-cover img{display:block;width:100%;height:auto;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.hero-cover figcaption{margin-top:14px;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text3)}
+.hero .sub{color:var(--text)}
+.routes h2{margin-bottom:clamp(32px,4vw,56px)}
+.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:clamp(22px,2.2vw,32px);min-height:clamp(440px,38vw,560px);color:var(--ink)}
+.r-research{background:#f5f3ef}.r-editions{background:var(--pink)}.r-tools{background:var(--cyan)}
+.route .who{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.route h3{font-size:clamp(34px,3.4vw,52px);font-weight:700;letter-spacing:-.035em;line-height:.95;margin:14px 0 12px}
+.route h3 a{color:inherit}
+.route h3 a::after{content:"";position:absolute;inset:0}
+.route .rp{font-size:16.5px;line-height:1.45;max-width:24rem}
+.route .rl{list-style:none;margin-top:auto;padding-top:20px;display:grid;gap:8px;position:relative;z-index:1}
+.route .rl a{color:var(--ink);font-weight:600;font-size:15px;border-bottom:2px solid currentColor;padding-bottom:1px}
+.route .cl{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
+.counts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;margin-top:22px}
+.counts div{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px}
+.counts b{font-size:clamp(40px,3.6vw,56px);font-weight:700;letter-spacing:-.04em;line-height:1;grid-row:span 2}
+.counts span:last-child{font-size:13px;line-height:1.2}
+.counts .st{justify-self:start}
+.r-research .st{color:var(--ink);border-color:rgba(17,17,17,.35);background:transparent}
+.fan{position:relative;display:block;height:clamp(170px,15vw,230px);margin-top:22px;z-index:1}
+.fan img{position:absolute;bottom:0;width:38%;height:auto;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:transform .25s ease}
+.fan img:nth-child(1){left:0;transform:rotate(-6deg)}.fan img:nth-child(2){left:28%;z-index:2}.fan img:nth-child(3){left:56%;transform:rotate(6deg)}
+.fan:hover img:nth-child(1){transform:rotate(-9deg) translateX(-6px)}.fan:hover img:nth-child(3){transform:rotate(9deg) translateX(6px)}
+.vm{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;align-items:center}
+.vm span{font:500 13px var(--mono);border:2px solid var(--ink);padding:8px 12px}
+.vm b{flex-basis:100%;font-size:clamp(30px,2.8vw,42px);letter-spacing:-.03em;margin-top:6px}
+.vm b::before{content:"→ "}
+.uid{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.04em;color:var(--formula);border:1px solid rgba(184,212,240,.35);padding:4px 6px 3px;border-radius:2px;margin:0 6px}
+.qa .src a{white-space:nowrap}
+.ed-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:clamp(28px,3vw,44px)}
+.ed-head .body{margin:0}
+.shelf{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.shelf img{display:block;width:100%;height:auto}
+.shelf span{display:block;margin-top:10px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.note-comm{font-size:14px}
+@media(max-width:980px){.route-grid{grid-template-columns:1fr}.route{min-height:0}.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+  .hero-rc3 .wrap{grid-template-columns:1fr;gap:28px}
+  .hero-cover{display:none}
+  .hero{padding:36px 0 56px}
+  .ed-head{grid-template-columns:1fr;gap:12px}
+  .route{padding:22px}
+  .counts b{font-size:40px}
+  .fan{height:180px}
+}
+@media(prefers-reduced-motion:reduce){.fan img{transition:none}}

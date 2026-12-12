@@ -28,7 +28,8 @@
    "lang": "RU",
    "lang_label": "Русская версия",
    "concepts": "Glossary",
-   "privacy": "Privacy"
+   "privacy": "Privacy",
+   "tools": "Tools"
   },
   "ru": {
    "foundations": "Основания",
@@ -92,7 +93,30 @@
    "q3_counts": "The claims register of v3.0 lists {T} conditional theorems, {CE} reproducible computational experiments, {HYP} hypotheses and {OQ} open questions. Every statement keeps its status.",
    "qa_src": "Verbatim from EF Foundations v3.0",
    "qa_more1": "Read §1",
-   "qa_more3": "Research programme"
+   "qa_more3": "Research programme",
+   "routes_h2": "Explore EF.",
+   "r1_who": "For researchers",
+   "r1_t": "Research.",
+   "r1_p": "The Foundations v3.0 manuscript, its claims register and every status, with DOI.",
+   "r1_l1": "Read Foundations v3.0",
+   "r1_l2": "How statuses work",
+   "r1_l3": "All publications",
+   "r2_who": "For readers",
+   "r2_t": "Editions.",
+   "r2_p": "A book series that carries the ideas to everyday life. Six volumes in preparation.",
+   "r2_l1": "See the series",
+   "r3_who": "For tool users",
+   "r3_t": "Tools.",
+   "r3_p": "Via Minima, an experimental prototype for comparing scenarios by actions, costs and evidence.",
+   "r3_l1": "Open Tools",
+   "r3_status": "Experimental prototype",
+   "counts_label": "Claims register v3.0",
+   "ed_eyebrow": "EF Editions",
+   "ed_h2": "Six books. One shelf.",
+   "ed_p": "Serious ideas, bold type and slightly ironic characters. The series is in preparation and not yet on sale.",
+   "ed_status": "In preparation",
+   "hero_cover_alt": "EF Editions 01 cover: Find a way. Via minima.",
+   "hero_cover_cap": "EF Editions 01 · in preparation"
   },
   "ru": {
    "title": "Emotional Field Theory: полевая теория информационной организации",

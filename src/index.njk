@@ -11,35 +11,61 @@ eleventyComputed:
 {%- set h = ef.s.home[lang] -%}
 {%- set ld = { "@context": "https://schema.org", "@graph": [ef.ld.website, person, foundationsWork] } -%}
 <script type="application/ld+json">{{ ld | json | safe }}</script>
-<section class="hero"><div class="wrap">
-  <div>
+{%- set qa = ef.homeQA -%}{%- set cn = qa.results.counts -%}
+<section class="hero hero-rc3"><div class="wrap">
+  <div class="hero-text">
     <p class="eyebrow">{{ h.eyebrow }}</p>
     <h1>{{ h.h1 | safe }}</h1>
     <span class="ef-rule" aria-hidden="true"></span>
     <p class="kick">Foundations of Informational Reality</p>
     <p class="sub">{{ h.sub | safe }}</p>
-    <div class="acts"><a class="btn" href="{{ 'foundations' | url(lang) }}">{{ h.cta1 }}</a><a class="more" href="/publications/foundations-v3/">{{ h.cta2 }}</a></div>
+    <div class="acts"><a class="btn" href="/publications/foundations-v3/">{{ h.r1_l1 }}</a><a class="more" href="#explore">{{ h.cta1 }} ↓</a></div>
     <p class="byline">{{ h.byline | safe }}</p>
   </div>
+  <figure class="hero-cover"><a href="#editions"><img src="/assets/editions/ed-01-800.webp" width="800" height="1280" alt="{{ h.hero_cover_alt }}" fetchpriority="high"></a><figcaption>{{ h.hero_cover_cap }}</figcaption></figure>
 </div></section>
 
-<section class="s explore"><div class="wrap">
-  <h2>Explore EF.</h2>
-  <div class="tiles">
-    <a class="tile t-lime" href="{{ 'research' | url(lang) }}"><span>Research.</span></a>
-    <a class="tile t-pink" href="{{ 'publications' | url(lang) }}"><span>Editions.</span></a>
-    <a class="tile t-cyan" href="{{ 'tools' | url(lang) }}"><span>Tools.</span></a>
+<section class="s routes" id="explore"><div class="wrap">
+  <h2>{{ h.routes_h2 }}</h2>
+  <div class="route-grid">
+    <article class="route r-research">
+      <p class="who">{{ h.r1_who }}</p>
+      <h3><a href="{{ 'research' | url(lang) }}">{{ h.r1_t }}</a></h3>
+      <p class="rp">{{ h.r1_p }}</p>
+      <div class="counts" aria-label="{{ h.counts_label }}">
+        <div><b>{{ cn['T'] }}</b>{{ 'T' | chip(lang) | safe }}<span>conditional theorems</span></div>
+        <div><b>{{ cn['CE✓'] }}</b>{{ 'CE✓' | chip(lang) | safe }}<span>computational experiments</span></div>
+        <div><b>{{ cn['HYP'] }}</b>{{ 'HYP' | chip(lang) | safe }}<span>hypotheses</span></div>
+        <div><b>{{ cn['OQ'] }}</b>{{ 'OQ' | chip(lang) | safe }}<span>open questions</span></div>
+      </div>
+      <p class="cl">{{ h.counts_label }} · DOI {{ ef.doi }}</p>
+      <ul class="rl"><li><a href="/publications/foundations-v3/">{{ h.r1_l1 }} →</a></li><li><a href="{{ 'foundations' | url(lang) }}#statuses">{{ h.r1_l2 }} →</a></li><li><a href="{{ 'publications' | url(lang) }}">{{ h.r1_l3 }} →</a></li></ul>
+    </article>
+    <article class="route r-editions">
+      <p class="who">{{ h.r2_who }}</p>
+      <h3><a href="#editions">{{ h.r2_t }}</a></h3>
+      <p class="rp">{{ h.r2_p }}</p>
+      <a class="fan" href="#editions" aria-label="{{ h.r2_l1 }}">{% for n in [1,2,3] %}<img src="/assets/editions/ed-0{{ n }}-400.webp" width="400" height="640" alt="" loading="lazy">{% endfor %}</a>
+      <ul class="rl"><li><a href="#editions">{{ h.r2_l1 }} →</a></li></ul>
+    </article>
+    <article class="route r-tools">
+      <p class="who">{{ h.r3_who }}</p>
+      <h3><a href="{{ 'tools' | url(lang) }}">{{ h.r3_t }}</a></h3>
+      <p class="rp">{{ h.r3_p }}</p>
+      <div class="vm" aria-hidden="true"><span>Actions</span><span>Costs</span><span>Evidence</span><b>Via minima</b></div>
+      <p class="cl">{{ h.r3_status }}</p>
+      <ul class="rl"><li><a href="{{ 'tools' | url(lang) }}">{{ h.r3_l1 }} →</a></li></ul>
+    </article>
   </div>
   <p class="note-comm">{{ h.hero_note }}</p>
 </div></section>
 
-{%- set qa = ef.homeQA -%}{%- set cn = qa.results.counts -%}
 <section class="s qa"><div class="wrap">
   <p class="eyebrow">{{ h.qa_eyebrow }}</p><h2>{{ h.qa_h2 | safe }}</h2>
   <div class="qa-grid">
-    <div class="q"><h3>{{ h.q1 }}</h3><div class="claim">{{ qa.study.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.study.section }} · {{ qa.study.uid }} · <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
-    <div class="q"><h3>{{ h.q2 }}</h3><div class="claim">{{ qa.differs.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.differs.section }} · {{ qa.differs.uid }} · <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
-    <div class="q"><h3>{{ h.q3 }}</h3><p class="body">{{ h.q3_counts | replace('{T}', cn['T']) | replace('{CE}', cn['CE✓']) | replace('{HYP}', cn['HYP']) | replace('{OQ}', cn['OQ']) | statusmark | safe }}</p><div class="claim">{{ qa.results.hyp.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.results.hyp.section }} · {{ qa.results.hyp.uid }} · <a href="{{ 'research' | url(lang) }}">{{ h.qa_more3 }} →</a></p></div>
+    <div class="q"><h3>{{ h.q1 }}</h3><div class="claim">{{ qa.study.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.study.section }} <span class="uid">{{ qa.study.uid }}</span> <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
+    <div class="q"><h3>{{ h.q2 }}</h3><div class="claim">{{ qa.differs.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.differs.section }} <span class="uid">{{ qa.differs.uid }}</span> <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
+    <div class="q"><h3>{{ h.q3 }}</h3><p class="body">{{ h.q3_counts | replace('{T}', cn['T']) | replace('{CE}', cn['CE✓']) | replace('{HYP}', cn['HYP']) | replace('{OQ}', cn['OQ']) | statusmark | safe }}</p><div class="claim">{{ qa.results.hyp.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.results.hyp.section }} <span class="uid">{{ qa.results.hyp.uid }}</span> <a href="{{ 'research' | url(lang) }}">{{ h.qa_more3 }} →</a></p></div>
   </div>
 </div></section>
 
@@ -71,6 +97,11 @@ eleventyComputed:
 <section class="s status"><div class="wrap two">
   <p class="body">{{ h.status_note | safe }}</p>
   <p><a class="more" href="{{ 'foundations' | url(lang) }}#statuses">{{ h.status_link }} →</a></p>
+</div></section>
+
+<section class="s editions" id="editions"><div class="wrap">
+  <div class="ed-head"><div><p class="eyebrow">{{ h.ed_eyebrow }}</p><h2>{{ h.ed_h2 }}</h2></div><p class="body">{{ h.ed_p }}</p></div>
+  <ol class="shelf">{% for n in [1,2,3,4,5,6] %}<li><img src="/assets/editions/ed-0{{ n }}-400.webp" width="400" height="640" alt="EF Editions 0{{ n }}" loading="lazy"><span>0{{ n }} · {{ h.ed_status }}</span></li>{% endfor %}</ol>
 </div></section>
 
 <section class="s"><div class="wrap two">
