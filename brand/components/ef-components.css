@@ -6,11 +6,11 @@
 .ef :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .ef a{color:inherit}
 /* type */
-.ef-display{font-weight:200;font-size:clamp(44px,6.6vw,96px);line-height:1.02;letter-spacing:-.035em}
+.ef-display{font-weight:700;font-size:clamp(56px,9vw,168px);line-height:.92;letter-spacing:-.035em}
 .ef-display-bold{font-weight:700;line-height:.9;letter-spacing:-.03em}
-.ef-h2{font-weight:200;font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.03em}
+.ef-h2{font-weight:700;font-size:clamp(36px,5.2vw,84px);line-height:.96;letter-spacing:-.03em}
 .ef-h3{font-weight:400;font-size:24px;line-height:1.25;letter-spacing:-.01em}
-.ef-lead{font-size:20px;line-height:1.55;color:var(--fg2);font-weight:300}
+.ef-lead{font-size:clamp(19px,1.7vw,24px);line-height:1.45;color:var(--fg2);font-weight:400}
 .ef-body{font-size:17px;line-height:1.65;color:var(--fg2);max-width:34rem}
 .ef-caption{font:400 13px/1.45 var(--ef-font-family-sans);color:var(--fg3)}
 .ef-eyebrow{font:400 12px/1.4 var(--ef-font-family-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}

@@ -1,7 +1,7 @@
 {
  "$schema": "./catalog.schema.json",
  "catalog": "EF Character Library",
- "version": "S01-r0",
+ "version": "1.1.0-rc.2",
  "updated": "2026-12-12",
  "owner": "ChatGPT (Creative Assets); catalog maintained by Claude (Production)",
  "drive_folder": "https://drive.google.com/drive/folders/1x6NzT4YqlJY51tRHhfwDVbNiaTySfEfq",
@@ -9,18 +9,22 @@
   "generation": "Claude never draws, generates or sources characters. Missing subject → asset request to ChatGPT (characters/requests/).",
   "production_use": "Only approval.file == 'approved' in commercial releases; 'prototype' allowed in drafts and brand book.",
   "fill_tokens": {
-   "lime": "#CCFF00",
+   "lime": "#D4FF00",
    "pink": "#FF80B5",
-   "cyan": "#00DDE8",
+   "cyan": "#00E5EF",
    "outline": "#111111",
-   "paper": "#F5F2EE"
+   "paper": "#F5F3EF",
+   "mint": "#65FFBA",
+   "violet": "#A78BFA",
+   "orange": "#FF7833"
   },
   "measured_fills_S01": {
    "lime": "≈#E0F800",
    "pink": "≈#FC82B0",
    "cyan": "≈#00F2FC",
    "note": "Sheet S01 fills drift from tokens; production assets should use token fills."
-  }
+  },
+  "fill_ground_rule": "A character may sit on a ground only if every fill differs from the ground by CIELAB ΔE ≥ 60 (computed in RC2). Blocked: cyan on mint (42), pink on violet (51), any fill on its own colour."
  },
  "items": [
   {
@@ -80,7 +84,10 @@
     "deep",
     "paper",
     "pink",
-    "cyan"
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -163,7 +170,9 @@
     "ink",
     "deep",
     "paper",
-    "lime"
+    "lime",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -245,7 +254,9 @@
    "compatible_grounds": [
     "paper",
     "lime",
-    "cyan"
+    "cyan",
+    "mint",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -331,7 +342,10 @@
     "deep",
     "paper",
     "pink",
-    "cyan"
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -416,7 +430,9 @@
     "ink",
     "deep",
     "pink",
-    "paper"
+    "paper",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -499,7 +515,9 @@
     "deep",
     "lime",
     "cyan",
-    "paper"
+    "paper",
+    "mint",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -582,7 +600,9 @@
     "cyan",
     "ink",
     "deep",
-    "paper"
+    "paper",
+    "mint",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -663,7 +683,10 @@
    "compatible_grounds": [
     "paper",
     "pink",
-    "cyan"
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -748,7 +771,9 @@
     "ink",
     "deep",
     "cyan",
-    "paper"
+    "paper",
+    "mint",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -831,7 +856,9 @@
     "ink",
     "deep",
     "paper",
-    "lime"
+    "lime",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -910,7 +937,10 @@
    "compatible_grounds": [
     "paper",
     "pink",
-    "cyan"
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",
@@ -997,7 +1027,10 @@
     "ink",
     "deep",
     "pink",
-    "paper"
+    "paper",
+    "mint",
+    "violet",
+    "orange"
    ],
    "usage_restrictions": [
     "Never on Research materials",

@@ -10,7 +10,7 @@
 <body>
 <header class="cover" style="min-height:60vh"><div id="cmark"></div><div style="align-self:end"><h1>Application<br><em>gallery</em></h1><p class="lead">Every surface below is generated from the same tokens, mark and card engine. Titles, prices and products are illustrative; nothing here is approved for release.</p><div class="meta"><span id="ver"></span><a href="../book/index.html" style="color:#B8D4F0">Brand Book →</a><a href="../editor/index.html" style="color:#B8D4F0">Card editor →</a></div></div><div></div></header>
 <main>
-<section class="ch" id="sci"><header><div><span class="no">Scientific</span><h2>EF Research</h2></div><p>Publication, report, presentation, diagrams, title page.</p></header><div class="g3" id="a"></div><div class="g3" style="margin-top:32px" id="a2"></div></section>
+<section class="ch" id="sci"><header><div><span class="no">Scientific</span><h2>EF Research</h2></div><p><a href="../viz/" style="color:inherit;text-decoration:underline">Open the visualization gallery →</a> Publication, report, presentation, diagrams, title page.</p></header><div class="g3" id="a"></div><div class="g3" style="margin-top:32px" id="a2"></div></section>
 <section class="ch" id="pub"><header><div><span class="no">Publishing</span><h2>EF Editions</h2></div><p>Covers, series, wrap, interior, EPUB.</p></header><div id="b"></div><div class="g3" style="margin-top:32px" id="b2"></div></section>
 <section class="ch dark" id="dig"><header><div><span class="no">Digital</span><h2>Website and tools</h2></div><p>Home, glossary, product page, mobile, editor, components.</p></header><div class="g2" id="c"></div></section>
 <section class="ch" id="com"><header><div><span class="no">Commerce</span><h2>EF Products</h2></div><p>Thumbnail, cover, preview, collection, product cover.</p></header><div class="g2" id="d"></div></section>
@@ -20,10 +20,10 @@
 <script type="module">
 import * as A from '../book/apps.js';
 const { EF, CATALOG } = await A.boot('..'); const $ = (s) => document.getElementById(s);
-$('cmark').innerHTML = A.mark('#F5F2EE', '#B8D4F0', 34); $('ver').textContent = `EF Brand System ${EF.version}`;
+$('cmark').innerHTML = A.mark('#F5F3EF', '#B8D4F0', 34); $('ver').textContent = `EF Brand System ${EF.version}`;
 const fix = (h) => h.replace('class="app wide"', 'class="app" style="grid-column:1/-1"');
 $('a').innerHTML = A.paperTitle() + A.reportCover() + A.bookResearch();
-$('a2').innerHTML = A.slide().replace('class="app wide"', 'class="app span2"') + A.chart() + A.schematic();
+$('a2').innerHTML = A.slide().replace('class="app wide"', 'class="app span2"') + A.schematic();
 $('b').innerHTML = fix(await A.editionsSeries()) + '<div style="height:32px"></div>' + fix(await A.wrapCover());
 $('b2').innerHTML = A.interior().replace('class="app wide"', 'class="app span2"') + A.epub();
 $('c').innerHTML = [A.siteShot('../book/img/site-home-1440.png', 'Home · emotionalfield.org 1.0.0'), A.siteShot('../book/img/site-glossary-1440.png', 'Glossary'), await A.productPage(), A.components()].map(x => x.replace('class="app wide"', 'class="app"')).join('') + `<div class="g2">${await A.mobileUI()}${A.siteShot('../book/img/site-home-390.png', 'Home · mobile 390', 'mob')}</div><figure class="app"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>brand/editor</span></div><img src="../book/img/editor.png" alt=""></div><figcaption>Interactive tool · card editor</figcaption></figure>`;

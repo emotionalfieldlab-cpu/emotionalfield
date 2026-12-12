@@ -113,6 +113,7 @@ export function validate(spec) {
   if (!fmt) issues.push({ level: 'error', msg: `Unknown format "${spec.format}"` });
   const item = spec.character ? character(spec.character) : null;
   if (spec.mode === 'research' && item) issues.push({ level: 'error', msg: 'Research mode never uses characters.' });
+  if (spec.byline && spec.mode !== 'editions') issues.push({ level: 'error', msg: 'Authorship rule: the author name appears only on authored EF Editions (mode "editions"), never on communication or product cards.' });
   if (item && !item.compatible_grounds.includes(spec.ground)) issues.push({ level: 'error', msg: `${item.id} is not compatible with the ${spec.ground} ground (${item.fills.join('/')} fill or black details).` });
   if (item && item.approval.file !== 'approved') issues.push({ level: 'warn', msg: `${item.id}: prototype file cut from the sheet. Drafts only until ChatGPT delivers the production asset.` });
   if (spec.label && EF.glossary && !EF.glossary.includes(spec.label)) issues.push({ level: 'warn', msg: `Label "${spec.label}" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision.` });
@@ -166,9 +167,11 @@ export function layout(spec, img) {
     const headBottom = out.lines[out.lines.length - 1].y + 0.22 * head.size;
     const leftBlockRight = m + Math.max(out.rule ? out.rule.w : 0, out.label ? measure(spec.label, out.label.size, 400, 0) : 0, ...(out.sub ? out.sub.lines.map(l => measure(l, out.sub.size, 400, 0)) : [0])) + 0.05 * u;
     let zoneTop = landscape ? m * 0.6 : yb + 0.04 * u;
+    if (landscape && out.mark) zoneTop = Math.max(zoneTop, out.mark.y + out.mark.h + 0.03 * u); // never cover the mark
     const bottomPad = comp.anchor === 'bleed-bottom' ? 0 : (kind === 'vertical' ? safeBottom * 0.55 : 0.045 * u);
     const zoneBottom = H - bottomPad - (spec.byline && kind !== 'landscape' ? 0.07 * u : 0) - (spec.signature === 'url' && !landscape ? 0.06 * u : 0);
-    const zoneH = Math.max(0, zoneBottom - zoneTop);
+    const zoneBottomB = out.byline ? Math.min(zoneBottom, out.byline.y - 1.9 * out.byline.size) : zoneBottom; // never cover the author line
+    const zoneH = Math.max(0, zoneBottomB - zoneTop);
     const textRight = Math.max(...out.head.widths.map(w => m + w), out.label ? m + measure(spec.label, out.label.size, 400, 0) : 0, ...(out.sub ? out.sub.lines.map(l => m + measure(l, out.sub.size, 400, 0)) : [0]));
     const zoneW = landscape ? Math.min(W * 0.5, W - m * 0.7 - textRight - 0.04 * u) : W - m * 1.2;
     const tall = H / W > 1.3;
@@ -178,13 +181,13 @@ export function layout(spec, img) {
     let x = landscape ? W - m * 0.7 - dw : W - m * 0.55 - dw;
     if (comp.anchor === 'bleed-bottom' && !landscape) x = Math.min(W - 0.03 * u - dw, (W - dw) / 2 + 0.14 * W);
     if (!landscape && comp.anchor !== 'bleed-bottom') {
-      const zt2 = headBottom + 0.035 * u, zh2 = zoneBottom - zt2;
+      const zt2 = headBottom + 0.035 * u, zh2 = zoneBottomB - zt2;
       const s2 = Math.min(maxW / img.w, zh2 / img.h); const dw2 = img.w * s2;
       const x2 = W - m * 0.55 - dw2;
       if (s2 > s && x2 >= leftBlockRight) { s = s2; x = x2; }
     }
     const dwF = img.w * s, dhF = img.h * s;
-    const yImg = zoneBottom - dhF;
+    const yImg = zoneBottomB - dhF;
     out.char = { x, y: yImg, w: dwF, h: dhF, flip: !!spec.flip && item.flip_allowed };
     out.tooSmall = dwF < W * comp.min_width_frac * 0.75 && dh < zoneH * 0.98;
   }

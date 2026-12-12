@@ -25,7 +25,7 @@ test('production requires approved files; prototypes produce a request', () => {
 });
 test('unrelated meaning → asset request for ChatGPT', () => {
   const r = selectCharacter(cat, { text: 'Quarterly tax filing in Uzbekistan', ground: 'ink' });
-  assert.equal(r.pick, null); assert.match(r.request.style_lock, /#CCFF00/);
+  assert.equal(r.pick, null); assert.match(r.request.style_lock, /#D4FF00/);
 });
 test('catalog integrity', async () => {
   const crypto = await import('node:crypto');

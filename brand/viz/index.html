@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EF · Scientific & data visualization · RC2</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root{--bg:#111111;--fg:#F5F3EF;--fg2:#B8B5AD;--fg3:#8B8880;--line:rgba(245,243,239,.10);--acc:#B8D4F0}
+body.paper{--bg:#F5F3EF;--fg:#111111;--fg2:#5E5B55;--fg3:#6B6862;--line:rgba(17,17,17,.12);--acc:#2E5E8E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 'DM Sans','EF Cyrillic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
+header.top{display:flex;justify-content:space-between;align-items:center;height:64px;border-bottom:1px solid var(--line)}
+.mk{height:22px;width:auto}
+.modes{display:flex;gap:6px}
+.modes button{font:500 13px 'DM Sans';padding:8px 14px;border:1px solid var(--line);background:transparent;color:var(--fg2);border-radius:2px;cursor:pointer;min-height:40px}
+.modes button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.hero{padding:clamp(56px,8vw,120px) 0 clamp(40px,5vw,72px)}
+.eyebrow{font:500 12.5px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h1{font-weight:700;font-size:clamp(52px,8vw,128px);line-height:.92;letter-spacing:-.035em;margin:22px 0 0;max-width:12ch}
+.rule{display:block;width:72px;height:8px;background:var(--acc);margin:36px 0 18px}
+.lead{font-size:clamp(18px,1.6vw,22px);color:var(--fg2);max-width:40rem}
+.grammar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:56px 0 0}
+.grammar div{background:var(--bg);padding:22px 22px 24px}
+.grammar b{display:block;font-weight:700;font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+.grammar p{font-size:14.5px;color:var(--fg2)}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:56px 0 0}
+.pal h4{font:500 12px 'DM Mono';letter-spacing:.14em;text-transform:uppercase;color:var(--fg3);margin-bottom:12px}
+.chips{display:flex;gap:4px}
+.chips i{flex:1;height:44px;display:block;position:relative}
+.chips i span{position:absolute;left:6px;bottom:-20px;font:400 11px 'DM Mono';color:var(--fg3)}
+.ramp{height:28px;margin-top:30px}
+.ramp+.ramp{margin-top:8px}
+.sec{border-top:1px solid var(--line);padding:clamp(56px,7vw,104px) 0 0;margin-top:clamp(56px,7vw,104px)}
+.sec>h2{font-weight:700;font-size:clamp(40px,5.6vw,84px);line-height:.94;letter-spacing:-.03em;margin-bottom:12px}
+.sec>p{color:var(--fg2);max-width:42rem;font-size:18px}
+.fig{margin-top:clamp(48px,6vw,80px)}
+.fig .meta{display:flex;gap:14px;align-items:center;font:400 12px 'DM Mono';color:var(--fg3);letter-spacing:.04em}
+.tag{font:500 11px 'DM Mono';letter-spacing:.12em;padding:4px 7px 3px;border:1px solid currentColor;border-radius:2px}
+.tag.exact{color:var(--acc)}.tag.computed{color:var(--fg)}.tag.simulated{color:#E25D06}
+body.paper .tag.simulated{color:#883500}
+.fig h3{font-weight:700;font-size:clamp(26px,2.6vw,36px);line-height:1.06;letter-spacing:-.022em;margin:14px 0 8px;max-width:30ch}
+.fig .dek{color:var(--fg2);max-width:46rem}
+.plot{position:relative;margin-top:22px}
+.plot svg{display:block;width:100%;height:auto;position:relative}
+.plot canvas{position:absolute;image-rendering:auto}
+.plot text{font-family:'DM Sans','EF Cyrillic',sans-serif}
+.plot .tk{font:400 12px 'DM Mono';fill:var(--fg3)}
+.plot .al{font-size:13px;fill:var(--fg2)}
+.plot .dl{font-size:14px;font-weight:500;fill:var(--fg)}
+.plot .an{font-size:12.5px;fill:var(--fg2)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--fg2)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.src{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font:400 12.5px/1.6 'DM Mono';color:var(--fg3);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.src button{font:500 12px 'DM Mono';background:none;border:0;color:var(--acc);cursor:pointer;padding:0;min-height:24px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cap{font:400 12px 'DM Mono';color:var(--fg3);margin-top:8px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--fg);color:var(--bg);font:400 13px/1.45 'DM Sans';padding:8px 10px;border-radius:2px;max-width:280px}
+#tip b{font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:96px;padding:32px 0 48px;font:400 12.5px 'DM Mono';color:var(--fg3)}
+@media(max-width:820px){.grammar,.pal,.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+@media print{@page{size:A4 landscape;margin:10mm}body{zoom:.56}.modes{display:none}.hero{padding:24px 0 0}.fig{break-inside:avoid;margin-top:28px}.sec{break-before:page;margin-top:0;padding-top:8px;border-top:0}.sec>h2,.sec>p{break-after:avoid}.pal,.grammar{break-inside:avoid}footer{margin-top:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span id="brand"></span><div class="modes" role="group" aria-label="Surface"><button type="button" data-m="dark" aria-pressed="true">Graphite</button><button type="button" data-m="paper" aria-pressed="false">Paper</button></div></header>
+
+<section class="hero">
+  <p class="eyebrow">EF Brand System 2.0 · RC2 · Scientific & data visualization</p>
+  <h1>Data, set with the same discipline.</h1>
+  <span class="rule"></span>
+  <p class="lead">One grammar for mathematical models, publications, analytics and interactive research. Every figure on this page is computed in your browser from the stated equations.</p>
+  <div class="grammar">
+    <div><b>A figure states its finding.</b><p>The title is the result in one sentence. The method sits in one line beneath it. Axes, units and provenance are always visible.</p></div>
+    <div><b>Provenance is part of the mark.</b><p>Every figure carries one tag: <span class="tag exact">EXACT</span> closed-form, <span class="tag computed">COMPUTED</span> numerical solution, <span class="tag simulated">SIMULATED</span> seeded random data.</p></div>
+    <div><b>Colour separates, never decorates.</b><p>One series is EF Blue. More series take the validated order below. Magnitude is one hue; polarity is blue against orange through a neutral.</p></div>
+    <div><b>Thin marks, quiet scaffold.</b><p>2 px lines, hairline grid, ticks in DM Mono, no chart borders, no 3-D, no gradients on marks. Labels sit at line ends.</p></div>
+    <div><b>One scale per axis.</b><p>No dual axes. Quantities of different scale become aligned small multiples on a shared x.</p></div>
+    <div><b>Reproducible by construction.</b><p>Equations, parameters and seeds are printed with the figure; every figure exports its data as CSV.</p></div>
+  </div>
+  <div class="pal">
+    <div><h4>Categorical · Graphite</h4><div class="chips" id="catD"></div><div class="ramp" id="seqD"></div><div class="ramp" id="divD"></div></div>
+    <div><h4>Categorical · Paper</h4><div class="chips" id="catP"></div><div class="ramp" id="seqP"></div><div class="ramp" id="divP"></div></div>
+  </div>
+</section>
+
+<section class="sec"><h2>Functions.</h2><p>Closed-form solutions drawn as exact curves, labelled where they end.</p>
+  <figure class="fig" id="f1"></figure>
+  <figure class="fig" id="f3"></figure>
+</section>
+<section class="sec"><h2>Fields.</h2><p>Scalar fields as a diverging surface with iso-lines; vector fields as integrated field lines.</p>
+  <figure class="fig" id="f2"></figure>
+</section>
+<section class="sec"><h2>Interactions.</h2><p>Coupled dynamics shown twice: as orbits in state space and as aligned time series.</p>
+  <figure class="fig" id="f4"></figure>
+  <figure class="fig" id="f7"></figure>
+</section>
+<section class="sec"><h2>Spatial models.</h2><p>Pattern formation as small multiples on one magnitude scale.</p>
+  <figure class="fig" id="f5"></figure>
+</section>
+<section class="sec"><h2>Computation.</h2><p>Dense numerical results with an aligned diagnostic panel.</p>
+  <figure class="fig" id="f6"></figure>
+</section>
+<footer>EF Brand System 2.0.0-rc.2 · viz grammar · palettes validated with the dataviz palette validator (adjacent pairs, protan/deutan ΔE ≥ 8, normal ≥ 15, contrast ≥ 3:1) · No figure here states an EF result; these are demonstrations of the grammar on standard mathematics.</footer>
+</div>
+<div id="tip" hidden></div>
+<script type="module">
+import EF from '../dist/ef-tokens.js';
+import * as M from './ef-math.js';
+import { Plot, PAL, seq, div, sw } from './ef-viz.js';
+const $ = id => document.getElementById(id);
+let mode = new URLSearchParams(location.search).get('mode') === 'paper' ? 'paper' : 'dark';
+const csv = (name, head, rows) => { const b = new Blob([head.join(',') + '\n' + rows.map(r => r.join(',')).join('\n')], { type: 'text/csv' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); };
+const fig = (id, tag, meta, title, dek, src, data) => { const el = $(id);
+  el.innerHTML = `<div class="meta"><span class="tag ${tag.toLowerCase()}">${tag}</span><span>${meta}</span></div><h3>${title}</h3><p class="dek">${dek}</p><div class="body"></div><div class="legend"></div><figcaption class="src"><span>${src}</span>${data ? '<button type="button">Data · CSV</button>' : ''}</figcaption>`;
+  if (data) el.querySelector('.src button').onclick = data; return el; };
+const cache = {};
+const get = (k, fn) => cache[k] ??= fn();
+
+function draw() {
+  document.body.className = mode === 'paper' ? 'paper' : '';
+  document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+  const P = PAL[mode], C = P.cat;
+  $('brand').innerHTML = `<svg class="mk" viewBox="${EF.mark.viewBox}"><path d="${EF.mark.partial}" fill="${P.ink}"/><path d="${EF.mark.rho}" fill="${mode === 'dark' ? '#B8D4F0' : P.ink}"/></svg>`;
+  for (const [k, m] of [['D', 'dark'], ['P', 'paper']]) {
+    $('cat' + k).innerHTML = PAL[m].cat.map(c => `<i style="background:${c}"><span>${c}</span></i>`).join('');
+    $('seq' + k).style.background = `linear-gradient(90deg,${Array.from({ length: 11 }, (_, i) => `rgb(${seq(i / 10, m)})`).join(',')})`;
+    $('div' + k).style.background = `linear-gradient(90deg,${Array.from({ length: 21 }, (_, i) => `rgb(${div(i / 10 - 1, m)})`).join(',')})`;
+  }
+
+  // F1 · oscillator
+  { const Z = [[0.1, 'ζ = 0.1 · underdamped'], [1, 'ζ = 1 · critical'], [2, 'ζ = 2 · overdamped']]; const S = get('osc', () => Z.map(([z]) => M.oscillator(z)));
+    const el = fig('f1', 'EXACT', 'Function · x(t)', 'Critical damping returns fastest without overshoot.', 'Damped harmonic oscillator x″ + 2ζω₀x′ + ω₀²x = 0, x(0) = 1, x′(0) = 0, ω₀ = 2π (period 1). Dashed: envelope ±e<sup>−ζω₀t</sup> for ζ = 0.1.', 'Closed-form solutions · 801 samples on t ∈ [0, 4]',
+      () => csv('ef-oscillator.csv', ['t', 'zeta_0.1', 'zeta_1', 'zeta_2'], S[0].map((p, i) => [p[0], p[1], S[1][i][1], S[2][i][1]])));
+    const p = new Plot(el.querySelector('.body'), { mode, x: [0, 4], y: [-1, 1], xlabel: 'time t (periods)', ylabel: 'displacement x', m: { t: 30, r: 190, b: 56, l: 64 } });
+    p.line(p.g, p.m.l, p.y(0), p.w - p.m.r, p.y(0), P.axis, 1);
+    const env = S[0].map(([t]) => [t, Math.exp(-0.1 * 2 * Math.PI * t)]); p.path(env, { stroke: P.ink3, sw: 1, dash: '4 4' }); p.path(env.map(([t, v]) => [t, -v]), { stroke: P.ink3, sw: 1, dash: '4 4' });
+    S.forEach((s, i) => p.path(s, { stroke: C[i] }));
+    const ends = S.map(s => s[s.length - 1]); const ly = [0.32, 0.02, -0.28]; S.forEach((s, i) => { const e = ends[i]; p.endLabel(e[0], e[1], Z[i][1], C[i], (p.y(ly[i]) - p.y(e[1]))); });
+    p.onHover(t => { if (t < 0 || t > 4) return null; const k = Math.round(t / 4 * 800); const v = S.map(s => s[k][1]); return { x: S[0][k][0], y: v[1], html: `<b>t = ${S[0][k][0].toFixed(3)}</b><br>${Z.map(([z], i) => `${sw(C[i])}ζ ${z}: ${v[i].toFixed(4)}`).join('<br>')}` }; });
+  }
+
+  // F3 · distributions
+  { const xs = M.linspace(-5, 5, 801); const D = [['Normal', M.pdf.normal], ['Student t, ν = 3', M.pdf.t3], ['Laplace', M.pdf.laplace]];
+    const el = fig('f3', 'EXACT', 'Distributions · unit variance', 'Equal variance, different tails.', 'Three densities with mean 0 and variance 1. Left: linear scale, where they look alike. Right: log scale, where the tails separate by orders of magnitude.', 'Closed-form densities · Student t rescaled by 1/√3 to unit variance',
+      () => csv('ef-densities.csv', ['x', 'normal', 't3_unit_var', 'laplace'], xs.map(x => [x, ...D.map(d => d[1](x))])));
+    const b = el.querySelector('.body'); b.className = 'body two'; b.innerHTML = '<div></div><div></div>';
+    const p1 = new Plot(b.children[0], { mode, w: 560, h: 420, x: [-4, 4], y: [0, 0.75], xlabel: 'x', ylabel: 'density', m: { t: 30, r: 24, b: 56, l: 56 } });
+    D.forEach(([, f], i) => p1.path(xs.filter(x => Math.abs(x) <= 4).map(x => [x, f(x)]), { stroke: C[i] }));
+    const p2 = new Plot(b.children[1], { mode, w: 560, h: 420, x: [0, 5], y: [-6, 0], yt: [-6, -5, -4, -3, -2, -1, 0], xlabel: 'x', ylabel: 'log₁₀ density', m: { t: 30, r: 24, b: 56, l: 56 } });
+    D.forEach(([, f], i) => p2.path(xs.filter(x => x >= 0).map(x => [x, Math.max(-6, Math.log10(f(x)))]), { stroke: C[i] }));
+    p2.text(p2.top, p2.x(4.95), p2.y(-2.35), 'heavy tails: t and Laplace', { anchor: 'end', cls: 'an' }); p2.text(p2.top, p2.x(4.2), p2.y(-5.2), 'Normal', { anchor: 'end', cls: 'an' });
+    el.querySelector('.legend').innerHTML = D.map(([n], i) => `<span>${sw(C[i])}${n}</span>`).join('');
+    const hov = p => p.onHover(x => { const ax = p === p2 ? Math.max(0, x) : x; if (ax < p.x.d[0] || ax > p.x.d[1]) return null; const v = D.map(d => d[1](ax)); return { x: ax, y: p === p2 ? Math.log10(v[0]) : v[0], html: `<b>x = ${ax.toFixed(2)}</b><br>${D.map(([n], i) => `${sw(C[i])}${n}: ${v[i].toExponential(2)}`).join('<br>')}` }; });
+    hov(p1); hov(p2);
+    // simulated sample
+    const smp = get('mix', () => M.mixtureSample()); const bw = 0.1, bins = new Array(70).fill(0); for (const v of smp) { const k = Math.floor((v + 3) / bw); if (k >= 0 && k < 70) bins[k]++; }
+    const hid = 'f3b'; let h = document.getElementById(hid); if (!h) { h = document.createElement('figure'); h.className = 'fig'; h.id = hid; el.after(h); }
+    const el2 = fig(hid, 'SIMULATED', `Sample · n = ${smp.length.toLocaleString('en')} · seed ${M.SEED}`, 'A sample recovers its generating density.', 'Histogram of 20,000 draws from the mixture 0.6·N(−1, 0.5²) + 0.4·N(1.5, 0.8²). The line is the exact mixture density.', 'Generator: mulberry32 + Box–Muller, seed 20261212 · bin width 0.1',
+      () => csv('ef-mixture-sample.csv', ['x'], Array.from(smp, v => [v])));
+    const p3 = new Plot(el2.querySelector('.body'), { mode, h: 400, x: [-3, 4], y: [0, 0.55], xlabel: 'x', ylabel: 'density', m: { t: 30, r: 160, b: 56, l: 64 } });
+    bins.forEach((c, k) => { const x0 = -3 + k * bw, d = c / smp.length / bw; p3.el('rect', p3.marks, { x: p3.x(x0) + 1, y: p3.y(d), width: Math.max(0, p3.x(x0 + bw) - p3.x(x0) - 2), height: p3.y(0) - p3.y(d), fill: C[0], opacity: .55 }); });
+    const ml = M.linspace(-3, 4, 401).map(x => [x, M.mixturePdf(x)]); p3.path(ml, { stroke: P.ink, sw: 2 }); p3.endLabel(4, M.mixturePdf(4), 'exact density', P.ink, -12);
+    el2.querySelector('.legend').innerHTML = `<span>${sw(C[0])}sample, bin width 0.1</span><span>${sw(P.ink)}exact mixture density</span>`;
+    p3.onHover(x => { const k = Math.floor((x + 3) / bw); if (k < 0 || k >= 70) return null; const xc = -3 + (k + .5) * bw; return { x: xc, y: bins[k] / smp.length / bw, html: `<b>[${(-3 + k * bw).toFixed(1)}, ${(-3 + (k + 1) * bw).toFixed(1)})</b><br>count ${bins[k]} · density ${(bins[k] / smp.length / bw).toFixed(3)}<br>exact ${M.mixturePdf(xc).toFixed(3)}` }; });
+  }
+
+  // F2 · dipole field
+  { const d = get('dip', () => M.dipole()); const lv = [-1.5, -1, -0.6, -0.3, -0.1, 0.1, 0.3, 0.6, 1, 1.5];
+    const el = fig('f2', 'EXACT', 'Field · potential and field lines', 'Field lines leave one charge and end on the other.', 'Two-dimensional dipole: line charges +1 at (−0.6, 0) and −1 at (0.6, 0), potential φ = ln r₋ − ln r₊. Surface: φ on a diverging scale clipped at ±2. Lines: iso-potentials at ±0.1 … ±1.5. White paths: field lines E = −∇φ integrated with RK4 from the positive charge.', 'Exact potential on a 220 × 140 grid · iso-lines by marching squares · field lines RK4, h = 0.01',
+      () => csv('ef-dipole-potential.csv', ['x', 'y', 'phi'], Array.from({ length: d.nx * d.ny }, (_, k) => { const i = k % d.nx, j = (k / d.nx) | 0; return [(d.x0 + (d.x1 - d.x0) * (i + .5) / d.nx).toFixed(4), (d.y1 - (d.y1 - d.y0) * (j + .5) / d.ny).toFixed(4), d.grid[k].toFixed(5)]; })));
+    const p = new Plot(el.querySelector('.body'), { mode, w: 960, h: 640, x: [d.x0, d.x1], y: [d.y0, d.y1], xlabel: 'x', ylabel: 'y', raster: true, grid: false, m: { t: 30, r: 40, b: 56, l: 56 } });
+    p.canvas((c, W, H) => { const img = c.createImageData(d.nx, d.ny); for (let k = 0; k < d.nx * d.ny; k++) { const [r, g, b] = div(d.grid[k] / 2, mode); img.data.set([r, g, b, 255], k * 4); } const t = document.createElement('canvas'); t.width = d.nx; t.height = d.ny; t.getContext('2d').putImageData(img, 0, 0); c.imageSmoothingEnabled = true; c.drawImage(t, 0, 0, W, H); });
+    const gx = i => d.x0 + (d.x1 - d.x0) * (i + .5) / d.nx, gy = j => d.y1 - (d.y1 - d.y0) * (j + .5) / d.ny;
+    for (const L of lv) { const segs = M.contours(d.grid, d.nx, d.ny, L); const path = segs.map(([a, b]) => `M${p.x(gx(a[0])).toFixed(1)} ${p.y(gy(a[1])).toFixed(1)}L${p.x(gx(b[0])).toFixed(1)} ${p.y(gy(b[1])).toFixed(1)}`).join(''); p.el('path', p.marks, { d: path, stroke: mode === 'dark' ? 'rgba(245,243,239,.35)' : 'rgba(17,17,17,.35)', 'stroke-width': 1, fill: 'none' }); }
+    for (const l of d.lines) p.path(l, { stroke: mode === 'dark' ? '#F5F3EF' : '#111111', sw: 1.4, op: .9 });
+    p.dot(-d.a, 0, 9, mode === 'dark' ? '#E25D06' : '#883500'); p.dot(d.a, 0, 9, mode === 'dark' ? '#3B91DC' : '#035590');
+    p.text(p.top, p.x(-d.a), p.y(0) - 18, '+1', { anchor: 'middle', cls: 'dl' }); p.text(p.top, p.x(d.a), p.y(0) - 18, '−1', { anchor: 'middle', cls: 'dl' });
+    el.querySelector('.legend').innerHTML = `<span style="display:inline-flex;align-items:center;gap:10px">φ −2 <i style="display:inline-block;width:180px;height:10px;background:linear-gradient(90deg,${Array.from({ length: 21 }, (_, i) => `rgb(${div(i / 10 - 1, mode)})`).join(',')})"></i> +2</span><span>— iso-potential</span><span>— field line</span>`;
+    p.onHover((x, y) => { if (x < d.x0 || x > d.x1 || y < d.y0 || y > d.y1) return null; return { x, y, html: `<b>(${x.toFixed(2)}, ${y.toFixed(2)})</b><br>φ = ${d.phi(x, y).toFixed(3)}` }; });
+  }
+
+  // F4 · Lotka–Volterra
+  { const starts = [[4, 1], [6, 1], [8, 1], [10, 1]]; const R = get('lv', () => starts.map(s => M.lotka(...s))); const { alpha, beta, delta, gamma } = M.LV;
+    const el = fig('f4', 'COMPUTED', 'Interaction · predator–prey', 'Every orbit circles one equilibrium; none settles.', `Lotka–Volterra: x′ = αx − βxy, y′ = δxy − γy with α = ${alpha}, β = ${beta}, δ = ${delta}, γ = ${gamma}. Four initial conditions. Left: orbits in state space around the equilibrium (γ/δ, α/β) = (3, 2). Right: prey and predator for the outer orbit on one time axis each.`, `RK4, Δt = 0.005, t ∈ [0, 30] · max relative drift of the conserved quantity V: ${Math.max(...R.map(r => r.drift)).toExponential(1)}`,
+      () => csv('ef-lotka-volterra.csv', ['orbit', 't', 'prey_x', 'predator_y'], R.flatMap((r, i) => r.pts.map(p => [i + 1, ...p.map(v => v.toFixed(5))]))));
+    const b = el.querySelector('.body'); b.className = 'body two'; b.innerHTML = '<div></div><div><div></div><div></div></div>';
+    const p = new Plot(b.children[0], { mode, w: 560, h: 520, x: [0, 14], y: [0, 7], xlabel: 'prey x', ylabel: 'predator y', m: { t: 30, r: 24, b: 56, l: 56 } });
+    R.forEach((r, i) => p.path(r.pts.map(q => [q[1], q[2]]), { stroke: C[0], sw: 1.6, op: 0.4 + 0.2 * i }));
+    p.dot(3, 2, 6, P.ink); p.text(p.top, p.x(3) + 12, p.y(2) + 4, 'equilibrium (3, 2)', { cls: 'an' });
+    const o = R[3].pts; const tsx = new Plot(b.children[1].children[0], { mode, w: 560, h: 260, x: [0, 30], y: [0, 12], xlabel: '', ylabel: 'prey x', m: { t: 30, r: 24, b: 36, l: 56 } });
+    tsx.path(o.map(q => [q[0], q[1]]), { stroke: C[0] });
+    const tsy = new Plot(b.children[1].children[1], { mode, w: 560, h: 260, x: [0, 30], y: [0, 7], xlabel: 'time t', ylabel: 'predator y', m: { t: 30, r: 24, b: 56, l: 56 } });
+    tsy.path(o.map(q => [q[0], q[2]]), { stroke: C[1] });
+    const hv = (pl, k) => pl.onHover(t => { if (t < 0 || t > 30) return null; const q = o[Math.min(o.length - 1, Math.round(t / 0.02))]; return { x: q[0], y: q[k], html: `<b>t = ${q[0].toFixed(2)}</b><br>${sw(C[0])}prey ${q[1].toFixed(3)}<br>${sw(C[1])}predator ${q[2].toFixed(3)}` }; });
+    hv(tsx, 1); hv(tsy, 2);
+    p.onHover((x, y) => { let best = null; R.forEach((r, i) => r.pts.forEach(q => { const dd = (q[1] - x) ** 2 / 4 + (q[2] - y) ** 2; if (!best || dd < best.dd) best = { dd, q, i }; })); return best && best.dd < 0.5 ? { x: best.q[1], y: best.q[2], html: `<b>orbit ${best.i + 1}</b> · t = ${best.q[0].toFixed(2)}<br>prey ${best.q[1].toFixed(3)} · predator ${best.q[2].toFixed(3)}` } : null; });
+  }
+
+  // F7 · Kuramoto
+  { const K = get('kur', () => M.kuramoto());
+    const el = fig('f7', 'SIMULATED', `Interaction · N = ${K.N} oscillators · seed ${M.SEED}`, 'Above a critical coupling, oscillators lock into step.', 'Kuramoto model θᵢ′ = ωᵢ + K r sin(ψ − θᵢ) with natural frequencies ωᵢ ~ N(0, 1). Points: order parameter r averaged over the last 600 of 1,600 steps. Line: Kuramoto’s critical coupling K<sub>c</sub> = 2 / (π g(0)) = 2√(2π)/π for the infinite system.', 'Euler, Δt = 0.05 · finite N keeps r ≈ N<sup>−½</sup> below K<sub>c</sub> · same seed for all K',
+      () => csv('ef-kuramoto.csv', ['K', 'r'], K.res.map(([k, r]) => [k.toFixed(3), r.toFixed(5)])));
+    const p = new Plot(el.querySelector('.body'), { mode, h: 440, x: [0, 4], y: [0, 1], xlabel: 'coupling K', ylabel: 'synchrony r', m: { t: 30, r: 160, b: 56, l: 64 } });
+    p.line(p.marks, p.x(K.Kc), p.m.t, p.x(K.Kc), p.h - p.m.b, P.ink2, 1, '4 4'); p.text(p.top, p.x(K.Kc) + 8, p.m.t + 14, `K꜀ = ${K.Kc.toFixed(3)}`, { cls: 'an' });
+    p.path(K.res, { stroke: C[0], sw: 1.5, op: .5 }); K.res.forEach(([k, r]) => p.dot(k, r, 4.5, C[0]));
+    p.onHover(x => { const q = K.res.reduce((a, b) => Math.abs(b[0] - x) < Math.abs(a[0] - x) ? b : a); return { x: q[0], y: q[1], html: `<b>K = ${q[0].toFixed(3)}</b><br>r = ${q[1].toFixed(3)}` }; });
+  }
+
+  // F5 · Gray–Scott
+  { const G = get('gs', () => M.grayScott());
+    const el = fig('f5', 'COMPUTED', `Spatial model · ${G.n} × ${G.n} periodic grid · seed ${M.SEED}`, 'Six seeds grow into a self-organised pattern.', `Gray–Scott reaction–diffusion: u′ = D<sub>u</sub>∇²u − uv² + F(1 − u), v′ = D<sub>v</sub>∇²v + uv² − (F + k)v with D<sub>u</sub> = ${G.Du}, D<sub>v</sub> = ${G.Dv}, F = ${G.F}, k = ${G.k}. Panels: concentration v at three times, one shared scale.`, 'Explicit Euler, Δt = 1, 5-point Laplacian · initial squares placed by the seeded generator',
+      () => csv('ef-gray-scott-final.csv', ['i', 'j', 'v'], Array.from(G.out[2].v, (v, k) => [k % G.n, (k / G.n) | 0, v.toFixed(5)])));
+    const b = el.querySelector('.body'); b.className = 'body three'; b.style.marginTop = '22px';
+    const vmax = 0.4;
+    b.innerHTML = G.out.map(s => `<div><canvas width="${G.n}" height="${G.n}" style="width:100%;aspect-ratio:1;display:block;image-rendering:auto"></canvas><div class="cap">t = ${s.t.toLocaleString('en')}</div></div>`).join('');
+    G.out.forEach((s, i) => { const cv = b.querySelectorAll('canvas')[i], c = cv.getContext('2d'), img = c.createImageData(G.n, G.n); for (let k = 0; k < s.v.length; k++) img.data.set([...seq(s.v[k] / vmax, mode), 255], k * 4); c.putImageData(img, 0, 0);
+      cv.onpointermove = e => { const r = cv.getBoundingClientRect(); const ii = Math.floor((e.clientX - r.left) / r.width * G.n), jj = Math.floor((e.clientY - r.top) / r.height * G.n); const tip = $('tip'); tip.hidden = false; tip.innerHTML = `<b>t = ${s.t}</b> · cell (${ii}, ${jj})<br>v = ${s.v[jj * G.n + ii].toFixed(3)}`; tip.style.left = e.clientX + 16 + 'px'; tip.style.top = e.clientY + 16 + 'px'; }; cv.onpointerleave = () => $('tip').hidden = true; });
+    el.querySelector('.legend').innerHTML = `<span style="display:inline-flex;align-items:center;gap:10px">v 0 <i style="display:inline-block;width:180px;height:10px;background:linear-gradient(90deg,${Array.from({ length: 11 }, (_, i) => `rgb(${seq(i / 10, mode)})`).join(',')})"></i> ${vmax}</span>`;
+  }
+
+  // F6 · logistic map
+  { const L = get('lg', () => M.logistic()); const r1 = 3, r2 = 1 + Math.sqrt(6), rinf = 3.569946;
+    const el = fig('f6', 'COMPUTED', 'Computation · logistic map', 'Order breaks into chaos through period doubling.', 'Long-run states of x<sub>n+1</sub> = r x<sub>n</sub>(1 − x<sub>n</sub>) for 1,100 values of r (top) and the Lyapunov exponent λ(r) on the same r axis (bottom). λ > 0 marks chaos; the windows where λ dips below zero are periodic orbits inside chaos.', 'x₀ = 0.5 · 1,000 transient iterations discarded · 240 states plotted · λ averaged over 960 iterations · marked: r₁ = 3, r₂ = 1 + √6, r<sub>∞</sub> ≈ 3.5699',
+      () => csv('ef-logistic-lyapunov.csv', ['r', 'lyapunov'], L.lyap.map(([r, l]) => [r.toFixed(5), l.toFixed(5)])));
+    const b = el.querySelector('.body'); b.innerHTML = '<div></div><div></div>';
+    const p = new Plot(b.children[0], { mode, h: 420, x: [L.r0, L.r1], y: [0, 1], xlabel: '', ylabel: 'long-run x', raster: true, m: { t: 30, r: 40, b: 36, l: 64 } });
+    p.canvas((c, W, H) => { c.fillStyle = mode === 'dark' ? 'rgba(184,212,240,.55)' : 'rgba(3,85,144,.5)'; for (let i = 0; i < L.pts.length; i += 2) c.fillRect((L.pts[i] - L.r0) / (L.r1 - L.r0) * W, (1 - L.pts[i + 1]) * H, 1.2, 1.2); });
+    const q = new Plot(b.children[1], { mode, h: 260, x: [L.r0, L.r1], y: [-1.5, 0.75], yt: [-1.5, -1, -0.5, 0, 0.5], xlabel: 'growth rate r', ylabel: 'Lyapunov exponent λ', m: { t: 30, r: 40, b: 56, l: 64 } });
+    q.line(q.marks, q.m.l, q.y(0), q.w - q.m.r, q.y(0), P.ink2, 1);
+    q.path(L.lyap.map(([r, l]) => [r, Math.max(-1.5, l)]), { stroke: C[1], sw: 1.4 });
+    for (const [pl, show] of [[p, true], [q, false]]) for (const [rv, nm] of [[r1, 'r₁'], [r2, 'r₂'], [rinf, 'r∞']]) { pl.line(pl.marks, pl.x(rv), pl.m.t, pl.x(rv), pl.h - pl.m.b, P.axis, 1, '3 4'); if (show) pl.text(pl.top, pl.x(rv) + 4, pl.m.t + 12, nm, { cls: 'an' }); }
+    q.onHover(r => { if (r < L.r0 || r > L.r1) return null; const k = Math.round((r - L.r0) / (L.r1 - L.r0) * (L.lyap.length - 1)); const [rr, l] = L.lyap[k]; return { x: rr, y: Math.max(-1.5, l), html: `<b>r = ${rr.toFixed(4)}</b><br>λ = ${l.toFixed(3)} · ${l > 0 ? 'chaotic' : 'periodic'}` }; });
+  }
+}
+document.querySelector('.modes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { mode = b.dataset.m; draw(); } });
+await document.fonts.ready; draw(); document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

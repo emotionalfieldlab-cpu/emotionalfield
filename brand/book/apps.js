@@ -5,7 +5,7 @@ import * as E from '../lib/ef-card.js';
 let EF; const C = {};
 export async function boot(base = '..') {
   const r = await E.init({ base }); EF = r.EF;
-  Object.assign(C, { ink: '#111111', deep: '#0A0A0A', paper: '#F5F2EE', blue: '#B8D4F0', blueDeep: '#2E5E8E', lime: '#CCFF00', pink: '#FF80B5', cyan: '#00DDE8', t2: '#B1AEA6', t3: '#8B8880', l2: '#5E5B55', l3: '#6B6862', paper2: '#EBE7E1' });
+  Object.assign(C, { ink: '#111111', deep: '#0A0A0A', paper: '#F5F3EF', blue: '#B8D4F0', blueDeep: '#2E5E8E', lime: '#D4FF00', pink: '#FF80B5', cyan: '#00E5EF', t2: '#B1AEA6', t3: '#8B8880', l2: '#5E5B55', l3: '#6B6862', paper2: '#EBE7E1' });
   return r;
 }
 export const mark = (d = C.paper, r = C.blue, h = 24, extra = '') => `<svg class="mk" viewBox="${EF.mark.viewBox}" style="height:${h}px;width:auto;display:block${extra}" aria-label="EF"><path d="${EF.mark.partial}" fill="${d}"/><path d="${EF.mark.rho}" fill="${r}"/></svg>`;
@@ -36,7 +36,7 @@ export function slide() {
     <div><div class="mono xs c3">§ 6 · SECTION</div><h3 class="thin" style="font-size:1.9em;line-height:1.05;margin:.4em 0 .6em;letter-spacing:-.03em">One idea<br>per slide.</h3>
     <div class="xs" style="color:${C.l2};max-width:22em">A short statement with its status chip and section reference. No decoration.</div>
     <div style="margin-top:1.2em"><span class="chip" style="color:${C.blueDeep};border-color:rgba(46,94,142,.4)">[DEF]</span> <span class="chip c3">§6</span></div></div>
-    <div>${chart(true)}</div>
+    <div><img src="../book/img/viz-f1-paper.png" alt="Figure in the EF grammar" style="width:100%;display:block"></div>
     <div class="foot mono xs c3" style="left:6%;right:6%"><span>${'EF Foundations v3.0'}</span><span>12</span></div></div>`);
 }
 export function chart(mini = false) {
@@ -78,16 +78,16 @@ export async function editionsSeries() {
 export async function wrapCover() {
   const front = await card({ headline: 'Find|a way.', label: 'Via minima', ground: 'ink', character: 'EF-CHR-S01-01', format: 'ebook-cover', eyebrow: 'EF Editions · 01', byline: 'Elena Pavlova', mode: 'editions' }, 'book-c');
   return frame('Back · spine · front (print wrap)', `<div class="wrap3">
-    <div class="sheet book" style="background:${C.ink};color:${C.paper};padding:12% 11%"><div class="xs" style="color:${C.t2};max-width:16em;line-height:1.55">Back-cover copy sits in a single narrow column, DM Sans Light. One idea, three to five sentences.</div>
+    <div class="sheet book" style="background:${C.ink};color:${C.paper};padding:12% 11%"><div class="xs" style="color:${C.t2};max-width:16em;line-height:1.55">Back-cover copy sits in a single narrow column, DM Sans Regular. One idea, three to five sentences.</div>
       <div style="margin-top:10%">${lines(5, [100, 92, 96, 88, 60], 'rgba(245,242,238,.14)', 5, 7)}</div>
       <div class="foot" style="left:11%;right:11%;bottom:8%"><span>${mark(C.paper, C.blue, 14)}</span><span style="background:#fff;width:34%;aspect-ratio:2/1;display:block"></span></div></div>
     <div class="spine" style="background:${C.ink}"><span class="vert">Find a way.&nbsp;&nbsp;<span style="color:${C.blue}">Via minima</span></span><span style="position:absolute;bottom:4%;left:50%;transform:translateX(-50%)">${mark(C.paper, C.blue, 12)}</span></div>
     ${front}</div>`, 'wide');
 }
 export function interior() {
-  const p = 'This spread shows the EF Editions text block: DM Sans Light at 10.5 pt on 15.75 pt leading, a single column of about sixty-five characters, generous outer margins and a quiet running head. Headings stay light and large; emphasis comes from space, not from colour. Footnotes and § references use DM Mono at a smaller size. Pages are numbered at the outer foot.';
+  const p = 'This spread shows the EF Editions text block: DM Sans Regular at 10.5 pt on 15.75 pt leading, a single column of about sixty-five characters, generous outer margins and a quiet running head. Headings are bold and large; emphasis comes from space, not from colour. Footnotes and § references use DM Mono at a smaller size. Pages are numbered at the outer foot.';
   return frame('Interior spread · chapter opener and text page', `<div class="spread">
-    <div class="sheet book paper" style="padding:12% 12% 10% 14%"><div class="mono xs c3">CHAPTER</div><div class="thin" style="font-size:4.2em;line-height:1;letter-spacing:-.04em;margin:.12em 0 .3em">01</div><h3 class="thin" style="font-size:1.6em;line-height:1.08;letter-spacing:-.03em">The chapter title, set light and large</h3>
+    <div class="sheet book paper" style="padding:12% 12% 10% 14%"><div class="mono xs c3">CHAPTER</div><div class="thin" style="font-size:4.2em;line-height:1;letter-spacing:-.04em;margin:.12em 0 .3em">01</div><h3 class="thin" style="font-size:1.6em;line-height:1.08;letter-spacing:-.03em">The chapter title, set bold and large</h3>
       <div class="foot mono xs c3" style="left:14%;right:12%"><span>2</span><span></span></div></div>
     <div class="sheet book paper" style="padding:12% 14% 10% 12%"><div class="mono xs c3" style="margin-bottom:12%">EF EDITIONS · FIND A WAY.</div>
       <p class="bk">${p}</p><p class="bk">${p.slice(0, 210)}…</p><p class="bk xs c3" style="font-family:'DM Mono';margin-top:1.2em">¹ Source: EF Foundations v3.0, §8.5.</p>
@@ -96,7 +96,7 @@ export function interior() {
 export function epub() {
   return frame('EPUB (reflowable) and PDF (fixed) on a phone', `<div class="phone paper" style="padding:12% 9%">
     <div class="mono xs c3" style="margin-bottom:1.2em">CHAPTER 01</div><h3 class="thin" style="font-size:1.6em;line-height:1.08;letter-spacing:-.03em;margin-bottom:.8em">The chapter title</h3>
-    <p class="bk" style="font-size:.78em">EPUB inherits the same scale: body 1 em DM Sans Light, line-height 1.55, headings light. Characters appear only on the cover and chapter openers, never inside the text.</p>
+    <p class="bk" style="font-size:.78em">EPUB inherits the same scale: body 1 em DM Sans Regular, line-height 1.55, headings bold. Characters appear only on the cover and chapter openers, never inside the text.</p>
     ${lines(7, [100, 95, 98, 90, 96, 99, 64], 'rgba(17,17,17,.12)', 5, 8)}</div>`);
 }
 

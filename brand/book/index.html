@@ -17,7 +17,7 @@
   <div id="tocmark"></div>
   <span class="ver" id="ver">Brand Book 2.0</span>
   <nav id="toc"></nav>
-  <div class="tools"><a href="../editor/index.html">Card editor →</a><a href="../gallery/index.html">Application gallery →</a><a href="../dist/ef-tokens.json">Design tokens (JSON) →</a><a href="../characters/catalog.json">Character catalog →</a></div>
+  <div class="tools"><a href="../editor/index.html">Card editor →</a><a href="../gallery/index.html">Application gallery →</a><a href="../viz/index.html">Visualization gallery →</a><a href="../dist/ef-tokens.json">Design tokens (JSON) →</a><a href="../characters/catalog.json">Character catalog →</a></div>
 </aside>
 <main>
 <header class="cover">
@@ -40,7 +40,7 @@
       <table class="tb"><tr><th>Element</th><th>Rule</th></tr>
       <tr><td>Mark ∂ρ</td><td>The author's original mark, unchanged geometry.</td></tr>
       <tr><td>Type</td><td>One family: DM Sans (Cyrillic through a matched companion), DM Mono for technical labels.</td></tr>
-      <tr><td>Colour</td><td>Graphite, Off White, EF Blue; three acid accents only in Products and Communication.</td></tr>
+      <tr><td>Colour</td><td>Black, Graphite, Off White, EF Blue; six expressive colours for Editions, Products and Communication, one per surface.</td></tr>
       <tr><td>Grammar</td><td>Headline → short rule → concept label. One idea per surface.</td></tr>
       <tr><td>Epistemics</td><td>Design never raises the status of a claim (Production Standard §2).</td></tr></table>
       <h3 class="sub">What EF visual is not</h3>
@@ -55,8 +55,8 @@
   <div class="modes" id="modes"></div>
   <h3 class="sub">Mode matrix</h3>
   <table class="tb"><tr><th></th><th>Research</th><th>Editions</th><th>Products</th><th>Communication</th></tr>
-  <tr><td>Grounds</td><td>Off White, Deep Black</td><td>Off White, Graphite, accents for series</td><td>Graphite + all three accents</td><td>All six grounds</td></tr>
-  <tr><td>Display type</td><td>DM Sans 200</td><td>DM Sans 200 (serious) or 700 (popular)</td><td>DM Sans 700</td><td>DM Sans 700</td></tr>
+  <tr><td>Grounds</td><td>Off White, Deep Black</td><td>Off White, Graphite, accents for series</td><td>Graphite + one expressive colour</td><td>All nine grounds</td></tr>
+  <tr><td>Display type</td><td>DM Sans 700</td><td>DM Sans 700 (serious) or 700 (popular)</td><td>DM Sans 700</td><td>DM Sans 700</td></tr>
   <tr><td>Characters</td><td>Never</td><td>Covers and openers, by audience</td><td>Where it fits the product</td><td>Default</td></tr>
   <tr><td>Accent</td><td>EF Blue only</td><td>One accent per title</td><td>One accent per surface</td><td>One accent per surface</td></tr>
   <tr><td>Required metadata</td><td>Status labels, §, DOI</td><td>Author, series no.</td><td>[PRODUCT] claims only</td><td>Concept label from glossary</td></tr></table>
@@ -93,36 +93,44 @@
 
 <!-- 05 -->
 <section class="ch" id="s05" data-t="Colour">
-  <header><div><span class="no">05</span><h2>Colour system</h2></div><p>The identity's colours stay. Three acid accents are added for characters and commercial grounds, and nothing else without a reason.</p></header>
+  <header><div><span class="no">05</span><h2>Colour system</h2></div><p>Four core colours carry the identity. Six expressive colours are free compositional tools for grounds, characters, book series and products: none of them carries a fixed scientific or emotional meaning. One expressive colour per surface unless data needs more.</p></header>
   <h3 class="sub">Core identity</h3><div class="g4" id="core"></div>
-  <h3 class="sub">Commercial accents</h3><div class="g4" id="accent"></div>
+  <h3 class="sub">Expressive palette</h3><div class="g3" id="accent"></div>
   <h3 class="sub">Functional tokens</h3><div class="g4" id="func"></div>
   <div class="g2" style="margin-top:48px">
     <div><h3 class="sub" style="margin-top:0">Ground → ink pairs</h3><p class="t">The only valid pairings. Light type never sits on an accent ground; EF Blue type sits only on dark grounds.</p><div class="g3" id="pairs"></div></div>
     <div><h3 class="sub" style="margin-top:0">Contrast (WCAG 2.2)</h3><div id="contrast"></div></div>
   </div>
-  <h3 class="sub">Verification against approved references</h3>
-  <table class="tb"><tr><th>Token</th><th>Brief</th><th>Measured on approved cards</th><th>Measured in character fills (sheet S01)</th><th>Decision</th></tr>
-  <tr><td>Graphite Black</td><td class="m">#111111</td><td class="m">#111113</td><td class="m">—</td><td>Keep</td></tr>
-  <tr><td>Off White</td><td class="m">#F5F2EE</td><td class="m">#F6F1EE</td><td class="m">#F8F4F0</td><td>Keep</td></tr>
-  <tr><td>Acid Lime</td><td class="m">#CCFF00</td><td class="m">#CCF000–#CCF600 (screen capture)</td><td class="m">≈ #E0F800</td><td>Keep #CCFF00; ask ChatGPT to use token fills</td></tr>
-  <tr><td>Hot Pink</td><td class="m">#FF80B5</td><td class="m">≈ #F67EAE</td><td class="m">≈ #FC82B0</td><td>Keep</td></tr>
-  <tr><td>Electric Cyan</td><td class="m">#00DDE8</td><td class="m">≈ #00DEE6</td><td class="m">≈ #00F2FC</td><td>Keep #00DDE8; fills drift brighter</td></tr></table>
-  <p class="t" style="margin-top:12px">The card values come from phone screenshots (JPEG, display profile) and are approximate; ChatGPT's palette note lists #D4FF00 and #00E5EF, which are not used. Acid Mint, Violet and Electric Orange from that note are not added: the brief keeps three accents.</p>
+  <h3 class="sub">Synchronised with the author's RC2 decision</h3>
+  <table class="tb"><tr><th>Colour</th><th>RC1 token</th><th>RC2 token (single value)</th><th>Measured on approved images</th><th>Note</th></tr>
+  <tr><td>Off White</td><td class="m">#F5F2EE</td><td class="m">#F5F3EF</td><td class="m">#F6F1EE (cards)</td><td>Replaced everywhere: tokens, engine, site, book</td></tr>
+  <tr><td>Acid Lime</td><td class="m">#CCFF00</td><td class="m">#D4FF00</td><td class="m">≈ #CCF400 (cards) · ≈ #E0F800 (cat fills)</td><td>Closer to the drawn fills than RC1</td></tr>
+  <tr><td>Electric Cyan</td><td class="m">#00DDE8</td><td class="m">#00E5EF</td><td class="m">≈ #00DEE6 (cards) · ≈ #00F2FC (cat fills)</td><td>Replaced everywhere</td></tr>
+  <tr><td>Black · Graphite · EF Blue · Hot Pink</td><td class="m">unchanged</td><td class="m">#0A0A0A · #111111 · #B8D4F0 · #FF80B5</td><td class="m">match</td><td>—</td></tr>
+  <tr><td>Acid Mint · Violet · Electric Orange</td><td class="m">—</td><td class="m">#65FFBA · #A78BFA · #FF7833</td><td class="m">no approved image yet</td><td>New grounds; graphite ink only</td></tr></table>
+  <h3 class="sub">Combination matrix</h3>
+  <p class="t">Every ink on every surface, WCAG 2.2 contrast computed from the tokens. <b>Body</b> ≥ 4.5 : 1, <b>large</b> ≥ 3 : 1 (headlines, rules, marks), <b>—</b> never as text. On every expressive ground the ink is Graphite; Off White and EF Blue never sit on an expressive ground.</p>
+  <div id="matrix" style="overflow-x:auto"></div>
+  <h3 class="sub">Characters on grounds</h3>
+  <p class="t">A character may sit on a ground only when every fill differs from it by CIELAB ΔE ≥ 60. Blocked by this rule: cyan cats on Acid Mint (ΔE 42), pink cats on Violet (ΔE 51), any cat on its own fill colour. The engine and the editor enforce it from the catalogue.</p>
+  <div id="charmatrix" style="overflow-x:auto"></div>
+  <h3 class="sub">Data palette</h3>
+  <p class="t">Thin chart marks cannot use neon grounds: they glare on Graphite and vanish on paper. Charts use the same six hues moved into the chart lightness band, validated for colour-vision deficiency. Full specification and gallery: §10 and <a href="../viz/">viz/</a>.</p>
+  <div class="g2" id="datapal"></div>
   <h3 class="sub">Print (CMYK)</h3>
   <table class="tb"><tr><th>Colour</th><th>Screen</th><th>Process build to proof (FOGRA51 / ISO Coated v3)</th><th>When it must glow</th></tr>
   <tr><td>Graphite</td><td class="m">#111111</td><td class="m">C60 M50 Y50 K100 rich black (large areas); K100 for type</td><td>—</td></tr>
-  <tr><td>Off White</td><td class="m">#F5F2EE</td><td class="m">Uncoated natural stock, no ink; or C0 M2 Y4 K2</td><td>—</td></tr>
+  <tr><td>Off White</td><td class="m">#F5F3EF</td><td class="m">Uncoated natural stock, no ink; or C0 M2 Y4 K2</td><td>—</td></tr>
   <tr><td>EF Blue</td><td class="m">#B8D4F0</td><td class="m">C28 M8 Y0 K0</td><td>—</td></tr>
-  <tr><td>Acid Lime</td><td class="m">#CCFF00</td><td class="m">C25 M0 Y100 K0 (duller than screen)</td><td>Pantone fluorescent spot, chosen from a printed swatch</td></tr>
+  <tr><td>Acid Lime</td><td class="m">#D4FF00</td><td class="m">C25 M0 Y100 K0 (duller than screen)</td><td>Pantone fluorescent spot, chosen from a printed swatch</td></tr>
   <tr><td>Hot Pink</td><td class="m">#FF80B5</td><td class="m">C0 M58 Y0 K0</td><td>Fluorescent pink spot</td></tr>
-  <tr><td>Electric Cyan</td><td class="m">#00DDE8</td><td class="m">C70 M0 Y15 K0</td><td>Spot cyan or fluorescent blue-green</td></tr></table>
+  <tr><td>Electric Cyan</td><td class="m">#00E5EF</td><td class="m">C70 M0 Y15 K0</td><td>Spot cyan or fluorescent blue-green</td></tr><tr><td>Acid Mint</td><td class="m">#65FFBA</td><td class="m">C50 M0 Y40 K0</td><td>Fluorescent green spot</td></tr><tr><td>Violet</td><td class="m">#A78BFA</td><td class="m">C40 M45 Y0 K0</td><td>Pantone violet spot</td></tr><tr><td>Electric Orange</td><td class="m">#FF7833</td><td class="m">C0 M65 Y85 K0</td><td>Fluorescent orange spot</td></tr></table>
   <p class="t" style="margin-top:12px">These builds are starting points, not measured conversions: the acid colours are outside the CMYK gamut. Every printed product gets a contract proof before the run.</p>
 </section>
 
 <!-- 06 -->
 <section class="ch" id="s06" data-t="Typography">
-  <header><div><span class="no">06</span><h2>Typography</h2></div><p>DM Sans carries everything, from a scientific title page to an acid cat card. Weight does the work: 200 for science and the website, 700 for products and communication.</p></header>
+  <header><div><span class="no">06</span><h2>Typography</h2></div><p>Bold Editorial. DM Sans 700 sets every display line, on covers, cards, the website and report titles, as on the approved cover <i>Find a way.</i> Text runs at 400, titles at 600, technical labels in DM Mono 500. Weights below 400 are retired.</p></header>
   <div id="specimen"></div>
   <h3 class="sub">Scale</h3><div class="scale" id="scale"></div>
   <h3 class="sub">Roles</h3><div id="roles"></div>
@@ -133,11 +141,11 @@
   <p class="t">Tables and data use tabular lining figures (<span class="ef-mono">font-variant-numeric: tabular-nums</span>). Formulas are set in the KaTeX/LaTeX default math font, never in DM Sans, and appear only where they carry meaning, with their status and §. Identifiers, DOIs and section numbers use DM Mono.</p>
   <h3 class="sub">By medium</h3>
   <table class="tb"><tr><th>Medium</th><th>Display</th><th>Text</th><th>Notes</th></tr>
-  <tr><td>Interface (desktop)</td><td>200, clamp(44–96 px), lh 1.02, −0.035 em</td><td>300, 17/28 px</td><td>Labels DM Mono 12 px, +0.14 em, caps</td></tr>
-  <tr><td>Interface (mobile)</td><td>200, 44 px min</td><td>300, 17/28 px</td><td>Touch targets ≥ 44 px</td></tr>
-  <tr><td>Cards</td><td>700, 14.5 % of width, lh 0.90, −0.03 em</td><td>Label 400, 5.2 % of width</td><td>Automatic fit, 2–3 lines, min 8.5 %</td></tr>
-  <tr><td>Books (Editions)</td><td>200, 28–60 pt</td><td>300, 10.5/15.75 pt</td><td>~65 characters per line</td></tr>
-  <tr><td>Research PDFs</td><td>200, 24–40 pt</td><td>400, 10/14.5 pt</td><td>Math in LaTeX default; status chips</td></tr></table>
+  <tr><td>Interface (desktop)</td><td class="m">700, clamp(56–132 px), lh 0.92, −0.03 em</td><td class="m">400, 17/28 px</td><td>Eyebrows DM Mono 500, 12.5 px, +0.16 em, caps, EF Blue</td></tr>
+  <tr><td>Interface (mobile)</td><td class="m">700, 50–72 px</td><td class="m">400, 17/28 px</td><td>Touch targets ≥ 44 px</td></tr>
+  <tr><td>Cards</td><td class="m">700, 14.5 % of width, lh 0.90, −0.03 em</td><td class="m">Label 400, 5.2 % of width</td><td>Automatic fit, 2–3 lines, min 8.5 %</td></tr>
+  <tr><td>Books (Editions)</td><td class="m">700, 28–60 pt</td><td class="m">400, 10.5/15.75 pt</td><td>~65 characters per line</td></tr>
+  <tr><td>Research PDFs</td><td class="m">700, 24–40 pt</td><td class="m">400, 10/14.5 pt</td><td>Math in LaTeX default; status chips</td></tr></table>
   <h3 class="sub">Licences</h3>
   <table class="tb lic"><tr><th>Font</th><th>Licence</th><th>Commercial products, PDFs, apps</th><th>Shipping inside templates</th></tr>
   <tr><td>DM Sans, DM Mono</td><td>SIL Open Font License 1.1</td><td>Allowed, including embedding</td><td>Allowed with OFL.txt included; may not be sold on their own</td></tr>
@@ -182,14 +190,28 @@
 
 <!-- 10 -->
 <section class="ch" id="s10" data-t="Scientific design">
-  <header><div><span class="no">10</span><h2>Scientific design</h2></div><p>EF Research: strict, light and quiet. No characters, no acid colours. EF Blue only as a single accent, EF Blue Deep on paper.</p></header>
+  <header><div><span class="no">10</span><h2>Scientific design</h2></div><p>EF Research: strict and exact. No characters, no neon grounds. Figures follow one grammar: the title states the finding, the method sits beneath it, every figure carries its provenance (exact, computed or simulated) and exports its data.</p></header>
   <div class="g3" id="sci"></div>
   <div class="g2" style="margin-top:32px" id="sci2"></div>
+  <h3 class="sub">Visualization grammar · RC2</h3>
+  <p class="t">Rendered by <span class="m">viz/ef-viz.js</span> from equations in <span class="m">viz/ef-math.js</span>. Graphite for screens and talks, Paper for publications. The live gallery has hover read-outs and CSV export for every figure.</p>
+  <div class="g2 vizg">
+    <figure class="app"><img src="img/viz-f2-dark.png" alt="Dipole field"><figcaption>Field · exact potential, iso-lines, RK4 field lines</figcaption></figure>
+    <figure class="app"><img src="img/viz-f6-dark.png" alt="Logistic map"><figcaption>Computation · bifurcation and Lyapunov exponent</figcaption></figure>
+    <figure class="app"><img src="img/viz-f1-paper.png" alt="Oscillator"><figcaption>Function · exact solutions, labels at line ends (Paper)</figcaption></figure>
+    <figure class="app"><img src="img/viz-f4-paper.png" alt="Lotka–Volterra"><figcaption>Interaction · orbits and aligned time series (Paper)</figcaption></figure>
+    <figure class="app"><img src="img/viz-f5-dark.png" alt="Gray–Scott"><figcaption>Spatial model · small multiples on one sequential scale</figcaption></figure>
+    <figure class="app"><img src="img/viz-f7-paper.png" alt="Kuramoto"><figcaption>Simulated · seed printed on the figure (Paper)</figcaption></figure>
+  </div>
 </section>
 
 <!-- 11 -->
 <section class="ch" id="s11" data-t="Publishing design">
-  <header><div><span class="no">11</span><h2>Publishing design</h2></div><p>EF Editions: a contemporary collectible series. Serious titles keep the Research look; popular titles use the card grammar and a character on the cover.</p></header>
+  <header><div><span class="no">11</span><h2>Publishing design</h2></div><p>EF Editions: a collectible series built on the master reference, the approved cover <i>Find a way. — Via minima</i>. Same grid, same type, one expressive ground per title, one approved character.</p></header>
+  <figure class="app wide"><img src="img/editions-series.png" alt="EF Editions series"><figcaption>EF Editions 01–06 · 01 is the approved master; 02–06 apply the same template to approved S01 headlines (illustrative titles, not approved books)</figcaption></figure>
+  <figure class="app wide" style="margin-top:24px"><img src="img/editions-products.png" alt="Digital and applied editions"><figcaption>Applied product · digital edition cover 1280×720 · marketplace thumbnail 1200×1200</figcaption></figure>
+  <h3 class="sub">Authorship rule</h3>
+  <table class="tb"><tr><th>Surface</th><th>Author name</th></tr><tr><td>Authored books and digital editions (mode <span class="m">editions</span>)</td><td>Yes: ELENA PAVLOVA, DM Mono, bottom left of the front cover, on the spine optional</td></tr><tr><td>Research publications</td><td>Yes, in the scientific form: name, affiliation, ORCID</td></tr><tr><td>Communication cards, social posts, product cards, thumbnails</td><td>Never. The engine blocks a byline outside <span class="m">editions</span></td></tr><tr><td>Product pages</td><td>In the product description only, not on the image</td></tr></table>
   <div class="g3" id="pub1"></div>
   <div class="g2" style="margin-top:32px" id="pub2"></div>
   <div class="g3" style="margin-top:32px" id="pub3"></div>
@@ -199,7 +221,7 @@
 
 <!-- 12 -->
 <section class="ch" id="s12" data-t="Digital design">
-  <header><div><span class="no">12</span><h2>Digital design</h2></div><p>The website is the reference implementation: Deep Black, light display type, DM Mono labels, one blue accent. New pages extend it; they do not restyle it.</p></header>
+  <header><div><span class="no">12</span><h2>Digital design</h2></div><p>The website follows the cover, not the other way round: one bold display line per screen, the EF Blue rule, calm space, three expressive tiles as the only colour fields. Shown: the RC2 private preview (not published).</p></header>
   <div class="g2" id="dig1"></div>
   <div class="g2" style="margin-top:32px" id="dig2"></div>
   <div class="g2" style="margin-top:32px" id="dig3"></div>
@@ -300,7 +322,7 @@ import * as E from '../lib/ef-card.js';
 import { selectCharacter } from '../lib/ef-select.js';
 const { EF, CATALOG } = await A.boot('..');
 const $ = (s) => document.getElementById(s); const T = EF.tokens;
-const C = { ink: '#111111', paper: '#F5F2EE', blue: '#B8D4F0', deep: '#0A0A0A' };
+const C = { ink: '#111111', paper: '#F5F3EF', blue: '#B8D4F0', deep: '#0A0A0A' };
 $('ver').textContent = `Brand Book · ${EF.version}`; $('cver').textContent = `${EF.version} · 12.12.2026 · for approval`;
 $('tocmark').innerHTML = A.mark(C.ink, C.ink, 26); $('cmark').innerHTML = A.mark(C.paper, C.blue, 34);
 $('toc').innerHTML = [...document.querySelectorAll('section.ch')].map(s => `<a href="#${s.id}"><b>${s.id.slice(1)}</b><span>${s.dataset.t}</span></a>`).join('');
@@ -314,7 +336,7 @@ const modeCards = await Promise.all([
 const md = [['EF Research', 'Publications, papers, models, academic documents. Strict scientific aesthetic. No characters.'], ['EF Editions', 'Books, essays, series. Collectible publishing look; characters by audience.'], ['EF Products', 'Tools, apps, methods, Agent Skills. Strict type with acid cats where they fit.'], ['EF Communication', 'Social, explainers, campaigns. The most expressive mode.']];
 $('modes').innerHTML = md.map(([h, p], i) => `<div class="m">${modeCards[i]}<h4>${h}</h4><p>${p}</p></div>`).join('');
 // 03 elements
-const el = [['Mark', `<div class="logo-tile" style="background:${C.deep}">${A.mark(C.paper, C.blue, 54)}</div>`], ['Colour', `<div style="display:grid;grid-template-columns:repeat(7,1fr);aspect-ratio:1.5">${['#0A0A0A', '#111111', '#F5F2EE', '#B8D4F0', '#CCFF00', '#FF80B5', '#00DDE8'].map(c => `<i style="background:${c};box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)"></i>`).join('')}</div>`], ['Type', `<div class="logo-tile" style="background:#FBF9F6;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);display:grid;place-items:center"><div style="text-align:left"><div style="font-weight:200;font-size:44px;letter-spacing:-.035em;line-height:1">Aa</div><div style="font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1">Aa</div></div></div>`], ['Grammar + character', await card({ headline: 'Find|a way.', label: 'Via minima', ground: 'ink', character: 'EF-CHR-S01-01', format: 'og' })]];
+const el = [['Mark', `<div class="logo-tile" style="background:${C.deep}">${A.mark(C.paper, C.blue, 54)}</div>`], ['Colour', `<div style="display:grid;grid-template-columns:repeat(10,1fr);aspect-ratio:1.5">${['#0A0A0A', '#111111', '#F5F3EF', '#B8D4F0', '#D4FF00', '#FF80B5', '#00E5EF', '#65FFBA', '#A78BFA', '#FF7833'].map(c => `<i style="background:${c};box-shadow:inset 0 0 0 1px rgba(17,17,17,.06)"></i>`).join('')}</div>`], ['Type', `<div class="logo-tile" style="background:#FBF9F6;box-shadow:inset 0 0 0 1px rgba(17,17,17,.08);display:grid;place-items:center"><div style="text-align:left"><div style="font-weight:700;font-size:44px;letter-spacing:-.035em;line-height:1">Aa</div><div style="font-weight:700;font-size:44px;letter-spacing:-.03em;line-height:1">Aa</div></div></div>`], ['Grammar + character', await card({ headline: 'Find|a way.', label: 'Via minima', ground: 'ink', character: 'EF-CHR-S01-01', format: 'og' })]];
 $('elements').innerHTML = el.map(([h, x]) => `<figure class="app">${x}<figcaption>${h}</figcaption></figure>`).join('');
 // 04 logo
 const lt = (bg, d, r, cap, line) => `<figure class="app"><div class="logo-tile" style="background:${bg};${line ? 'box-shadow:inset 0 0 0 1px rgba(17,17,17,.1)' : ''}">${A.mark(d, r, 64)}</div><figcaption>${cap}</figcaption></figure>`;
@@ -328,27 +350,33 @@ const dd = await A.dosDonts(); $('logobad').innerHTML = dd.logo;
 // 05 colour
 const L = (h) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
 const rgb = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(' ');
-const sw = (name, hex, st, desc) => { const fg = L(hex) > .3 ? '#111' : '#F5F2EE'; return `<div><div class="sw ${L(hex) > .8 ? 'line' : ''}" style="background:${hex};color:${fg}"><b>${name}</b><span>${hex}<br>RGB ${rgb(hex)}</span></div><p class="t" style="font-size:13px;margin-top:8px">${desc} ${st === 'proposed' ? '<span class="tag pr">proposed</span>' : '<span class="tag ok">approved</span>'}</p></div>`; };
-$('core').innerHTML = sw('Deep Black', '#0A0A0A', 'approved', 'Website and digital ground.') + sw('Graphite Black', '#111111', 'approved', 'Cards, surfaces; ink on light grounds.') + sw('Off White', '#F5F2EE', 'approved', 'Paper, light grounds, text on dark.') + sw('EF Blue', '#B8D4F0', 'approved', 'The accent. ρ of the mark. Text only on dark.');
-$('accent').innerHTML = sw('Acid Lime', '#CCFF00', 'approved', 'Character fill and accent ground.') + sw('Hot Pink', '#FF80B5', 'approved', 'Character fill and accent ground.') + sw('Electric Cyan', '#00DDE8', 'approved', 'Character fill and accent ground.') + `<div class="note" style="font-size:14px;align-self:start">Accents appear only in Products, Communication and popular Editions. Never in Research, never as text colour, never together as a gradient.</div>`;
+const sw = (name, hex, st, desc) => { const fg = L(hex) > .3 ? '#111' : '#F5F3EF'; return `<div><div class="sw ${L(hex) > .8 ? 'line' : ''}" style="background:${hex};color:${fg}"><b>${name}</b><span>${hex}<br>RGB ${rgb(hex)}</span></div><p class="t" style="font-size:13px;margin-top:8px">${desc} ${st === 'proposed' ? '<span class="tag pr">proposed</span>' : '<span class="tag ok">approved</span>'}</p></div>`; };
+$('core').innerHTML = sw('Deep Black', '#0A0A0A', 'approved', 'Website and digital ground.') + sw('Graphite Black', '#111111', 'approved', 'Cards, surfaces; ink on light grounds.') + sw('Off White', '#F5F3EF', 'approved', 'Paper, light grounds, text on dark.') + sw('EF Blue', '#B8D4F0', 'approved', 'The accent. ρ of the mark. Text only on dark.');
+$('accent').innerHTML = [['Acid Lime', '#D4FF00'], ['Hot Pink', '#FF80B5'], ['Electric Cyan', '#00E5EF'], ['Acid Mint', '#65FFBA'], ['Violet', '#A78BFA'], ['Electric Orange', '#FF7833']].map(([n, h]) => sw(n, h, 'approved', 'Ground, character fill. Graphite ink only.')).join('');
+{ const M = EF.matrix; const nm = k => k.replace(/-/g, ' ');
+  const surf = [...new Set(M.cells.map(c => c.surface))], ink = surf; const hex = k => T[Object.keys(T).find(t => t.endsWith('.' + k) && /^color\.(core|expressive)\./.test(t))];
+  $('matrix').innerHTML = `<table class="tb mx"><tr><th>Surface ↓ · ink →</th>${ink.map(i => `<th><i class="dot" style="background:${hex(i)}"></i>${nm(i)}</th>`).join('')}</tr>${surf.map(sf => `<tr><td><i class="dot" style="background:${hex(sf)}"></i>${nm(sf)}</td>${ink.map(i => { if (i === sf) return '<td class="m">·</td>'; const c = M.cells.find(c => c.surface === sf && c.ink === i); return `<td class="m ${c.text}">${c.text === 'none' ? '—' : c.text}<br><small>${c.ratio}</small></td>`; }).join('')}</tr>`).join('')}</table>`;
+  const G = Object.keys(EF.grounds); $('charmatrix').innerHTML = `<table class="tb mx"><tr><th>Character</th>${G.map(g => `<th><i class="dot" style="background:${EF.grounds[g].bg}"></i>${g}</th>`).join('')}</tr>${CATALOG.items.map(it => `<tr><td class="m">${it.id.slice(-6)} · ${it.fills.join('+')}</td>${G.map(g => `<td class="m ${it.compatible_grounds.includes(g) ? 'body' : 'none'}">${it.compatible_grounds.includes(g) ? '✓' : '—'}</td>`).join('')}</tr>`).join('')}</table>`;
+  const D = EF.tokens; const dp = (m) => `<div><div class="cap" style="margin-bottom:8px">${m === 'dark' ? 'Graphite' : 'Paper'} · categorical order</div><div style="display:flex;gap:4px;background:${m === 'dark' ? '#111' : '#F5F3EF'};padding:12px">${(m === 'dark' ? ['#3B91DC', '#E25D06', '#029FA6', '#8FAD06', '#D55B90', '#A488F7'] : ['#035590', '#883500', '#0A9298', '#911756', '#667C03', '#5A39A0']).map(h => `<i style="flex:1;height:40px;background:${h}"></i>`).join('')}</div></div>`;
+  $('datapal').innerHTML = dp('dark') + dp('paper'); }
 $('func').innerHTML = sw('EF Blue Deep', '#2E5E8E', 'proposed', 'Links and accents on light grounds (6.0 : 1).') + sw('Text 2 · light', '#5E5B55', 'proposed', 'Secondary text on Off White (6.1 : 1).') + sw('Text 3 · light', '#6B6862', 'proposed', 'Captions on Off White (5.0 : 1).') + sw('Text 2 · dark', '#B1AEA6', 'approved', 'Secondary text on dark (site).');
 $('pairs').innerHTML = Object.entries(EF.grounds).map(([k, g]) => `<div style="background:${g.bg};padding:14px;aspect-ratio:1.2;display:flex;flex-direction:column;justify-content:flex-end;${k === 'paper' ? 'box-shadow:inset 0 0 0 1px rgba(17,17,17,.1)' : ''}"><b style="color:${g.headline};font-weight:700;font-size:22px;letter-spacing:-.03em;line-height:.95">Aa</b><i style="display:block;width:18px;height:3px;background:${g.rule};margin:8px 0 6px"></i><span style="color:${g.label};font-size:12px">${k}</span></div>`).join('');
 const ratio = (a, b) => { const [x, y] = [L(a), L(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
-$('contrast').innerHTML = `<table class="tb"><tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>${[['#F5F2EE', '#111111', 'All text'], ['#B8D4F0', '#111111', 'Label, rule'], ['#B1AEA6', '#111111', 'Secondary text'], ['#111111', '#CCFF00', 'All text'], ['#111111', '#FF80B5', 'All text'], ['#111111', '#00DDE8', 'All text'], ['#2E5E8E', '#F5F2EE', 'Links on light'], ['#B8D4F0', '#F5F2EE', 'Never as text'], ['#F5F2EE', '#FF80B5', 'Never as text']].map(([f, b, u]) => { const r = ratio(f, b); return `<tr><td><span style="background:${b};color:${f};padding:2px 8px;font-weight:500;${b === '#F5F2EE' ? 'box-shadow:inset 0 0 0 1px #ddd' : ''}">Aa</span> <span class="m" style="font:400 12px var(--ef-font-family-mono)">${f} / ${b}</span></td><td class="m">${r.toFixed(2)}</td><td>${r >= 4.5 ? u : `<b style="color:#B0174C;font-weight:500">${u}</b>`}</td></tr>`; }).join('')}</table>`;
+$('contrast').innerHTML = `<table class="tb"><tr><th>Pair</th><th>Ratio</th><th>Use</th></tr>${[['#F5F3EF', '#111111', 'All text'], ['#B8D4F0', '#111111', 'Label, rule'], ['#B1AEA6', '#111111', 'Secondary text'], ['#111111', '#D4FF00', 'All text'], ['#111111', '#FF80B5', 'All text'], ['#111111', '#00E5EF', 'All text'], ['#2E5E8E', '#F5F3EF', 'Links on light'], ['#B8D4F0', '#F5F3EF', 'Never as text'], ['#F5F3EF', '#FF80B5', 'Never as text']].map(([f, b, u]) => { const r = ratio(f, b); return `<tr><td><span style="background:${b};color:${f};padding:2px 8px;font-weight:500;${b === '#F5F3EF' ? 'box-shadow:inset 0 0 0 1px #ddd' : ''}">Aa</span> <span class="m" style="font:400 12px var(--ef-font-family-mono)">${f} / ${b}</span></td><td class="m">${r.toFixed(2)}</td><td>${r >= 4.5 ? u : `<b style="color:#B0174C;font-weight:500">${u}</b>`}</td></tr>`; }).join('')}</table>`;
 // 06 type
-$('specimen').innerHTML = `<div class="g2"><div class="box"><div class="cap">DM Sans 200 · Research, Digital</div><div style="font-weight:200;font-size:clamp(48px,6vw,88px);line-height:1.02;letter-spacing:-.035em;margin-top:12px">The field is primary.</div></div><div class="box" style="background:#111;color:#F5F2EE"><div class="cap" style="color:#8B8880">DM Sans 700 · Products, Communication</div><div style="font-weight:700;font-size:clamp(48px,6vw,88px);line-height:.9;letter-spacing:-.03em;margin-top:12px">Find<br>a way.</div><i style="display:block;width:44px;height:6px;background:#B8D4F0;margin:22px 0 12px"></i><div style="color:#B8D4F0;font-size:24px">Via minima</div></div></div>
-<div class="g4" style="margin-top:24px">${[200, 300, 400, 500, 700].slice(0, 4).map(w => `<div class="box"><div class="cap">${w}</div><div style="font-weight:${w};font-size:30px;letter-spacing:-.02em">Aa Бб 0123</div></div>`).join('')}</div>`;
-$('scale').innerHTML = Object.entries(EF.tokens).filter(([k]) => k.startsWith('font.size.')).reverse().map(([k, v]) => `<div><span class="cap">${k.split('.').pop()} · ${v}</span><span style="font-size:${v};font-weight:${parseInt(v) > 30 ? 200 : 300};letter-spacing:${parseInt(v) > 30 ? '-.03em' : '0'};line-height:1.1">${parseInt(v) > 40 ? 'Form. Форма.' : 'Information is its form. Информация есть его форма.'}</span></div>`).join('');
+$('specimen').innerHTML = `<div class="g2"><div class="box"><div class="cap">DM Sans 700 · display, every mode</div><div style="font-weight:700;font-size:clamp(48px,6vw,88px);line-height:.94;letter-spacing:-.03em;margin-top:12px">The field is primary.</div></div><div class="box" style="background:#111;color:#F5F3EF"><div class="cap" style="color:#8B8880">DM Sans 700 · Products, Communication</div><div style="font-weight:700;font-size:clamp(48px,6vw,88px);line-height:.9;letter-spacing:-.03em;margin-top:12px">Find<br>a way.</div><i style="display:block;width:44px;height:6px;background:#B8D4F0;margin:22px 0 12px"></i><div style="color:#B8D4F0;font-size:24px">Via minima</div></div></div>
+<div class="g4" style="margin-top:24px">${[400, 500, 600, 700].map(w => `<div class="box"><div class="cap">${w}</div><div style="font-weight:${w};font-size:30px;letter-spacing:-.02em">Aa Бб 0123</div></div>`).join('')}</div>`;
+$('scale').innerHTML = Object.entries(EF.tokens).filter(([k]) => k.startsWith('font.size.')).reverse().map(([k, v]) => `<div><span class="cap">${k.split('.').pop()} · ${v}</span><span style="font-size:${v};font-weight:${parseInt(v) > 30 ? 700 : 400};letter-spacing:${parseInt(v) > 30 ? '-.03em' : '0'};line-height:1.1">${parseInt(v) > 40 ? 'Form. Форма.' : 'Information is its form. Информация есть его форма.'}</span></div>`).join('');
 $('roles').innerHTML = Object.entries(EF.type).map(([k, r]) => `<div class="typo-row"><div class="cap">${k}<br>${r.family === 'mono' ? 'DM Mono' : 'DM Sans'} ${r.weight} · ${r.size}<br>lh ${r.lineHeight} · ${r.letterSpacing} em</div><div style="font-family:var(--ef-font-family-${r.family});font-weight:${r.weight};font-size:${/^card|pt|clamp/.test(r.size) ? (k === 'display-bold' ? '56px' : k === 'label' ? '22px' : r.size.startsWith('clamp') ? (k === 'display-light' ? '64px' : '40px') : '16px') : r.size};line-height:${r.lineHeight};letter-spacing:${r.letterSpacing}em;${r.transform ? 'text-transform:uppercase;' : ''}">${k.startsWith('display') ? 'Find a way. Найди путь.' : k === 'eyebrow' ? 'EF Research · Preprint' : k === 'mono' ? 'DOI 10.5281/zenodo.25114051' : k === 'label' ? 'Via minima' : 'Every claim keeps its status and its section. Каждое утверждение сохраняет статус и раздел.'}</div></div>`).join('');
-$('cyr').innerHTML = `<div class="box"><div class="cap">DM Sans + Onest (proposed) · 700</div><div style="font-weight:700;font-size:52px;line-height:.9;letter-spacing:-.03em;margin-top:12px">Find a way.<br>Найди путь.</div></div><div class="box"><div class="cap">DM Sans + Onest (proposed) · 300</div><p style="font-weight:300;font-size:19px;line-height:1.6;margin-top:12px">The field is primary. Information is its form. Поле первично. Информация есть его форма. 0123456789 — §8.5</p></div>`;
+$('cyr').innerHTML = `<div class="box"><div class="cap">DM Sans + Onest (proposed) · 700</div><div style="font-weight:700;font-size:52px;line-height:.9;letter-spacing:-.03em;margin-top:12px">Find a way.<br>Найди путь.</div></div><div class="box"><div class="cap">DM Sans + Onest (proposed) · 400</div><p style="font-weight:400;font-size:19px;line-height:1.6;margin-top:12px">The field is primary. Information is its form. Поле первично. Информация есть его форма. 0123456789 — §8.5</p></div>`;
 // 07 layout
 const an = await E.renderSVG({ headline: 'Find|a way.', label: 'Via minima', ground: 'ink', character: 'EF-CHR-S01-01', format: 'square' }); const Ly = an.layout;
 const pct = (v, d) => (v / d * 100).toFixed(2) + '%';
 $('anatomy').innerHTML = `<div class="cardwrap" style="position:relative">${an.svg}
  <i style="position:absolute;left:0;top:0;bottom:0;width:${pct(Ly.m, Ly.W)};background:rgba(255,59,107,.22)"></i><i style="position:absolute;right:0;top:0;bottom:0;width:${pct(Ly.m, Ly.W)};background:rgba(255,59,107,.22)"></i>
  <i style="position:absolute;left:${pct(Ly.m, Ly.W)};right:${pct(Ly.m, Ly.W)};top:${pct(Ly.lines[0].y - .76 * Ly.head.size, Ly.H)};height:${pct(Ly.lines.at(-1).y - Ly.lines[0].y + .96 * Ly.head.size, Ly.H)};outline:1px dashed #FF3B6B"></i>
- ${Ly.char ? `<i style="position:absolute;left:${pct(Ly.char.x, Ly.W)};top:${pct(Ly.char.y, Ly.H)};width:${pct(Ly.char.w, Ly.W)};height:${pct(Ly.char.h, Ly.H)};outline:1px dashed #00DDE8"></i>` : ''}
- <span class="ann" style="left:1%;top:1%">m</span><span class="ann" style="left:${pct(Ly.m + 4, Ly.W)};top:${pct(Ly.lines[0].y - .9 * Ly.head.size, Ly.H)}">headline 0.145u</span><span class="ann" style="left:${pct(Ly.rule.x + Ly.rule.w + 12, Ly.W)};top:${pct(Ly.rule.y - 6, Ly.H)}">rule</span>${Ly.char ? `<span class="ann" style="color:#00DDE8;left:${pct(Ly.char.x, Ly.W)};top:${pct(Ly.char.y - 28, Ly.H)}">character zone</span>` : ''}</div>`;
+ ${Ly.char ? `<i style="position:absolute;left:${pct(Ly.char.x, Ly.W)};top:${pct(Ly.char.y, Ly.H)};width:${pct(Ly.char.w, Ly.W)};height:${pct(Ly.char.h, Ly.H)};outline:1px dashed #00E5EF"></i>` : ''}
+ <span class="ann" style="left:1%;top:1%">m</span><span class="ann" style="left:${pct(Ly.m + 4, Ly.W)};top:${pct(Ly.lines[0].y - .9 * Ly.head.size, Ly.H)}">headline 0.145u</span><span class="ann" style="left:${pct(Ly.rule.x + Ly.rule.w + 12, Ly.W)};top:${pct(Ly.rule.y - 6, Ly.H)}">rule</span>${Ly.char ? `<span class="ann" style="color:#00E5EF;left:${pct(Ly.char.x, Ly.W)};top:${pct(Ly.char.y - 28, Ly.H)}">character zone</span>` : ''}</div>`;
 $('spacing').innerHTML = `<div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap">${Object.entries(EF.tokens).filter(([k]) => /^space\.\d+$/.test(k)).map(([k, v]) => `<div><i style="display:block;width:${v};height:${v};background:#2E5E8E"></i><div class="cap" style="margin-top:6px">${k.split('.')[1]} · ${v}</div></div>`).join('')}</div>`;
 const fm = [['square', 'Find|a way.', 'Via minima', 'ink', 'EF-CHR-S01-01'], ['portrait', 'Notice|more.', 'Perceptio', 'pink', 'EF-CHR-S01-02'], ['vertical', 'Keep|moving.', 'Velocitas', 'cyan', 'EF-CHR-S01-08'], ['og', 'Change|the game.', 'Generatio', 'ink', 'EF-CHR-S01-04']];
 $('formats').innerHTML = (await Promise.all(fm.map(async ([f, h, l, g, c]) => `<figure class="app">${await card({ headline: h, label: l, ground: g, character: c, format: f })}<figcaption>${f} · ${EF.formats[f].w}×${EF.formats[f].h}</figcaption></figure>`))).join('');
@@ -361,14 +389,14 @@ const r = selectCharacter(CATALOG, { text: 'Quarterly reporting made calm', grou
 $('req').textContent = '// selectCharacter({ text: "Quarterly reporting made calm", ground: "ink" })\n' + JSON.stringify({ pick: null, request: { ...r.request, request_id: 'EF-REQ-20261212-01' } }, null, 2).slice(0, 900) + '\n  …';
 // 10 science
 $('sci').innerHTML = A.paperTitle() + A.reportCover() + A.bookResearch();
-$('sci2').innerHTML = A.slide() + A.chart().replace('class="app ', 'class="app ').replace('<figure class="app ">', '<figure class="app">') + A.schematic();
+$('sci2').innerHTML = A.slide() + A.schematic();
 // 11 publishing
 $('pub1').innerHTML = (await A.editionsSeries()).replace('class="app wide"', 'class="app" style="grid-column:1/-1"');
 $('pub2').innerHTML = (await A.wrapCover()).replace('class="app wide"', 'class="app" style="grid-column:1/-1"');
 $('pub3').innerHTML = A.interior().replace('class="app wide"', 'class="app span2"') + A.epub();
 // 12 digital
-$('dig1').innerHTML = A.siteShot('img/site-home-1440.png', 'Home page · emotionalfield.org 1.0.0 (live reference)').replace('class="app wide"', 'class="app"') + A.siteShot('img/site-glossary-1440.png', 'Glossary · emotionalfield.org/concepts').replace('class="app wide"', 'class="app"');
-$('dig2').innerHTML = (await A.productPage()).replace('class="app wide"', 'class="app"') + `<div class="g2">${await A.mobileUI()}${A.siteShot('img/site-home-390.png', 'Home · mobile 390', 'mob')}</div>`;
+$('dig1').innerHTML = A.siteShot('img/site-home-1440.png', 'Home · RC2 Bold Editorial preview (desktop)').replace('class="app wide"', 'class="app"') + A.siteShot('img/site-glossary-1440.png', 'Concept page · RC2 preview').replace('class="app wide"', 'class="app"');
+$('dig2').innerHTML = (await A.productPage()).replace('class="app wide"', 'class="app"') + `<div class="g2">${await A.mobileUI()}${A.siteShot('img/site-home-390.png', 'Home · RC2 preview · mobile 390', 'mob')}</div>`;
 $('dig3').innerHTML = `<figure class="app"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>brand/editor</span></div><img src="img/editor.png" alt="Card editor"></div><figcaption>Interactive tool · EF card editor (this system)</figcaption></figure>` + A.components().replace('class="app wide"', 'class="app"');
 // 13 commerce
 $('com1').innerHTML = (await A.gumroadThumbs()).replace('class="app "', 'class="app" style="grid-column:1/-1"') + (await A.gumroadCover()).replace('class="app wide"', 'class="app"') + (await A.card({ headline: 'Stay|intact.', label: 'Stabilitas', ground: 'cyan', character: 'EF-CHR-S01-12', format: 'product-cover', eyebrow: 'EF Products', sub: 'Working notes on keeping form under pressure.', signature: 'mark', mode: 'products' })).replace('<div class="cardwrap ">', '<figure class="app"><div class="cardwrap" style="max-width:360px">') + '<figcaption>Digital product cover · 1600×2000</figcaption></figure>';

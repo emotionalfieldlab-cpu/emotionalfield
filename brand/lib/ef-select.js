@@ -58,7 +58,7 @@ export function buildRequest(q, ranked = []) {
     why: `No eligible approved character scored ≥ ${THRESHOLD}` + (ranked[0] ? ` (best: ${ranked[0].id} = ${ranked[0].score})` : ''),
     material: { headline: q.text || '', concept: q.concept || '', ground: q.ground || '', mode: q.mode || '' },
     subject: { action: 'describe one clear action that shows the headline', emotion: 'deadpan', concept_anchor: q.concept || null },
-    style_lock: 'Same cat as S01: flat fill, thick graphite outline #111111, deadpan half-closed eyes, no text, no background, transparent PNG ≥ 2048 px. Fills only #CCFF00 / #FF80B5 / #00DDE8; props #F5F2EE, #111111 or #B8D4F0.',
+    style_lock: 'Same cat as S01: flat fill, thick graphite outline #111111, deadpan half-closed eyes, no text, no background, transparent PNG ≥ 2048 px. Fills only #D4FF00 / #FF80B5 / #00E5EF; props #F5F3EF, #111111 or #B8D4F0.',
     fill_must_differ_from_ground: q.ground || null,
     must_not: ['text or letters in the image', 'new colours', 'gradients or shading', 'logos', 'mystical, medical or therapeutic symbolism'],
     deliver_to: 'EF_Character_Library (Drive) + catalog.json entry with approval.file = "proposed"'

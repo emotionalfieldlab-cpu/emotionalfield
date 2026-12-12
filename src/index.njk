@@ -15,11 +15,22 @@ eleventyComputed:
   <div>
     <p class="eyebrow">{{ h.eyebrow }}</p>
     <h1>{{ h.h1 | safe }}</h1>
+    <span class="ef-rule" aria-hidden="true"></span>
+    <p class="kick">Foundations of Informational Reality</p>
     <p class="sub">{{ h.sub | safe }}</p>
     <div class="acts"><a class="btn" href="{{ 'foundations' | url(lang) }}">{{ h.cta1 }}</a><a class="more" href="/publications/foundations-v3/">{{ h.cta2 }}</a></div>
     <p class="byline">{{ h.byline | safe }}</p>
-    <p class="note-comm">{{ h.hero_note }}</p>
   </div>
+</div></section>
+
+<section class="s explore"><div class="wrap">
+  <h2>Explore EF.</h2>
+  <div class="tiles">
+    <a class="tile t-lime" href="{{ 'research' | url(lang) }}"><span>Research.</span></a>
+    <a class="tile t-pink" href="{{ 'publications' | url(lang) }}"><span>Editions.</span></a>
+    <a class="tile t-cyan" href="{{ 'tools' | url(lang) }}"><span>Tools.</span></a>
+  </div>
+  <p class="note-comm">{{ h.hero_note }}</p>
 </div></section>
 
 {%- set qa = ef.homeQA -%}{%- set cn = qa.results.counts -%}

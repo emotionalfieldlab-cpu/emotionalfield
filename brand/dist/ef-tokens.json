@@ -1,17 +1,14 @@
 {
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0-rc.2",
   "tokens": {
     "meta.system": "EF Brand System",
-    "meta.version": "2.0.0-rc.1",
+    "meta.version": "2.0.0-rc.2",
     "meta.date": "2026-12-12",
     "meta.source": "emotionalfield.org 1.0.0 (site-v3-source 896bb96) + approved card collection S01",
     "color.core.deep-black": "#0A0A0A",
     "color.core.graphite": "#111111",
-    "color.core.off-white": "#F5F2EE",
+    "color.core.off-white": "#F5F3EF",
     "color.core.ef-blue": "#B8D4F0",
-    "color.commercial.acid-lime": "#CCFF00",
-    "color.commercial.hot-pink": "#FF80B5",
-    "color.commercial.electric-cyan": "#00DDE8",
     "color.neutral.text-dark-1": "#F0EDE8",
     "color.neutral.text-dark-2": "#B1AEA6",
     "color.neutral.text-dark-3": "#8B8880",
@@ -26,13 +23,19 @@
     "color.status.ont": "#B8D4F0",
     "color.status.theorem": "#CFE3C8",
     "color.status.hypothesis": "#E8D9B5",
+    "color.expressive.acid-lime": "#D4FF00",
+    "color.expressive.hot-pink": "#FF80B5",
+    "color.expressive.electric-cyan": "#00E5EF",
+    "color.expressive.acid-mint": "#65FFBA",
+    "color.expressive.violet": "#A78BFA",
+    "color.expressive.electric-orange": "#FF7833",
     "font.family.sans": "'DM Sans', 'EF Cyrillic', system-ui, -apple-system, 'Segoe UI', sans-serif",
     "font.family.mono": "'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace",
-    "font.weight.thin": 200,
     "font.weight.light": 300,
     "font.weight.regular": 400,
     "font.weight.medium": 500,
     "font.weight.bold": 700,
+    "font.weight.semibold": 600,
     "font.size.2xs": "11px",
     "font.size.xs": "12px",
     "font.size.sm": "14px",
@@ -71,7 +74,7 @@
   "grounds": {
     "ink": {
       "bg": "#111111",
-      "headline": "#F5F2EE",
+      "headline": "#F5F3EF",
       "rule": "#B8D4F0",
       "label": "#B8D4F0",
       "mark": "full",
@@ -84,7 +87,7 @@
     },
     "deep": {
       "bg": "#0A0A0A",
-      "headline": "#F5F2EE",
+      "headline": "#F5F3EF",
       "rule": "#B8D4F0",
       "label": "#B8D4F0",
       "mark": "full",
@@ -95,7 +98,7 @@
       ]
     },
     "paper": {
-      "bg": "#F5F2EE",
+      "bg": "#F5F3EF",
       "headline": "#111111",
       "rule": "#111111",
       "label": "#111111",
@@ -108,14 +111,15 @@
       ]
     },
     "lime": {
-      "bg": "#CCFF00",
+      "bg": "#D4FF00",
       "headline": "#111111",
       "rule": "#111111",
       "label": "#111111",
       "mark": "mono-graphite",
       "modes": [
         "products",
-        "communication"
+        "communication",
+        "editions"
       ]
     },
     "pink": {
@@ -126,37 +130,75 @@
       "mark": "mono-graphite",
       "modes": [
         "products",
-        "communication"
+        "communication",
+        "editions"
       ]
     },
     "cyan": {
-      "bg": "#00DDE8",
+      "bg": "#00E5EF",
       "headline": "#111111",
       "rule": "#111111",
       "label": "#111111",
       "mark": "mono-graphite",
       "modes": [
         "products",
-        "communication"
+        "communication",
+        "editions"
+      ]
+    },
+    "mint": {
+      "bg": "#65FFBA",
+      "headline": "#111111",
+      "rule": "#111111",
+      "label": "#111111",
+      "mark": "mono-graphite",
+      "modes": [
+        "products",
+        "communication",
+        "editions"
+      ]
+    },
+    "violet": {
+      "bg": "#A78BFA",
+      "headline": "#111111",
+      "rule": "#111111",
+      "label": "#111111",
+      "mark": "mono-graphite",
+      "modes": [
+        "products",
+        "communication",
+        "editions"
+      ]
+    },
+    "orange": {
+      "bg": "#FF7833",
+      "headline": "#111111",
+      "rule": "#111111",
+      "label": "#111111",
+      "mark": "mono-graphite",
+      "modes": [
+        "products",
+        "communication",
+        "editions"
       ]
     }
   },
   "type": {
-    "display-light": {
+    "display": {
       "family": "sans",
-      "weight": 200,
-      "size": "clamp(44px,6.6vw,96px)",
-      "lineHeight": 1.02,
-      "letterSpacing": -0.035,
-      "use": "Digital and Research display (site h1)."
+      "weight": 700,
+      "size": "clamp(56px,9vw,168px)",
+      "lineHeight": 0.92,
+      "letterSpacing": -0.04,
+      "use": "One per screen: site hero, cover headline, report title. Mirrors the approved cover."
     },
-    "heading-light": {
+    "heading": {
       "family": "sans",
-      "weight": 200,
-      "size": "clamp(30px,4vw,54px)",
-      "lineHeight": 1.08,
-      "letterSpacing": -0.03,
-      "use": "Section headings (site h2)."
+      "weight": 700,
+      "size": "clamp(36px,5.2vw,84px)",
+      "lineHeight": 0.96,
+      "letterSpacing": -0.035,
+      "use": "Section headings (site h2, chapter titles)."
     },
     "display-bold": {
       "family": "sans",
@@ -168,25 +210,27 @@
     },
     "title": {
       "family": "sans",
-      "weight": 400,
+      "weight": 600,
       "size": "24px",
-      "lineHeight": 1.25,
-      "letterSpacing": -0.01
+      "lineHeight": 1.2,
+      "letterSpacing": -0.015,
+      "use": "Card and list titles."
     },
     "lead": {
       "family": "sans",
-      "weight": 300,
-      "size": "20px",
-      "lineHeight": 1.55,
-      "letterSpacing": 0
+      "weight": 400,
+      "size": "clamp(19px,1.7vw,24px)",
+      "lineHeight": 1.45,
+      "letterSpacing": -0.005,
+      "use": "One short sentence under a display line."
     },
     "body": {
       "family": "sans",
-      "weight": 300,
+      "weight": 400,
       "size": "17px",
       "lineHeight": 1.65,
       "letterSpacing": 0,
-      "use": "Long reading on screen (site body)."
+      "use": "Long reading on screen."
     },
     "body-ui": {
       "family": "sans",
@@ -212,7 +256,7 @@
     },
     "eyebrow": {
       "family": "mono",
-      "weight": 400,
+      "weight": 500,
       "size": "12px",
       "lineHeight": 1.4,
       "letterSpacing": 0.14,
@@ -227,7 +271,7 @@
     },
     "book-body": {
       "family": "sans",
-      "weight": 300,
+      "weight": 400,
       "size": "10.5pt",
       "lineHeight": 1.5,
       "letterSpacing": 0.005,
@@ -490,5 +534,573 @@
     "partial": "M300 10Q203 10 148.5 -46.5Q94 -103 94 -204V-285Q94 -384 142.0 -439.5Q190 -495 278 -495Q340 -495 378.5 -468.0Q417 -441 425 -391H427V-412Q427 -465 402.5 -513.5Q378 -562 339.0 -604.0Q300 -646 255.0 -678.0Q210 -710 168 -730H287Q295 -725 319.5 -708.5Q344 -692 375.5 -663.5Q407 -635 437.0 -596.5Q467 -558 486.5 -509.0Q506 -460 506 -402V-204Q506 -104 451.0 -47.0Q396 10 300 10ZM300 -61Q360 -61 393.5 -98.0Q427 -135 427 -204V-285Q427 -353 394.0 -391.0Q361 -429 300 -429Q239 -429 206.0 -391.5Q173 -354 173 -285V-204Q173 -135 206.0 -98.0Q239 -61 300 -61Z",
     "rho": "M654.0 180V-356Q654.0 -451 710.0 -505.5Q766.0 -560 863.0 -560Q960.0 -560 1015.0 -505.5Q1070.0 -451 1070.0 -356V-195Q1070.0 -100 1022.5 -45.0Q975.0 10 892.0 10Q830.0 10 791.0 -21.0Q752.0 -52 745.0 -105H742.0L744.0 20V180ZM862.0 -68Q919.0 -68 949.5 -102.0Q980.0 -136 980.0 -200V-350Q980.0 -414 949.5 -448.0Q919.0 -482 862.0 -482Q805.0 -482 774.5 -448.0Q744.0 -414 744.0 -350V-200Q744.0 -138 775.5 -103.0Q807.0 -68 862.0 -68Z",
     "source": "site-v3-source src/_includes/mark.njk (emotionalfield.org 1.0.0)"
+  },
+  "matrix": {
+    "inks": [
+      "color.core.deep-black",
+      "color.core.graphite",
+      "color.core.off-white",
+      "color.core.ef-blue",
+      "color.expressive.acid-lime",
+      "color.expressive.hot-pink",
+      "color.expressive.electric-cyan",
+      "color.expressive.acid-mint",
+      "color.expressive.violet",
+      "color.expressive.electric-orange"
+    ],
+    "surfaces": [
+      "color.core.deep-black",
+      "color.core.graphite",
+      "color.core.off-white",
+      "color.core.ef-blue",
+      "color.expressive.acid-lime",
+      "color.expressive.hot-pink",
+      "color.expressive.electric-cyan",
+      "color.expressive.acid-mint",
+      "color.expressive.violet",
+      "color.expressive.electric-orange"
+    ],
+    "cells": [
+      {
+        "surface": "deep-black",
+        "ink": "graphite",
+        "ratio": 1.05,
+        "text": "none"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "off-white",
+        "ratio": 17.86,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "ef-blue",
+        "ratio": 12.93,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "acid-lime",
+        "ratio": 17.07,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "hot-pink",
+        "ratio": 8.49,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "electric-cyan",
+        "ratio": 12.68,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "acid-mint",
+        "ratio": 15.62,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "violet",
+        "ratio": 7.27,
+        "text": "body"
+      },
+      {
+        "surface": "deep-black",
+        "ink": "electric-orange",
+        "ratio": 7.53,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "deep-black",
+        "ratio": 1.05,
+        "text": "none"
+      },
+      {
+        "surface": "graphite",
+        "ink": "off-white",
+        "ratio": 17.04,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "ef-blue",
+        "ratio": 12.33,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "acid-lime",
+        "ratio": 16.28,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "hot-pink",
+        "ratio": 8.1,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "electric-cyan",
+        "ratio": 12.1,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "acid-mint",
+        "ratio": 14.9,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "violet",
+        "ratio": 6.94,
+        "text": "body"
+      },
+      {
+        "surface": "graphite",
+        "ink": "electric-orange",
+        "ratio": 7.18,
+        "text": "body"
+      },
+      {
+        "surface": "off-white",
+        "ink": "deep-black",
+        "ratio": 17.86,
+        "text": "body"
+      },
+      {
+        "surface": "off-white",
+        "ink": "graphite",
+        "ratio": 17.04,
+        "text": "body"
+      },
+      {
+        "surface": "off-white",
+        "ink": "ef-blue",
+        "ratio": 1.38,
+        "text": "none"
+      },
+      {
+        "surface": "off-white",
+        "ink": "acid-lime",
+        "ratio": 1.05,
+        "text": "none"
+      },
+      {
+        "surface": "off-white",
+        "ink": "hot-pink",
+        "ratio": 2.1,
+        "text": "none"
+      },
+      {
+        "surface": "off-white",
+        "ink": "electric-cyan",
+        "ratio": 1.41,
+        "text": "none"
+      },
+      {
+        "surface": "off-white",
+        "ink": "acid-mint",
+        "ratio": 1.14,
+        "text": "none"
+      },
+      {
+        "surface": "off-white",
+        "ink": "violet",
+        "ratio": 2.46,
+        "text": "none"
+      },
+      {
+        "surface": "off-white",
+        "ink": "electric-orange",
+        "ratio": 2.37,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "deep-black",
+        "ratio": 12.93,
+        "text": "body"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "graphite",
+        "ratio": 12.33,
+        "text": "body"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "off-white",
+        "ratio": 1.38,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "acid-lime",
+        "ratio": 1.32,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "hot-pink",
+        "ratio": 1.52,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "electric-cyan",
+        "ratio": 1.02,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "acid-mint",
+        "ratio": 1.21,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "violet",
+        "ratio": 1.78,
+        "text": "none"
+      },
+      {
+        "surface": "ef-blue",
+        "ink": "electric-orange",
+        "ratio": 1.72,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "deep-black",
+        "ratio": 17.07,
+        "text": "body"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "graphite",
+        "ratio": 16.28,
+        "text": "body"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "off-white",
+        "ratio": 1.05,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "ef-blue",
+        "ratio": 1.32,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "hot-pink",
+        "ratio": 2.01,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "electric-cyan",
+        "ratio": 1.35,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "acid-mint",
+        "ratio": 1.09,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "violet",
+        "ratio": 2.35,
+        "text": "none"
+      },
+      {
+        "surface": "acid-lime",
+        "ink": "electric-orange",
+        "ratio": 2.27,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "deep-black",
+        "ratio": 8.49,
+        "text": "body"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "graphite",
+        "ratio": 8.1,
+        "text": "body"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "off-white",
+        "ratio": 2.1,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "ef-blue",
+        "ratio": 1.52,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "acid-lime",
+        "ratio": 2.01,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "electric-cyan",
+        "ratio": 1.49,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "acid-mint",
+        "ratio": 1.84,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "violet",
+        "ratio": 1.17,
+        "text": "none"
+      },
+      {
+        "surface": "hot-pink",
+        "ink": "electric-orange",
+        "ratio": 1.13,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "deep-black",
+        "ratio": 12.68,
+        "text": "body"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "graphite",
+        "ratio": 12.1,
+        "text": "body"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "off-white",
+        "ratio": 1.41,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "ef-blue",
+        "ratio": 1.02,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "acid-lime",
+        "ratio": 1.35,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "hot-pink",
+        "ratio": 1.49,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "acid-mint",
+        "ratio": 1.23,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "violet",
+        "ratio": 1.74,
+        "text": "none"
+      },
+      {
+        "surface": "electric-cyan",
+        "ink": "electric-orange",
+        "ratio": 1.68,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "deep-black",
+        "ratio": 15.62,
+        "text": "body"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "graphite",
+        "ratio": 14.9,
+        "text": "body"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "off-white",
+        "ratio": 1.14,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "ef-blue",
+        "ratio": 1.21,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "acid-lime",
+        "ratio": 1.09,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "hot-pink",
+        "ratio": 1.84,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "electric-cyan",
+        "ratio": 1.23,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "violet",
+        "ratio": 2.15,
+        "text": "none"
+      },
+      {
+        "surface": "acid-mint",
+        "ink": "electric-orange",
+        "ratio": 2.07,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "deep-black",
+        "ratio": 7.27,
+        "text": "body"
+      },
+      {
+        "surface": "violet",
+        "ink": "graphite",
+        "ratio": 6.94,
+        "text": "body"
+      },
+      {
+        "surface": "violet",
+        "ink": "off-white",
+        "ratio": 2.46,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "ef-blue",
+        "ratio": 1.78,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "acid-lime",
+        "ratio": 2.35,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "hot-pink",
+        "ratio": 1.17,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "electric-cyan",
+        "ratio": 1.74,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "acid-mint",
+        "ratio": 2.15,
+        "text": "none"
+      },
+      {
+        "surface": "violet",
+        "ink": "electric-orange",
+        "ratio": 1.03,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "deep-black",
+        "ratio": 7.53,
+        "text": "body"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "graphite",
+        "ratio": 7.18,
+        "text": "body"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "off-white",
+        "ratio": 2.37,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "ef-blue",
+        "ratio": 1.72,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "acid-lime",
+        "ratio": 2.27,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "hot-pink",
+        "ratio": 1.13,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "electric-cyan",
+        "ratio": 1.68,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "acid-mint",
+        "ratio": 2.07,
+        "text": "none"
+      },
+      {
+        "surface": "electric-orange",
+        "ink": "violet",
+        "ratio": 1.03,
+        "text": "none"
+      }
+    ]
   }
 }

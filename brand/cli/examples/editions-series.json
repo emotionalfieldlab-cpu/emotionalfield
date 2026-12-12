@@ -1,0 +1,12 @@
+[
+ {"name":"ED-01-master","headline":"Find|a way.","label":"Via minima","ground":"ink","format":"ebook-cover","character":"EF-CHR-S01-01","eyebrow":"EF Editions · 01","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"ED-02","headline":"Too|much.","label":"Densitas","ground":"paper","format":"ebook-cover","character":"EF-CHR-S01-03","eyebrow":"EF Editions · 02","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"ED-03","headline":"Keep|moving.","label":"Velocitas","ground":"violet","format":"ebook-cover","character":"EF-CHR-S01-08","eyebrow":"EF Editions · 03","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"ED-04","headline":"Notice|more.","label":"Perceptio","ground":"orange","format":"ebook-cover","character":"EF-CHR-S01-02","eyebrow":"EF Editions · 04","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"ED-05","headline":"Stay|intact.","label":"Stabilitas","ground":"mint","format":"ebook-cover","character":"EF-CHR-S01-12","eyebrow":"EF Editions · 05","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"ED-06","headline":"Become|different.","label":"Transformatio","ground":"pink","format":"ebook-cover","character":"EF-CHR-S01-10","eyebrow":"EF Editions · 06","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"PR-workbook","headline":"Find|your fit.","label":"Concordantia","ground":"ink","format":"product-cover","character":"EF-CHR-S01-06","eyebrow":"EF Products · Workbook","sub":"A one-page method for checking fit before you build.","signature":"mark","mode":"products"},
+ {"name":"PR-gumroad","headline":"Find|a way.","label":"Via minima","ground":"ink","format":"gumroad-cover","character":"EF-CHR-S01-01","eyebrow":"EF Editions · 01 · Digital edition","sub":"PDF and EPUB.","signature":"mark","mode":"products"},
+ {"name":"PR-thumb","headline":"Find|a way.","label":"Via minima","ground":"ink","format":"gumroad-thumb","character":"EF-CHR-S01-01","mode":"products"},
+ {"name":"NEG-byline-on-card","headline":"Find|a way.","label":"Via minima","ground":"ink","format":"square","character":"EF-CHR-S01-01","byline":"Elena Pavlova","mode":"communication"}
+]

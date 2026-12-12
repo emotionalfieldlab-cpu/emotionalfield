@@ -88,7 +88,7 @@ import { selectCharacter } from '../lib/ef-select.js';
 const { EF, CATALOG } = await E.init({ base: '..' });
 const $ = (s) => document.querySelector(s); const f = $('#f');
 $('#ver').textContent = EF.version;
-$('#brand').innerHTML = `<svg viewBox="${EF.mark.viewBox}" aria-label="EF"><path d="${EF.mark.partial}" fill="#F5F2EE"/><path d="${EF.mark.rho}" fill="#B8D4F0"/></svg><span style="padding-left:14px;border-left:1px solid rgba(255,255,255,.15)">Brand System</span>`;
+$('#brand').innerHTML = `<svg viewBox="${EF.mark.viewBox}" aria-label="EF"><path d="${EF.mark.partial}" fill="#F5F3EF"/><path d="${EF.mark.rho}" fill="#B8D4F0"/></svg><span style="padding-left:14px;border-left:1px solid rgba(255,255,255,.15)">Brand System</span>`;
 const LABELS = ['', ...EF.glossary];
 $('#label').innerHTML = LABELS.map(l => `<option value="${l}">${l || '— none —'}</option>`).join('') + '<option value="Alternativa">Alternativa (not canonical)</option>';
 $('#format').innerHTML = Object.entries(EF.formats).map(([k, v]) => `<option value="${k}">${k} · ${v.w}×${v.h}</option>`).join('');

@@ -2,7 +2,7 @@
 
 Global visual identity and production standard for EF (Emotional Field). One identity, four modes (Research, Editions, Products, Communication), one set of rules that Claude, ChatGPT and automated pipelines can produce from without asking the author each time.
 
-Status: **2.0.0-rc.1 — submitted for the author's strategic approval.** Nothing here is published, and no commercial release may use it before approval (brief §15).
+Status: **2.0.0-rc.2 — submitted for the author's strategic approval.** Nothing here is published, and no commercial release may use it before approval (brief §15).
 
 ## Open it
 

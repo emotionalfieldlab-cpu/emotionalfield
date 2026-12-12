@@ -6,7 +6,7 @@
   "why": "No approved asset scored ≥ threshold for this material.",
   "material": { "headline": "", "concept": "", "intent": "", "format": "", "ground": "" },
   "subject": { "action": "", "emotion": "", "props": "", "concept_anchor": { "latin": "", "section": "" } },
-  "style_lock": "Same cat as S01: flat fill, thick graphite outline #111111, deadpan half-closed eyes, no text, no background, transparent PNG ≥ 2048 px. Fills only #CCFF00 / #FF80B5 / #00DDE8; props #F5F2EE, #111111 or #B8D4F0.",
+  "style_lock": "Same cat as S01: flat fill, thick graphite outline #111111, deadpan half-closed eyes, no text, no background, transparent PNG ≥ 2048 px. Fills only #D4FF00 / #FF80B5 / #00E5EF; props #F5F3EF, #111111 or #B8D4F0.",
   "must_not": ["text or letters in the image", "new colours", "gradients or shading", "realistic rendering", "logos", "mystical, medical or therapeutic symbolism"],
   "deliver_to": "EF_Character_Library (Drive), then add an entry to characters/catalog.json with approval.file = 'proposed'"
 }

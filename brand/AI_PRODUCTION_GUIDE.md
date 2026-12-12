@@ -29,7 +29,7 @@ Never: put text inside an illustration, recolour or stretch a character, add gra
 
 When the selector returns no pick, it produces a request (`characters/requests/REQUEST_TEMPLATE.json` shape). Claude files it in the shared queue; ChatGPT answers with the asset. Style lock, copy exactly:
 
-> Same cat as S01: flat fill, thick graphite outline #111111, deadpan half-closed eyes, no text, no background, transparent PNG ≥ 2048 px. Fills only #CCFF00 / #FF80B5 / #00DDE8; props #F5F2EE, #111111 or #B8D4F0.
+> Same cat as S01: flat fill, thick graphite outline #111111, deadpan half-closed eyes, no text, no background, transparent PNG ≥ 2048 px. Fills only #D4FF00 / #FF80B5 / #00E5EF; props #F5F3EF, #111111 or #B8D4F0.
 
 ## 4. Adding an asset to the catalog (ChatGPT, checked by Claude)
 
@@ -58,3 +58,11 @@ Then run `node --test brand/tests/*.test.mjs` (Claude). Only the author moves `a
 - Masters: spec JSON. Exports: PNG (sRGB) for platforms, WebP q92 for web, SVG for editing, vector PDF for print hand-off, HTML for embedding.
 - File name: `EF_<headline-slug>_<format>_<ground>.<ext>`.
 - Store results in the EF Knowledge Engine; record task ID, input revision, status, links and evidence in EF Master System. Never overwrite an approved file; never publish without the author's approval.
+
+## RC2 additions (author decision 12.12.2026)
+
+- **Master reference.** The approved cover *Find a way. — Via minima* (`cli/examples/editions-series.json`, `ED-01-master`) is the quality bar for every EF surface. Bold Editorial: DM Sans 700 display, EF Blue rule, calm space, one expressive colour per surface. No weight below 400 anywhere.
+- **Palette.** Core: Black #0A0A0A, Graphite #111111, Off White #F5F3EF, EF Blue #B8D4F0. Expressive: Acid Lime #D4FF00, Hot Pink #FF80B5, Electric Cyan #00E5EF, Acid Mint #65FFBA, Violet #A78BFA, Electric Orange #FF7833. Ink on every expressive ground is Graphite. Colours carry no fixed meaning. Use `dist/ef-tokens.json` → `matrix` for any pairing question.
+- **Characters on grounds.** Fill-to-ground ΔE ≥ 60 (catalogue `rules.fill_ground_rule`). New cats for Mint, Violet and Orange grounds are requested from ChatGPT through `characters/requests/`.
+- **Authorship.** The author name appears only on authored EF Editions (mode `editions`). The engine rejects a byline on any other mode.
+- **Charts.** Use `viz/` (grammar, palettes, renderer). Title states the finding; one-line method; provenance tag EXACT / COMPUTED / SIMULATED; seeds printed; CSV export. Chart marks use the data palette (`tokens → data`), never the neon ground values. No dual axes. Conditional or illustrative data must be labelled on the figure itself.
