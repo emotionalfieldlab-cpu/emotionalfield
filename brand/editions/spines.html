@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EF Editions · spine system</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E9E7E2;font-family:'DM Sans',sans-serif;color:#111}
+svg text{font-family:'DM Sans',sans-serif} svg .mono{font-family:'DM Mono',monospace}
+.sheet{display:block;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+// EF Editions spines. Units: millimetres. Same cover data as cli/examples/editions-series.json (approved RC2 covers).
+import EF from '../dist/ef-tokens.js';
+const ED = [
+  { no: '01', title: 'Find a way.', label: 'Via minima', ground: 'ink' },
+  { no: '02', title: 'Too much.', label: 'Densitas', ground: 'paper' },
+  { no: '03', title: 'Keep moving.', label: 'Velocitas', ground: 'violet' },
+  { no: '04', title: 'Notice more.', label: 'Perceptio', ground: 'orange' },
+  { no: '05', title: 'Stay intact.', label: 'Stabilitas', ground: 'mint' },
+  { no: '06', title: 'Become different.', label: 'Transformatio', ground: 'pink' }];
+const AUTHOR = 'ELENA PAVLOVA';
+// Spine grammar — fixed sizes in mm, identical on every volume so the series lines up on a shelf.
+const S = { trimH: 216, pagesDefault: 200, caliper: 0.0572, minW: 9, numTop: 9, numSize: 7, ruleY: 22, ruleW: 4.4, ruleH: 0.9, titleY: 30, titleSize: 5.6, labelSize: 4.2, authorSize: 2.5, authorBottom: 30, markH: 4.2, markBottom: 9 };
+const spineW = pages => Math.max(S.minW, +(pages * S.caliper).toFixed(2));
+const f = v => (+v).toFixed(2);
+const mark = (cx, y, h, d, r) => { const w = h * 976 / 910; return `<svg x="${f(cx - w / 2)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" viewBox="${EF.mark.viewBox}"><path d="${EF.mark.partial}" fill="${d}"/><path d="${EF.mark.rho}" fill="${r}"/></svg>`; };
+function spine(e, x, w) {
+  const g = EF.grounds[e.ground], ink = g.headline, rule = g.rule, dark = e.ground === 'ink', cx = x + w / 2;
+  let s = `<rect x="${f(x)}" y="0" width="${f(w)}" height="${S.trimH}" fill="${g.bg}"/>`;
+  // 1 volume number, horizontal — the collectible index read across the shelf
+  s += `<text x="${f(cx)}" y="${S.numTop + S.numSize * 0.72}" font-size="${S.numSize}" font-weight="700" letter-spacing="${-0.04 * S.numSize}" fill="${ink}" text-anchor="middle">${e.no}</text>`;
+  // 2 the EF rule at one height on every volume: becomes one continuous line across the series
+  s += `<rect x="${f(cx - S.ruleW / 2)}" y="${S.ruleY}" width="${S.ruleW}" height="${S.ruleH}" fill="${rule}"/>`;
+  // 3 title + Latin label, rotated to read top to bottom (international shelf convention)
+  s += `<g transform="translate(${f(cx - S.titleSize * 0.36)} ${S.titleY}) rotate(90)"><text x="0" y="0" font-size="${S.titleSize}" font-weight="700" letter-spacing="${-0.03 * S.titleSize}" fill="${ink}">${e.title}<tspan dx="${S.titleSize * 0.9}" font-size="${S.labelSize}" font-weight="400" letter-spacing="0" fill="${dark ? EF.grounds.ink.label : ink}">${e.label}</tspan></text></g>`;
+  // 4 author (EF Editions are authored books: the authorship rule allows the name here)
+  s += `<g transform="translate(${f(cx - S.authorSize * 0.36)} ${S.trimH - S.authorBottom}) rotate(90)"><text class="mono" x="0" y="0" font-size="${S.authorSize}" font-weight="500" letter-spacing="${0.14 * S.authorSize}" fill="${ink}" text-anchor="end">${AUTHOR}</text></g>`;
+  // 5 the mark, horizontal, at one height on every volume
+  s += mark(cx, S.trimH - S.markBottom - S.markH, S.markH, ink, dark ? EF.grounds.ink.rule : ink);
+  return s;
+}
+const out = [];
+// A. Shelf: the six approved volumes side by side, true scale, with a shelf line
+{ const gap = 0.6, w = spineW(S.pagesDefault), n = ED.length, pad = 18, W = pad * 2 + n * w + (n - 1) * gap, H = S.trimH + 46;
+  let s = `<rect width="${f(W)}" height="${H}" fill="#E9E7E2"/>`;
+  ED.forEach((e, i) => s += `<g transform="translate(0 14)">${spine(e, pad + i * (w + gap), w)}</g>`);
+  s += `<rect x="0" y="${S.trimH + 14}" width="${f(W)}" height="3" fill="#111"/>`;
+  s += `<text class="mono" x="${pad}" y="${H - 8}" font-size="2.2" letter-spacing=".25" fill="#111">EF EDITIONS 01–06 · ${S.trimH} MM · ${S.pagesDefault} PP ≈ ${w} MM</text>`;
+  out.push(`<svg class="sheet" id="shelf" viewBox="0 0 ${f(W)} ${H}" style="width:min(100vw,${f(W * 5)}px)" xmlns="http://www.w3.org/2000/svg">${s}</svg>`); }
+// B. Spine specification sheet (A4 landscape, mm)
+{ const W = 297, H = 210, w = 14, x0 = 24; let s = `<rect width="${W}" height="${H}" fill="#F5F3EF"/>`;
+  s += `<g transform="translate(${x0} 8) scale(.88)">${spine(ED[0], 0, w)}</g>`;
+  const ann = [[S.numTop + 4, '1  Volume number · DM Sans 700 · ' + S.numSize + ' mm · horizontal'], [S.ruleY, '2  EF rule · ' + S.ruleW + ' × ' + S.ruleH + ' mm · same height on every volume'], [S.titleY + 30, '3  Title + Latin label · ' + S.titleSize + ' / ' + S.labelSize + ' mm · top to bottom'], [S.trimH - S.authorBottom - 12, '4  Author · DM Mono 500 · ' + S.authorSize + ' mm · authored Editions only'], [S.trimH - S.markBottom - 2, '5  ∂ρ mark · ' + S.markH + ' mm high · same height on every volume']];
+  ann.forEach(([y, t]) => { const yy = y * 0.88 + 8; s += `<line x1="${x0 + w * 0.88 + 3}" x2="${x0 + w * 0.88 + 14}" y1="${f(yy)}" y2="${f(yy)}" stroke="#111" stroke-width=".25"/><text x="${x0 + w * 0.88 + 17}" y="${f(yy + 1.2)}" font-size="3.6" font-weight="500" fill="#111">${t}</text>`; });
+  const tx = 175; s += `<text x="${tx}" y="24" font-size="11" font-weight="700" letter-spacing="-.35" fill="#111">Built to be</text><text x="${tx}" y="35" font-size="11" font-weight="700" letter-spacing="-.35" fill="#111">collected.</text>`;
+  const rules = ['Every volume uses the same five positions, so a row of', 'books reads as one object: numbers on one line at the top,', 'one continuous rule, marks on one line at the bottom.', '', 'Spine ground = cover ground. The colour order follows', 'publication: ink, paper, violet, orange, mint, pink.', 'Later volumes continue through lime, cyan and EF Blue.', '', `Width = pages × ${S.caliper} mm (white 50–60 lb paper).`, 'Thinner books keep the grammar: below 9 mm drop the label,', 'below 6 mm keep only the number and the mark.', '', 'No characters on spines: they live on the covers.', 'Author name only on authored EF Editions.'];
+  rules.forEach((t, i) => s += `<text x="${tx}" y="${50 + i * 6.2}" font-size="3.9" font-weight="${t.startsWith('Width') || t.startsWith('Below') || t.startsWith('below') ? 400 : 500}" fill="#111">${t}</text>`);
+  s += `<text class="mono" x="${tx}" y="${H - 12}" font-size="2.6" letter-spacing=".35" fill="#111">EF EDITIONS · SPINE SYSTEM · RC3</text>` + mark(W - 22, H - 18, 6, '#111', '#111');
+  out.push(`<svg class="sheet" id="spec" viewBox="0 0 ${W} ${H}" style="width:min(100vw,1400px)" xmlns="http://www.w3.org/2000/svg">${s}</svg>`); }
+// C. Varying page counts: same grammar on thin and thick volumes
+{ const counts = [160, 200, 260, 320, 420, 520], pad = 18; let x = pad, s = ''; const ws = counts.map(spineW);
+  counts.forEach((c, i) => { s += `<g transform="translate(0 14)">${spine(ED[i], x, ws[i])}</g><text class="mono" x="${f(x + ws[i] / 2)}" y="${S.trimH + 24}" font-size="2.6" fill="#111" text-anchor="middle">${c}p</text>`; x += ws[i] + 0.6; });
+  const W = x + pad, H = S.trimH + 32; s = `<rect width="${f(W)}" height="${H}" fill="#E9E7E2"/>` + s + `<rect x="0" y="${S.trimH + 14}" width="${f(W)}" height="2" fill="#111"/>`;
+  out.push(`<svg class="sheet" id="widths" viewBox="0 0 ${f(W)} ${H}" style="width:min(100vw,${f(W * 5)}px)" xmlns="http://www.w3.org/2000/svg">${s}</svg>`); }
+document.getElementById('out').innerHTML = out.join('');
+await document.fonts.ready; document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
