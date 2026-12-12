@@ -1,0 +1,11 @@
+---
+permalink: robots.txt
+eleventyExcludeFromCollections: true
+---
+{% if ef.preview %}User-agent: *
+Disallow: /
+{% else %}User-agent: *
+Allow: /
+
+Sitemap: {{ ef.base }}/sitemap.xml
+{% endif %}

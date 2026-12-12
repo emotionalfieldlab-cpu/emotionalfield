@@ -1,0 +1,590 @@
+{
+ "site": {
+  "en": {
+   "name": "Emotional Field Theory",
+   "short": "Emotional Field",
+   "subtitle": "a field-based framework of informational organization",
+   "author": "Elena Pavlova",
+   "role": "Independent Researcher",
+   "place": "Tashkent, Uzbekistan"
+  },
+  "ru": {
+   "name": "Emotional Field Theory",
+   "short": "Emotional Field",
+   "subtitle": "a field-based framework of informational organization",
+   "author": "Елена Павлова",
+   "role": "Независимый исследователь",
+   "place": "Ташкент, Узбекистан"
+  }
+ },
+ "nav": {
+  "en": {
+   "foundations": "Foundations",
+   "principles": "Principles",
+   "research": "Research",
+   "publications": "Publications",
+   "about": "About",
+   "menu": "Menu",
+   "lang": "RU",
+   "lang_label": "Русская версия",
+   "concepts": "Glossary",
+   "privacy": "Privacy"
+  },
+  "ru": {
+   "foundations": "Основания",
+   "principles": "Принципы",
+   "research": "Исследования",
+   "publications": "Публикации",
+   "about": "Об авторе",
+   "menu": "Меню",
+   "lang": "EN",
+   "lang_label": "English version"
+  }
+ },
+ "more_nav": {
+  "en": {
+   "concepts": "Concepts",
+   "applications": "Applications",
+   "tools": "Tools",
+   "history": "EF v2.0 (historical)"
+  },
+  "ru": {
+   "concepts": "Понятия",
+   "applications": "Применения",
+   "tools": "Инструменты",
+   "history": "EF v2.0 (история)"
+  }
+ },
+ "home": {
+  "en": {
+   "title": "Emotional Field Theory: a field-based framework of informational organization",
+   "description": "Emotional Field Theory (EF) by Elena Pavlova. EF Foundations v3.0: the single field, information as its form, Velocitas and Densitas, and the Leges Interactionis.",
+   "eyebrow": "Emotional Field Theory",
+   "h1": "The field is primary. <em>Information is its form.</em>",
+   "sub": "A theoretical framework for understanding how information is organized, transformed and propagated across different systems.",
+   "cta1": "Explore EF",
+   "cta2": "Read Foundations v3.0 →",
+   "byline": "Elena Pavlova · Independent Researcher",
+   "arch_eyebrow": "The architecture of EF",
+   "arch_h2": "One field.<br><em>Its forms.</em>",
+   "arch_lead": "EF starts from authorial ontological positions. They are accepted as a foundation and are not proved inside the work. Each item below links to its section of EF Foundations v3.0.",
+   "leges_eyebrow": "The architecture of interaction",
+   "leges_h2": "Leges <em>Interactionis.</em>",
+   "leges_sub": "How interactions transform existing organization and create new possibilities.",
+   "leges_cta": "Discover the principles →",
+   "research_eyebrow": "Open research",
+   "research_h2": "EF Foundations <em>v3.0</em>",
+   "research_date": "12 December 2026",
+   "ed_en": "English edition ↗",
+   "ed_ru": "Русская редакция ↗",
+   "status_note": "Every scientific statement on this site carries its status: authorial position, definition, conditional theorem, computational experiment, hypothesis or open question. The universality of EF is a research hypothesis (U-H01), not an established result.",
+   "status_link": "How statuses work",
+   "follow_h2": "Follow the <em>research.</em>",
+   "follow_p": "New publications and materials appear first in the Telegram channel.",
+   "hero_note": "Communicative wording based on N-A1 (§4) and §5. Not a change to the canon; the canonical wording is on the Foundations page.",
+   "arch_note": "Short summaries of positions N-A1 to N-A3 (§4) and of §5 and §6. Statuses are those of the canonical glossary; each concept page gives the canonical definition.",
+   "leges_note": "Verbatim from the opening of §28 (Part VIII). The positions themselves are stated in §28.1 with status [ONT]; their universality is a hypothesis [HYP].",
+   "qa_eyebrow": "In three questions",
+   "qa_h2": "What EF is, <em>in its own words.</em>",
+   "q1": "What does EF study?",
+   "q2": "How does it differ from existing approaches?",
+   "q3": "What has been obtained, and what remains a hypothesis?",
+   "q3_counts": "The claims register of v3.0 lists {T} conditional theorems, {CE} reproducible computational experiments, {HYP} hypotheses and {OQ} open questions. Every statement keeps its status.",
+   "qa_src": "Verbatim from EF Foundations v3.0",
+   "qa_more1": "Read §1",
+   "qa_more3": "Research programme"
+  },
+  "ru": {
+   "title": "Emotional Field Theory: полевая теория информационной организации",
+   "description": "Emotional Field Theory (EF), автор Елена Павлова. EF Foundations v3.0: единое поле, информация как его форма, Velocitas и Densitas, Leges Interactionis.",
+   "eyebrow": "Основание",
+   "h1": "Информация есть <em>форма.</em>",
+   "sub": "<span lang=\"en\">A field-based framework of informational organization.</span>",
+   "triad": "Campus · Informatio · Forma",
+   "cta1": "Изучить EF",
+   "cta2": "Читать исследование ↗",
+   "byline": "Елена Павлова · Независимый исследователь · 2026",
+   "arch_eyebrow": "Архитектура EF",
+   "arch_h2": "Одно поле.<br><em>Его формы.</em>",
+   "arch_lead": "EF исходит из авторских онтологических положений. Они принимаются как исходное основание и внутри работы не доказываются. Каждый пункт ведёт к своему разделу EF Foundations v3.0.",
+   "leges_eyebrow": "Архитектура взаимодействия",
+   "leges_h2": "Leges <em>Interactionis.</em>",
+   "leges_sub": "Как взаимодействия преобразуют существующую организацию и создают новые возможности.",
+   "leges_cta": "Открыть принципы ↗",
+   "research_eyebrow": "Открытое исследование",
+   "research_h2": "EF Foundations <em>v3.0</em>",
+   "research_date": "12 декабря 2026",
+   "ed_en": "English edition ↗",
+   "ed_ru": "Русская редакция ↗",
+   "status_note": "Каждое научное утверждение на сайте имеет статус: авторское положение, определение, условная теорема, вычислительный эксперимент, гипотеза или открытый вопрос. Универсальность EF является исследовательской гипотезой (U-H01), а не установленным результатом.",
+   "status_link": "Как устроены статусы",
+   "follow_h2": "Следить за <em>исследованием.</em>",
+   "follow_p": "Новые публикации и материалы сначала появляются в Telegram-канале."
+  }
+ },
+ "arch": [
+  {
+   "latin": "Campus",
+   "anchor": "N-A1 · §4",
+   "en": "The single field. The primary entity.",
+   "ru": "Единое поле. Первичная сущность.",
+   "st": "ONT",
+   "page": "foundations",
+   "frag": "s4"
+  },
+  {
+   "latin": "Informatio",
+   "anchor": "N-A1 · §5",
+   "en": "Field that has acquired a definite form; a definite organization of the field.",
+   "ru": "Поле, приобретшее определённую форму; определённая организация поля.",
+   "st": "DEF",
+   "page": "foundations",
+   "frag": "s5"
+  },
+  {
+   "latin": "Forma",
+   "anchor": "§5",
+   "en": "An organization of relations in the field. A form need not be stable.",
+   "ru": "Организация отношений в поле. Форма не обязана быть устойчивой.",
+   "st": "DEF",
+   "page": "foundations",
+   "frag": "s5"
+  },
+  {
+   "latin": "Velocitas · Densitas",
+   "anchor": "N-A2 · §4",
+   "en": "Independent fundamental characteristics of the field.",
+   "ru": "Самостоятельные фундаментальные характеристики поля.",
+   "st": "ONT",
+   "page": "foundations",
+   "frag": "s4"
+  },
+  {
+   "latin": "Conservatio · Transformatio · Propagatio",
+   "anchor": "N-A3 · §3, §4",
+   "en": "The fundamental processes: they describe the dynamics of the field and its forms.",
+   "ru": "Фундаментальные процессы: описывают динамику поля и его форм.",
+   "st": "ONT",
+   "page": "foundations",
+   "frag": "s4"
+  },
+  {
+   "latin": "Mutatio",
+   "anchor": "N-A2 · §5",
+   "en": "The fundamental event: a shift of the state of the field.",
+   "ru": "Фундаментальное событие: сдвиг состояния поля.",
+   "st": "ONT",
+   "page": "foundations",
+   "frag": "s5"
+  },
+  {
+   "latin": "Tempus",
+   "anchor": "§6",
+   "en": "Not an independent primary variable. Time is a derived measuring characteristic for comparing processes.",
+   "ru": "Не самостоятельная первичная переменная. Время есть производная измерительная характеристика для сравнения процессов.",
+   "st": "ONT",
+   "page": "foundations",
+   "frag": "s6"
+  }
+ ],
+ "leges_canon": {
+  "en": "The organization of the field determines the available interactions; interactions transform the organization of the field; the transformed organization determines the accessibility of subsequent interactions.",
+  "ru": "Организация поля определяет доступные взаимодействия; взаимодействия преобразуют организацию поля; преобразованная организация определяет доступность последующих взаимодействий."
+ },
+ "pages": {
+  "foundations": {
+   "en": {
+    "title": "Foundations: EF v3.0 ontology",
+    "h1": "Foundations",
+    "description": "The ontology of EF Foundations v3.0: claim statuses, central goal, order of construction, fundamental positions N-A1 to N-A3, definitions of field, shift, form and information, and Tempus.",
+    "lead": "The scientific core of EF v3.0. This page reproduces the canonical sections verbatim; the published manuscript prevails in case of any discrepancy."
+   },
+   "ru": {
+    "title": "Основания: онтология EF v3.0",
+    "h1": "Основания",
+    "description": "Онтология EF Foundations v3.0: статусы утверждений, центральная цель, порядок построения, фундаментальные положения N-A1–N-A3, определения поля, сдвига, формы и информации, Tempus.",
+    "lead": "Научное ядро EF v3.0. Страница воспроизводит канонические разделы дословно; при расхождении действует опубликованная рукопись."
+   }
+  },
+  "principles": {
+   "en": {
+    "title": "Leges Interactionis: general principles of interaction",
+    "h1": "Leges <em>Interactionis</em>",
+    "description": "Part VIII of EF Foundations v3.0: Concordantia, Interactio, recursive transformation of the field and the register of EF principles with statuses and test criteria.",
+    "lead": "Part VIII of EF Foundations v3.0 connects the field, its characteristics, configurations, environment and perception into one causal architecture. Reproduced verbatim."
+   },
+   "ru": {
+    "title": "Leges Interactionis: общие принципы взаимодействия",
+    "h1": "Leges <em>Interactionis</em>",
+    "description": "Часть VIII EF Foundations v3.0: Concordantia, Interactio, рекурсивная трансформация поля и реестр принципов EF со статусами и критериями проверки.",
+    "lead": "Часть VIII EF Foundations v3.0 соединяет поле, его характеристики, конфигурации, среду и восприятие в одну причинную архитектуру. Воспроизводится дословно."
+   }
+  },
+  "research": {
+   "en": {
+    "title": "Research: mathematical foundations and research programme",
+    "h1": "Research",
+    "description": "Proved conditional results MF3-T01 to MF3-T14, problems closed in EF v3.0 and the open research programme with resolution criteria.",
+    "lead": "What is proved, under which conditions, and what remains open. Theorems are results about models; they do not turn authorial positions into physical facts."
+   },
+   "ru": {
+    "title": "Исследования: математические основания и исследовательская программа",
+    "h1": "Исследования",
+    "description": "Доказанные условные результаты MF3-T01–MF3-T14, задачи, закрытые в EF v3.0, и открытая исследовательская программа с критериями решения.",
+    "lead": "Что доказано, при каких условиях и что остаётся открытым. Теоремы являются результатами о моделях; они не превращают авторские положения в физические факты."
+   }
+  },
+  "publications": {
+   "en": {
+    "title": "Publications: the EF scientific library",
+    "h1": "Publications",
+    "description": "All EF publications with DOIs: EF Foundations v3.0 (current canon), EF Errata v1.0, Study I v2.1 and the historical EF v2.0 models.",
+    "lead": "The current canon, corrections, and the historical v2.0 models, with DOIs. A machine-readable version is available as publications.json."
+   },
+   "ru": {
+    "title": "Публикации: научная библиотека EF",
+    "h1": "Публикации",
+    "description": "Все публикации EF с DOI: EF Foundations v3.0 (действующий канон), EF Errata v1.0, Study I v2.1 и исторические модели EF v2.0.",
+    "lead": "Действующий канон, поправки и исторические модели v2.0 с DOI. Машиночитаемая версия доступна как publications.json."
+   }
+  },
+  "applications": {
+   "en": {
+    "title": "Applications: status of applied directions",
+    "h1": "Applications",
+    "description": "Applied directions of EF and their verification status. No applied method of EF has clinical or empirical validation.",
+    "lead": "Applied directions are separated from results. At present EF has results proved in models and computational experiments in models; it has no applications with empirical validation."
+   },
+   "ru": {
+    "title": "Применения: статус прикладных направлений",
+    "h1": "Применения",
+    "description": "Прикладные направления EF и статус их проверки. Ни одна прикладная методика EF не имеет клинической или эмпирической валидации.",
+    "lead": "Прикладные направления отделены от результатов. Сейчас у EF есть результаты, доказанные в моделях, и вычислительные эксперименты в моделях; применений с эмпирической валидацией нет."
+   }
+  },
+  "tools": {
+   "en": {
+    "title": "Tools: experimental developments",
+    "h1": "Tools",
+    "description": "Experimental research tools built on EF. Via Minima is an experimental prototype, not a product.",
+    "lead": "Functional tools and experimental developments. Nothing here is a released product."
+   },
+   "ru": {
+    "title": "Инструменты: экспериментальные разработки",
+    "h1": "Инструменты",
+    "description": "Экспериментальные исследовательские инструменты на основе EF. Via Minima является экспериментальным прототипом, а не продуктом.",
+    "lead": "Функциональные инструменты и экспериментальные разработки. Здесь нет выпущенных продуктов."
+   }
+  },
+  "about": {
+   "en": {
+    "title": "About: Elena Pavlova",
+    "h1": "About",
+    "description": "Elena Pavlova, independent researcher, author of Emotional Field Theory. ORCID 0009-0008-0372-166X. Contacts and collaboration.",
+    "lead": "Emotional Field Theory is developed by Elena Pavlova, independent researcher, Tashkent."
+   },
+   "ru": {
+    "title": "Об авторе: Елена Павлова",
+    "h1": "Об авторе",
+    "description": "Елена Павлова, независимый исследователь, автор Emotional Field Theory. ORCID 0009-0008-0372-166X. Контакты и сотрудничество.",
+    "lead": "Emotional Field Theory разрабатывает Елена Павлова, независимый исследователь, Ташкент."
+   }
+  },
+  "concepts": {
+   "en": {
+    "title": "Glossary: the Latin nomenclature of EF v3.0",
+    "h1": "Glossary",
+    "description": "Glossary of EF v3.0: 75 concepts of the Latin nomenclature (§8) and of Leges Interactionis (§27, §28), each with a permanent page, canonical definition, status and section.",
+    "lead": "Every concept of EF v3.0 with its canonical definition and status. Definitions are taken without change from the canonical glossary; each concept has a permanent page."
+   },
+   "ru": {
+    "title": "Понятия: латинская номенклатура EF v3.0",
+    "h1": "Понятия",
+    "description": "Латинская номенклатура EF v3.0 с русскими и английскими эквивалентами, определениями, статусами и ссылками на разделы.",
+    "lead": "Все термины номенклатуры EF v3.0 с определениями и статусами. Взяты без изменений из канонического глоссария."
+   }
+  },
+  "history": {
+   "en": {
+    "title": "EF v2.0: the historical branch",
+    "h1": "EF v2.0, <em>historical branch</em>",
+    "description": "The EF v2.0 corpus as a historical model: distinguishability, ΔIA = I·P − S, Emotion = ∂ρ/∂t, and where each element is located in the v3.0 architecture.",
+    "lead": "EF v2.0 was built on distinguishability as the primary entity. The v2.0 corpus is kept in its original versions as the EF v2.0 model; its corrections are in EF Errata v1.0. It is not the current foundation of EF."
+   },
+   "ru": {
+    "title": "EF v2.0: историческая ветвь",
+    "h1": "EF v2.0, <em>историческая ветвь</em>",
+    "description": "Корпус EF v2.0 как историческая модель: различимость, ΔIA = I·P − S, Emotion = ∂ρ/∂t, и место каждого элемента в архитектуре v3.0.",
+    "lead": "EF v2.0 строилась на различимости как первичной сущности. Корпус v2.0 сохраняется в исходных редакциях как модель EF v2.0; поправки содержатся в EF Errata v1.0. Он не является действующим основанием EF."
+   }
+  },
+  "notfound": {
+   "en": {
+    "title": "Page not found",
+    "h1": "Page not found",
+    "description": "",
+    "lead": "This address does not exist. The site was reorganized for EF Foundations v3.0."
+   },
+   "ru": {
+    "title": "Страница не найдена",
+    "h1": "Страница не найдена",
+    "description": "",
+    "lead": "Такого адреса нет. Сайт перестроен для EF Foundations v3.0."
+   }
+  },
+  "publications/foundations-v3": {
+   "en": {
+    "title": "EF Foundations v3.0: Foundations of Informational Reality",
+    "description": ""
+   }
+  },
+  "privacy": {
+   "en": {
+    "title": "Privacy",
+    "h1": "Privacy.",
+    "lead": "What this site measures, and what it does not.",
+    "description": "Privacy on emotionalfield.org: no cookies, no personal data, cookieless page statistics with GoatCounter."
+   }
+  }
+ },
+ "ui": {
+  "en": {
+   "source": "Source",
+   "verbatim": "Verbatim from EF Foundations v3.0, Canonical Knowledge Pack v3.0 r3. The manuscript prevails.",
+   "on_page": "On this page",
+   "status": "Status",
+   "section": "Section",
+   "group": "Group",
+   "definition": "Definition",
+   "all_concepts": "All concepts",
+   "doi": "DOI",
+   "concept_doi": "Concept DOI (all versions)",
+   "version": "Version",
+   "pdf_en": "PDF, English",
+   "pdf_ru": "PDF, Russian",
+   "back_home": "Back to the homepage",
+   "lewis": "Lewis and Short",
+   "license": "CC BY-NC-ND 4.0",
+   "superseded": "superseded by v2.1",
+   "check": "to be verified",
+   "preview": "Preview. Not the published site.",
+   "simple": "In brief",
+   "sci_def": "Scientific definition",
+   "math": "Mathematical foundations",
+   "limits": "Hypotheses and limits",
+   "related": "Related concepts",
+   "applications": "Practical applications",
+   "applications_none": "The canon of EF v3.0 contains no applied interpretation of this concept. Applied explanations, when published, will be marked separately as derived interpretations and will not change the status of the concept.",
+   "claims_note": "Statements of the canon that name this concept, each with its own status. Verbatim.",
+   "glossary_def": "Definition from the canonical glossary (§8).",
+   "no_def": "The glossary gives no separate definition. See the section of the canon.",
+   "in_canon": "Read in the canon",
+   "original": "EF Foundations v3.0 · Original research",
+   "concepts_eyebrow": "Glossary",
+   "no_latin": "Concepts of §27 and §28 without a Latin name",
+   "machine_register": "Machine-readable register",
+   "no_latin_group": "Terms of §27 and §28",
+   "search_label": "Search the glossary",
+   "search_ph": "Search 75 concepts",
+   "search_none": "No concept matches.",
+   "search_count": "{n} of {t} concepts",
+   "copy_link": "Copy link",
+   "copy_cite": "Copy citation",
+   "copied": "Copied",
+   "cite_h": "How to cite",
+   "permalink": "Permanent link",
+   "plain": "Plain-language summary",
+   "scientific": "Scientific wording",
+   "pub_eyebrow": "Preprint",
+   "pub_lead": "The canonical text of Emotional Field Theory. This page describes the record published on Zenodo; the DOI below is the primary identifier.",
+   "abstract": "Abstract",
+   "abstract_src": "Author abstract, verbatim from the Zenodo record.",
+   "authors": "Author",
+   "published": "Published",
+   "type": "Type",
+   "type_v": "Preprint (Zenodo). Not peer reviewed.",
+   "licence": "Licence",
+   "keywords": "Keywords",
+   "files": "Files",
+   "record": "Zenodo record",
+   "read_site": "Read on this site",
+   "read_site_t": "The Foundations, Principles and Research pages reproduce sections of the canon verbatim. The PDF prevails.",
+   "privacy": "Privacy"
+  },
+  "ru": {
+   "source": "Источник",
+   "verbatim": "Дословно из EF Foundations v3.0, Canonical Knowledge Pack v3.0 r3. При расхождении действует рукопись.",
+   "on_page": "На странице",
+   "status": "Статус",
+   "section": "Раздел",
+   "group": "Группа",
+   "definition": "Определение",
+   "all_concepts": "Все понятия",
+   "doi": "DOI",
+   "concept_doi": "Concept DOI (все версии)",
+   "version": "Версия",
+   "pdf_en": "PDF, английский",
+   "pdf_ru": "PDF, русский",
+   "back_home": "На главную",
+   "lewis": "Lewis and Short",
+   "license": "CC BY-NC-ND 4.0",
+   "superseded": "заменена редакцией v2.1",
+   "check": "требует сверки",
+   "preview": "Превью. Не опубликованный сайт.",
+   "simple": "Кратко",
+   "sci_def": "Научное определение",
+   "math": "Математические основания",
+   "limits": "Гипотезы и границы",
+   "related": "Связанные понятия",
+   "applications": "Практические применения",
+   "applications_none": "Канон EF v3.0 не содержит прикладной интерпретации этого понятия. Прикладные объяснения при публикации будут отдельно помечены как производные интерпретации и не изменят статус понятия.",
+   "claims_note": "Положения канона, в которых названо это понятие, каждое со своим статусом. Дословно.",
+   "glossary_def": "Определение из канонического глоссария (§8).",
+   "no_def": "Глоссарий не даёт отдельного определения. См. раздел канона.",
+   "in_canon": "Читать в каноне",
+   "original": "EF Foundations v3.0 · Оригинальное исследование",
+   "concepts_eyebrow": "Понятия · EN/RU",
+   "no_latin": "Понятия §27 и §28 без латинского названия",
+   "machine_register": "Машиночитаемый реестр",
+   "no_latin_group": "Термины §27 и §28"
+  }
+ },
+ "applications_extra": {
+  "en": {
+   "boundary": "No applied method, product or exercise of EF is presented as having clinical, medical, engineering or empirical validation. EF is not therapy (§26, Appendix B.7).",
+   "levels": [
+    [
+     "Results proved in models",
+     "T",
+     "Conditional theorems MF3-T01 to MF3-T14 and the models of §28. True under stated assumptions; not transferred to real systems without a bridge."
+    ],
+    [
+     "Computational experiments in models",
+     "CE✓",
+     "Reproduced for this edition (Appendix A). They test formal consequences of a model and are not empirical validation."
+    ],
+    [
+     "Applications with empirical validation",
+     "OQ",
+     "None at present. Empirical measures are part of the research programme (OQ-08 to OQ-11, OQ-17, P-1)."
+    ],
+    [
+     "Applied directions",
+     "HYP",
+     "The modules below remain EF v2.0 models; their reassessment in the v3.0 architecture is a separate task."
+    ]
+   ]
+  },
+  "ru": {
+   "boundary": "Ни одна прикладная методика, продукт или упражнение EF не представляется как имеющая клиническую, медицинскую, инженерную или эмпирическую валидацию. EF не является терапией (§26, Приложение Б.7).",
+   "levels": [
+    [
+     "Результаты, доказанные в моделях",
+     "T",
+     "Условные теоремы MF3-T01–MF3-T14 и модели §28. Верны при перечисленных допущениях; не переносятся на реальные системы без моста."
+    ],
+    [
+     "Вычислительные эксперименты в моделях",
+     "CE✓",
+     "Воспроизведены для этой редакции (Приложение А). Проверяют формальные следствия модели и не являются эмпирической валидацией."
+    ],
+    [
+     "Применения с эмпирической валидацией",
+     "OQ",
+     "Сейчас нет. Эмпирические меры входят в исследовательскую программу (ОВ-08–ОВ-11, ОВ-17, П-1)."
+    ],
+    [
+     "Прикладные направления",
+     "HYP",
+     "Модули ниже остаются моделями EF v2.0; их переоценка в архитектуре v3.0 является отдельной задачей."
+    ]
+   ]
+  }
+ },
+ "history_extra": {
+  "en": {
+   "h2": "What the previous homepage stated (EF v2.0)",
+   "note": "These statements belong to the v2.0 model. They are not positions of EF v3.0.",
+   "rows": [
+    [
+     "ΔIA = I·P − S",
+     "Core dynamic law of v2.0. In v3.0: a particular scalar model, only in consistent units (B.1)."
+    ],
+    [
+     "Emotion = ∂ρ/∂t",
+     "v2.0 module C1. In v3.0 emotion (Emotio) is a derived notion at the level of perceiving configurations (§26)."
+    ],
+    [
+     "Reality consists of distinguishabilities (AX-A1)",
+     "In v3.0 the single field Campus is primary; distinguishability is a property of the interaction of specific configurations (§2, §22)."
+    ],
+    [
+     "Operators O₀, O₁; conductance P; resistance S",
+     "In v3.0: model operations; Permeabilitas and Resistentia of a specific channel (B.1)."
+    ]
+   ]
+  },
+  "ru": {
+   "h2": "Что утверждала прежняя главная страница (EF v2.0)",
+   "note": "Эти утверждения относятся к модели v2.0. Они не являются положениями EF v3.0.",
+   "rows": [
+    [
+     "ΔIA = I·P − S",
+     "Основной динамический закон v2.0. В v3.0: частная скалярная модель, только в согласованных единицах (Б.1)."
+    ],
+    [
+     "Emotion = ∂ρ/∂t",
+     "Модуль v2.0 C1. В v3.0 эмоция (Emotio) является производным понятием уровня воспринимающих конфигураций (§26)."
+    ],
+    [
+     "Реальность состоит из различимостей (AX-A1)",
+     "В v3.0 первично единое поле Campus; различимость является свойством взаимодействия конкретных конфигураций (§2, §22)."
+    ],
+    [
+     "Операторы O₀, O₁; проводимость P; сопротивление S",
+     "В v3.0: модельные операции; Permeabilitas и Resistentia конкретного канала (Б.1)."
+    ]
+   ]
+  }
+ },
+ "tools_page": {
+  "en": {
+   "name": "Via Minima",
+   "kind": "Experimental prototype",
+   "text": "A finite deterministic scenario comparison prototype. It requires explicit actions, costs and evidence. It is a research demonstration interface, not an approved or commercial product.",
+   "basis": "Conceptual basis: <i>Via minima</i>, the path of least resistance (§21). The prototype is a derived development and has no scientific status of its own."
+  },
+  "ru": {
+   "name": "Via Minima",
+   "kind": "Экспериментальный прототип",
+   "text": "Конечный детерминированный прототип сравнения сценариев. Требует явно заданных действий, затрат и доказательств. Это демонстрационный исследовательский интерфейс, а не утверждённый или коммерческий продукт.",
+   "basis": "Концептуальная основа: <i>Via minima</i>, путь наименьшего сопротивления (§21). Прототип является производной разработкой и не имеет собственного научного статуса."
+  }
+ },
+ "about_page": {
+  "en": {
+   "research": "Research",
+   "research_t": "Elena Pavlova is the author of Emotional Field Theory and of EF Foundations v3.0: Foundations of Informational Reality (2026). EF works are published open access on Zenodo; one preprint is on SSRN. All are preprints and have not been peer reviewed. The licence of each work is stated in its record.",
+   "contact": "Contact",
+   "collab": "Collaboration",
+   "collab_t": "Research discussions, institutional inquiries and collaborations: LinkedIn or email. New releases: Telegram."
+  },
+  "ru": {
+   "research": "Исследования",
+   "research_t": "Елена Павлова является автором Emotional Field Theory и EF Foundations v3.0: Foundations of Informational Reality (2026). Все работы EF опубликованы в открытом доступе на Zenodo по лицензии CC BY-NC-ND 4.0.",
+   "contact": "Контакты",
+   "collab": "Сотрудничество",
+   "collab_t": "Научные обсуждения, институциональные запросы и сотрудничество: LinkedIn или почта. Новые выпуски: Telegram."
+  }
+ },
+ "privacy_page": {
+  "en": {
+   "p1": "This site sets no cookies and has no forms, accounts or advertising.",
+   "p2": "To understand which pages are read, the site uses GoatCounter, an open-source, cookieless statistics service. It counts page views and a few anonymous events: how far the main text is read (25, 50, 75, 100 percent), clicks to publications (DOI, Zenodo, SSRN), clicks to contact links, whether a glossary search found results (never the search text), and use of the copy link and copy citation buttons.",
+   "p3": "For each view GoatCounter records the page, the referring site, the browser and screen size, and the approximate location (country) derived from the IP address. It does not store the IP address and does not follow visitors across sites. If your browser sends Do Not Track, nothing is counted. Details are in the GoatCounter privacy policy.",
+   "p4": "The statistics are private and are used only to improve the site. External sites linked from here (Zenodo, doi.org, SSRN, ORCID, Telegram, LinkedIn) have their own privacy policies.",
+   "p5": "Questions: emotionalfield.lab@gmail.com.",
+   "gc": "GoatCounter privacy policy"
+  }
+ }
+}

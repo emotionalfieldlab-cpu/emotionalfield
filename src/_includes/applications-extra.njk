@@ -1,0 +1,3 @@
+{%- set ax = ef.s.applications_extra[lang] -%}
+<div class="facts">{% for l in ax.levels %}<div><b>{{ l[0] }}</b><span>{{ l[1] | chip(lang) | safe }} {{ l[2] }}</span></div>{% endfor %}</div>
+<p class="callout">{{ ax.boundary }}</p>

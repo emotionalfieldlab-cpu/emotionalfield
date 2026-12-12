@@ -1,0 +1,98 @@
+{
+ "note": "Permanent URL slugs and claim-title keys for glossary terms without a Latin name (§27, §28). Site data, not canon.",
+ "terms": {
+  "Principle of recursive transformation of the field": {
+   "slug": "recursive-transformation",
+   "match": [
+    "Principle of recursive transformation"
+   ]
+  },
+  "Set of available transformations Γ(Φ)": {
+   "slug": "available-transformations",
+   "match": [],
+   "uids": [
+    "EF3-28.2-DEF-01"
+   ]
+  },
+  "Change of the space of possibilities ΔG": {
+   "slug": "space-of-possibilities",
+   "match": [],
+   "uids": [
+    "EF3-28.2-DEF-01"
+   ]
+  },
+  "Recursive dynamics": {
+   "slug": "recursive-dynamics",
+   "match": [
+    "Recursive dynamics",
+    "Non-circularity condition"
+   ]
+  },
+  "Channel model (S_out, S_in)": {
+   "slug": "channel-model",
+   "match": [
+    "Channel model",
+    "Necessary condition"
+   ]
+  },
+  "Mediator": {
+   "slug": "mediator",
+   "match": [
+    "Mediator"
+   ]
+  },
+  "Connection effect ΔΓ = nm": {
+   "slug": "connection-effect",
+   "match": [
+    "Connection effect",
+    "Reachability and invariant"
+   ]
+  },
+  "Generative potential G_new, G_q": {
+   "slug": "generative-potential",
+   "match": [
+    "Generative potential",
+    "Non-monotonicity of generative potential"
+   ]
+  },
+  "Principle of mutual maintenance": {
+   "slug": "mutual-maintenance",
+   "match": [
+    "Principle of mutual maintenance",
+    "Linear model of initial growth",
+    "Model of mutual maintenance",
+    "Model with changeable permeability"
+   ]
+  },
+  "Selectivity of interaction": {
+   "slug": "selectivity-of-interaction",
+   "match": [
+    "Selectivity of interaction"
+   ]
+  },
+  "Need N_u": {
+   "slug": "need",
+   "match": [
+    "Need",
+    "Investment in future viability"
+   ],
+   "uids": [
+    "EF3-28.6-T-02"
+   ]
+  },
+  "Functional identity": {
+   "slug": "functional-identity",
+   "match": [
+    "Identity is not localized"
+   ]
+  },
+  "Universality of the principles": {
+   "slug": "universality-of-principles",
+   "match": [],
+   "uids": [
+    "EF3-28.1-HYP-01",
+    "EF3-28.1-SL-01"
+   ]
+  }
+ }
+}

@@ -1,0 +1,883 @@
+{
+ "edition": "EF Foundations v3.0",
+ "doi": "10.5281/zenodo.25114051",
+ "note": "ref is the canonical anchor: §N or §N.M for the body; A, A.n, B, B.n, C for appendices (RU: А, Б, В). Use these anchors in derivative materials.",
+ "sections": [
+  {
+   "ref": "statuses",
+   "level": 1,
+   "title_ru": "Статусы утверждений",
+   "title_en": "Claim statuses"
+  },
+  {
+   "ref": "Part I",
+   "level": 1,
+   "title_ru": "Часть I. Онтология",
+   "title_en": "Part I. Ontology"
+  },
+  {
+   "ref": "§1",
+   "level": 2,
+   "title_ru": "1. Центральная цель и позиционирование",
+   "title_en": "1. Central goal and positioning"
+  },
+  {
+   "ref": "§2",
+   "level": 2,
+   "title_ru": "2. Три редакции онтологии",
+   "title_en": "2. Three versions of the ontology"
+  },
+  {
+   "ref": "§3",
+   "level": 2,
+   "title_ru": "3. Порядок построения: от поля к воспринимающей конфигурации",
+   "title_en": "3. Order of construction: from the field to the perceiving configuration"
+  },
+  {
+   "ref": "§4",
+   "level": 2,
+   "title_ru": "4. Фундаментальные положения",
+   "title_en": "4. Fundamental positions"
+  },
+  {
+   "ref": "§5",
+   "level": 2,
+   "title_ru": "5. Поле, сдвиг, форма, информация",
+   "title_en": "5. Field, shift, form, information"
+  },
+  {
+   "ref": "§6",
+   "level": 2,
+   "title_ru": "6. Tempus: отсутствие времени как первичной переменной",
+   "title_en": "6. Tempus: absence of time as a primary variable"
+  },
+  {
+   "ref": "Part II",
+   "level": 1,
+   "title_ru": "Часть II. Латинская номенклатура",
+   "title_en": "Part II. Latin nomenclature"
+  },
+  {
+   "ref": "§7",
+   "level": 2,
+   "title_ru": "7. Правила номенклатуры",
+   "title_en": "7. Rules of nomenclature"
+  },
+  {
+   "ref": "§8",
+   "level": 2,
+   "title_ru": "8. Полная номенклатура v3.0",
+   "title_en": "8. Complete nomenclature v3.0"
+  },
+  {
+   "ref": "§8.1",
+   "level": 3,
+   "title_ru": "8.1. Ядро онтологии",
+   "title_en": "8.1. Core of the ontology"
+  },
+  {
+   "ref": "§8.2",
+   "level": 3,
+   "title_ru": "8.2. Характеристики",
+   "title_en": "8.2. Characteristics"
+  },
+  {
+   "ref": "§8.3",
+   "level": 3,
+   "title_ru": "8.3. Процессы и динамика формы",
+   "title_en": "8.3. Processes and dynamics of form"
+  },
+  {
+   "ref": "§8.4",
+   "level": 3,
+   "title_ru": "8.4. Математические структуры поля (по Максвеллу)",
+   "title_en": "8.4. Mathematical structures of the field (after Maxwell)"
+  },
+  {
+   "ref": "§8.5",
+   "level": 3,
+   "title_ru": "8.5. Среда, сопротивление, путь",
+   "title_en": "8.5. Environment, resistance, path"
+  },
+  {
+   "ref": "§8.6",
+   "level": 3,
+   "title_ru": "8.6. Восприятие, внимание, присутствие",
+   "title_en": "8.6. Perception, attention, presence"
+  },
+  {
+   "ref": "§8.7",
+   "level": 3,
+   "title_ru": "8.7. Режимы развития и переживание",
+   "title_en": "8.7. Regimes of development and experience"
+  },
+  {
+   "ref": "§8.8",
+   "level": 3,
+   "title_ru": "8.8. Коллективная реальность",
+   "title_en": "8.8. Collective reality"
+  },
+  {
+   "ref": "Part III",
+   "level": 1,
+   "title_ru": "Часть III. Математические основания",
+   "title_en": "Part III. Mathematical foundations"
+  },
+  {
+   "ref": "§9",
+   "level": 2,
+   "title_ru": "9. Формальная архитектура и алгебра преобразований",
+   "title_en": "9. Formal architecture and algebra of transformations"
+  },
+  {
+   "ref": "§9.1",
+   "level": 3,
+   "title_ru": "9.1. Модельный объект",
+   "title_en": "9.1. The model object"
+  },
+  {
+   "ref": "§9.2",
+   "level": 3,
+   "title_ru": "9.2. Сетевая реализация M1 (консервативная сеть)",
+   "title_en": "9.2. Network realization of M1 (conservative network)"
+  },
+  {
+   "ref": "§9.3",
+   "level": 3,
+   "title_ru": "9.3. Ноль, единица и обратимость",
+   "title_en": "9.3. Zero, one and invertibility"
+  },
+  {
+   "ref": "§10",
+   "level": 2,
+   "title_ru": "10. Геометрия распределения и плотности",
+   "title_en": "10. Geometry of distribution and density"
+  },
+  {
+   "ref": "§10.1",
+   "level": 3,
+   "title_ru": "10.1. Плотность как отношение мер",
+   "title_en": "10.1. Density as a ratio of measures"
+  },
+  {
+   "ref": "§10.2",
+   "level": 3,
+   "title_ru": "10.2. Пять характеристик плотности",
+   "title_en": "10.2. Five characteristics of density"
+  },
+  {
+   "ref": "§10.3",
+   "level": 3,
+   "title_ru": "10.3. Геометрия уплотнения",
+   "title_en": "10.3. Geometry of densification"
+  },
+  {
+   "ref": "§10.4",
+   "level": 3,
+   "title_ru": "10.4. Densitas как структурная организация относительно воспринимающей конфигурации",
+   "title_en": "10.4. Densitas as structural organization relative to a perceiving configuration"
+  },
+  {
+   "ref": "§11",
+   "level": 2,
+   "title_ru": "11. Анализ движения: скорость, плотность, поток",
+   "title_en": "11. Analysis of motion: velocity, density, flux"
+  },
+  {
+   "ref": "§11.1",
+   "level": 3,
+   "title_ru": "11.1. Уравнение непрерывности",
+   "title_en": "11.1. Continuity equation"
+  },
+  {
+   "ref": "§11.2",
+   "level": 3,
+   "title_ru": "11.2. Проверка прежней гипотезы «плотность замедляет движение»",
+   "title_en": "11.2. Testing the former hypothesis \"density slows motion\""
+  },
+  {
+   "ref": "§11.3",
+   "level": 3,
+   "title_ru": "11.3. Закон, связывающий плотность, скорость и масштаб",
+   "title_en": "11.3. Law connecting density, velocity and scale"
+  },
+  {
+   "ref": "§11.4",
+   "level": 3,
+   "title_ru": "11.4. Ограничение скорости распространения",
+   "title_en": "11.4. Bound on propagation speed"
+  },
+  {
+   "ref": "§11.5",
+   "level": 3,
+   "title_ru": "11.5. Плотность и подвижность: модель 01",
+   "title_en": "11.5. Density and mobility: model 01"
+  },
+  {
+   "ref": "§11.6",
+   "level": 3,
+   "title_ru": "11.6. Накопление при несоответствии потоков",
+   "title_en": "11.6. Accumulation under mismatched flows"
+  },
+  {
+   "ref": "§12",
+   "level": 2,
+   "title_ru": "12. Матричная динамика: доступность, режимы, чувствительность",
+   "title_en": "12. Matrix dynamics: accessibility, regimes, sensitivity"
+  },
+  {
+   "ref": "§12.1",
+   "level": 3,
+   "title_ru": "12.1. Единый объект локальной динамики",
+   "title_en": "12.1. A single object of local dynamics"
+  },
+  {
+   "ref": "§12.2",
+   "level": 3,
+   "title_ru": "12.2. Ранг, ядро и восприятие",
+   "title_en": "12.2. Rank, kernel and perception"
+  },
+  {
+   "ref": "§12.3",
+   "level": 3,
+   "title_ru": "12.3. Собственные значения и судьба моды",
+   "title_en": "12.3. Eigenvalues and the fate of a mode"
+  },
+  {
+   "ref": "§12.4",
+   "level": 3,
+   "title_ru": "12.4. Направленная чувствительность",
+   "title_en": "12.4. Directed sensitivity"
+  },
+  {
+   "ref": "§12.5",
+   "level": 3,
+   "title_ru": "12.5. Вычислительные эксперименты: организация определяет возможности",
+   "title_en": "12.5. Computational experiments: organization determines possibilities"
+  },
+  {
+   "ref": "§13",
+   "level": 2,
+   "title_ru": "13. Масштабы: агрегирование, фракталы, ренормализация",
+   "title_en": "13. Scales: aggregation, fractals, renormalization"
+  },
+  {
+   "ref": "§13.1",
+   "level": 3,
+   "title_ru": "13.1. Инвариантность закона баланса",
+   "title_en": "13.1. Invariance of the balance law"
+  },
+  {
+   "ref": "§13.2",
+   "level": 3,
+   "title_ru": "13.2. Фрактальная геометрия плотности",
+   "title_en": "13.2. Fractal geometry of density"
+  },
+  {
+   "ref": "§13.3",
+   "level": 3,
+   "title_ru": "13.3. Перенос динамики между масштабами",
+   "title_en": "13.3. Transfer of dynamics between scales"
+  },
+  {
+   "ref": "§13.4",
+   "level": 3,
+   "title_ru": "13.4. Карта уровней",
+   "title_en": "13.4. Map of levels"
+  },
+  {
+   "ref": "§14",
+   "level": 2,
+   "title_ru": "14. Локализация, форма, устойчивость и топология",
+   "title_en": "14. Localization, form, stability and topology"
+  },
+  {
+   "ref": "§14.1",
+   "level": 3,
+   "title_ru": "14.1. Три независимых свойства движения",
+   "title_en": "14.1. Three independent properties of motion"
+  },
+  {
+   "ref": "§14.2",
+   "level": 3,
+   "title_ru": "14.2. Активность и форма независимы",
+   "title_en": "14.2. Activity and form are independent"
+  },
+  {
+   "ref": "§14.3",
+   "level": 3,
+   "title_ru": "14.3. Сохранение организации",
+   "title_en": "14.3. Persistence of organization"
+  },
+  {
+   "ref": "§14.4",
+   "level": 3,
+   "title_ru": "14.4. Возникновение коллективной формы",
+   "title_en": "14.4. Emergence of a collective form"
+  },
+  {
+   "ref": "§14.5",
+   "level": 3,
+   "title_ru": "14.5. Сила взаимодействия сохраняет и разрушает форму",
+   "title_en": "14.5. Interaction strength preserves and destroys form"
+  },
+  {
+   "ref": "§14.6",
+   "level": 3,
+   "title_ru": "14.6. Локализация в пространстве состояний",
+   "title_en": "14.6. Localization in state space"
+  },
+  {
+   "ref": "§14.7",
+   "level": 3,
+   "title_ru": "14.7. Самоуплотнение и его ограничение",
+   "title_en": "14.7. Self-densification and its limitation"
+  },
+  {
+   "ref": "§14.8",
+   "level": 3,
+   "title_ru": "14.8. Уплотнение: авторский принцип и его математические условия",
+   "title_en": "14.8. Densification: the authorial principle and its mathematical conditions"
+  },
+  {
+   "ref": "§15",
+   "level": 2,
+   "title_ru": "15. Информационный баланс",
+   "title_en": "15. Informational balance"
+  },
+  {
+   "ref": "Part IV",
+   "level": 1,
+   "title_ru": "Часть IV. Физическое основание: Фарадей, Максвелл, электромагнитная гипотеза",
+   "title_en": "Part IV. Physical foundation: Faraday, Maxwell, the electromagnetic hypothesis"
+  },
+  {
+   "ref": "§16",
+   "level": 2,
+   "title_ru": "16. Фарадей: поле как первичная реальность",
+   "title_en": "16. Faraday: the field as primary reality"
+  },
+  {
+   "ref": "§17",
+   "level": 2,
+   "title_ru": "17. Максвелл: математические законы поля",
+   "title_en": "17. Maxwell: mathematical laws of the field"
+  },
+  {
+   "ref": "§17.1",
+   "level": 3,
+   "title_ru": "17.1. Четыре уравнения в архитектуре EF",
+   "title_en": "17.1. The four equations in the architecture of EF"
+  },
+  {
+   "ref": "§17.2",
+   "level": 3,
+   "title_ru": "17.2. Свет как решение уравнений поля",
+   "title_en": "17.2. Light as a solution of the field equations"
+  },
+  {
+   "ref": "§17.3",
+   "level": 3,
+   "title_ru": "17.3. Закон сохранения",
+   "title_en": "17.3. Conservation law"
+  },
+  {
+   "ref": "§17.4",
+   "level": 3,
+   "title_ru": "17.4. Методологический урок",
+   "title_en": "17.4. Methodological lesson"
+  },
+  {
+   "ref": "§17.5",
+   "level": 3,
+   "title_ru": "17.5. Главный нерешённый вопрос",
+   "title_en": "17.5. The main unsolved question"
+  },
+  {
+   "ref": "§18",
+   "level": 2,
+   "title_ru": "18. Электромагнитная гипотеза: плотность, скорость, локализация",
+   "title_en": "18. The electromagnetic hypothesis: density, velocity, localization"
+  },
+  {
+   "ref": "§18.1",
+   "level": 3,
+   "title_ru": "18.1. Плотность и поток энергии поля",
+   "title_en": "18.1. Energy density and energy flux of the field"
+  },
+  {
+   "ref": "§18.2",
+   "level": 3,
+   "title_ru": "18.2. Критерий уплотнения: ориентация потока",
+   "title_en": "18.2. Criterion of densification: orientation of the flux"
+  },
+  {
+   "ref": "§18.3",
+   "level": 3,
+   "title_ru": "18.3. Может ли поле само создать уплотнение?",
+   "title_en": "18.3. Can the field itself create densification?"
+  },
+  {
+   "ref": "§18.4",
+   "level": 3,
+   "title_ru": "18.4. Самоуплотнение света в фоне излучения",
+   "title_en": "18.4. Self-densification of light in a radiation background"
+  },
+  {
+   "ref": "§18.5",
+   "level": 3,
+   "title_ru": "18.5. Масса как организация движения",
+   "title_en": "18.5. Mass as organization of motion"
+  },
+  {
+   "ref": "§18.6",
+   "level": 3,
+   "title_ru": "18.6. Геометрия, заряд, топология",
+   "title_en": "18.6. Geometry, charge, topology"
+  },
+  {
+   "ref": "§18.7",
+   "level": 3,
+   "title_ru": "18.7. Программа проверки EM",
+   "title_en": "18.7. EM test programme"
+  },
+  {
+   "ref": "§18.8",
+   "level": 3,
+   "title_ru": "18.8. Общий мост обмена (проверяемый пример)",
+   "title_en": "18.8. A general exchange bridge (testable example)"
+  },
+  {
+   "ref": "Part V",
+   "level": 1,
+   "title_ru": "Часть V. Конфигурация и среда: сопротивление, проходимость, Via minima",
+   "title_en": "Part V. Configuration and environment: resistance, permeability, Via minima"
+  },
+  {
+   "ref": "§19",
+   "level": 2,
+   "title_ru": "19. Resistentia: сопротивление как отношение",
+   "title_en": "19. Resistentia: resistance as a relation"
+  },
+  {
+   "ref": "§19.1",
+   "level": 3,
+   "title_ru": "19.1. От свойства к отношению",
+   "title_en": "19.1. From a property to a relation"
+  },
+  {
+   "ref": "§19.2",
+   "level": 3,
+   "title_ru": "19.2. Conflictus: столкновение, а не разногласие",
+   "title_en": "19.2. Conflictus: collision, not disagreement"
+  },
+  {
+   "ref": "§19.3",
+   "level": 3,
+   "title_ru": "19.3. Negatio: отрицание реальности",
+   "title_en": "19.3. Negatio: denial of reality"
+  },
+  {
+   "ref": "§20",
+   "level": 2,
+   "title_ru": "20. Densitas relativa и Permeabilitas",
+   "title_en": "20. Densitas relativa and Permeabilitas"
+  },
+  {
+   "ref": "§20.1",
+   "level": 3,
+   "title_ru": "20.1. Одна среда, разные условия взаимодействия",
+   "title_en": "20.1. One environment, different conditions of interaction"
+  },
+  {
+   "ref": "§20.2",
+   "level": 3,
+   "title_ru": "20.2. Формализация",
+   "title_en": "20.2. Formalization"
+  },
+  {
+   "ref": "§21",
+   "level": 2,
+   "title_ru": "21. Via minima: путь наименьшего сопротивления",
+   "title_en": "21. Via minima: the path of least resistance"
+  },
+  {
+   "ref": "§21.1",
+   "level": 3,
+   "title_ru": "21.1. Постановка",
+   "title_en": "21.1. Statement"
+  },
+  {
+   "ref": "§21.2",
+   "level": 3,
+   "title_ru": "21.2. Результаты",
+   "title_en": "21.2. Results"
+  },
+  {
+   "ref": "§21.3",
+   "level": 3,
+   "title_ru": "21.3. Критерий: избегание, Via minima, уподобление и обоснованная смена цели",
+   "title_en": "21.3. Criterion: avoidance, Via minima, assimilation and justified change of goal"
+  },
+  {
+   "ref": "Part VI",
+   "level": 1,
+   "title_ru": "Часть VI. Восприятие, внимание, присутствие",
+   "title_en": "Part VI. Perception, attention, presence"
+  },
+  {
+   "ref": "§22",
+   "level": 2,
+   "title_ru": "22. Perceptio: избирательная доступность поля",
+   "title_en": "22. Perceptio: selective accessibility of the field"
+  },
+  {
+   "ref": "§22.1",
+   "level": 3,
+   "title_ru": "22.1. Различимость возникает из взаимодействия",
+   "title_en": "22.1. Distinguishability arises from interaction"
+  },
+  {
+   "ref": "§22.2",
+   "level": 3,
+   "title_ru": "22.2. Layer (Stratum) в v3.0",
+   "title_en": "22.2. Layer (Stratum) in v3.0"
+  },
+  {
+   "ref": "§22.3",
+   "level": 3,
+   "title_ru": "22.3. Расширение восприятия расширяет возможности",
+   "title_en": "22.3. Widening perception widens possibilities"
+  },
+  {
+   "ref": "§23",
+   "level": 2,
+   "title_ru": "23. Attentio: внимание как выбор пути",
+   "title_en": "23. Attentio: attention as choice of path"
+  },
+  {
+   "ref": "§24",
+   "level": 2,
+   "title_ru": "24. Praesentia: присутствие",
+   "title_en": "24. Praesentia: presence"
+  },
+  {
+   "ref": "§24.1",
+   "level": 3,
+   "title_ru": "24.1. Прошлое как существующая сейчас форма",
+   "title_en": "24.1. The past as a form existing now"
+  },
+  {
+   "ref": "§24.2",
+   "level": 3,
+   "title_ru": "24.2. База и отклонение",
+   "title_en": "24.2. Base and deviation"
+  },
+  {
+   "ref": "§24.3",
+   "level": 3,
+   "title_ru": "24.3. Минимальная модель присутствия",
+   "title_en": "24.3. A minimal model of presence"
+  },
+  {
+   "ref": "§24.4",
+   "level": 3,
+   "title_ru": "24.4. Последовательность и характеристики жизненности",
+   "title_en": "24.4. Sequence and characteristics of vitality"
+  },
+  {
+   "ref": "§25",
+   "level": 2,
+   "title_ru": "25. Amplitudo perceptionis: широта восприятия",
+   "title_en": "25. Amplitudo perceptionis: breadth of perception"
+  },
+  {
+   "ref": "§26",
+   "level": 2,
+   "title_ru": "26. Emotio: эмоция как переживаемый сдвиг",
+   "title_en": "26. Emotio: emotion as an experienced shift"
+  },
+  {
+   "ref": "Part VII",
+   "level": 1,
+   "title_ru": "Часть VII. Коллективная реальность",
+   "title_en": "Part VII. Collective reality"
+  },
+  {
+   "ref": "§27",
+   "level": 2,
+   "title_ru": "27. Campus socialis",
+   "title_en": "27. Campus socialis"
+  },
+  {
+   "ref": "§27.1",
+   "level": 3,
+   "title_ru": "27.1. Механизм",
+   "title_en": "27.1. Mechanism"
+  },
+  {
+   "ref": "§27.2",
+   "level": 3,
+   "title_ru": "27.2. Минимальная модель",
+   "title_en": "27.2. Minimal model"
+  },
+  {
+   "ref": "§27.3",
+   "level": 3,
+   "title_ru": "27.3. Иллюстрация и границы",
+   "title_en": "27.3. Illustration and limits"
+  },
+  {
+   "ref": "§27.4",
+   "level": 3,
+   "title_ru": "27.4. Статус социальных теорем v2.0",
+   "title_en": "27.4. Status of the social theorems of v2.0"
+  },
+  {
+   "ref": "§27.5",
+   "level": 3,
+   "title_ru": "27.5. Направленное влияние структур",
+   "title_en": "27.5. Directed influence of structures"
+  },
+  {
+   "ref": "§27.6",
+   "level": 3,
+   "title_ru": "27.6. Интеграция: от влияния к собственной организации",
+   "title_en": "27.6. Integration: from influence to own organization"
+  },
+  {
+   "ref": "§27.7",
+   "level": 3,
+   "title_ru": "27.7. Самоуплотнение и воспроизводство",
+   "title_en": "27.7. Self-densification and reproduction"
+  },
+  {
+   "ref": "Part VIII",
+   "level": 1,
+   "title_ru": "Часть VIII. Leges Interactionis: общие принципы взаимодействия и динамики организации поля",
+   "title_en": "Part VIII. Leges Interactionis: general principles of interaction and of the dynamics of the organization of the field"
+  },
+  {
+   "ref": "§28",
+   "level": 2,
+   "title_ru": "28. Leges Interactionis",
+   "title_en": "28. Leges Interactionis"
+  },
+  {
+   "ref": "§28.1",
+   "level": 3,
+   "title_ru": "28.1. Основания взаимодействия",
+   "title_en": "28.1. Foundations of interaction"
+  },
+  {
+   "ref": "§28.2",
+   "level": 3,
+   "title_ru": "28.2. Множество доступных преобразований",
+   "title_en": "28.2. The set of available transformations"
+  },
+  {
+   "ref": "§28.3",
+   "level": 3,
+   "title_ru": "28.3. Структурное соответствие",
+   "title_en": "28.3. Structural correspondence"
+  },
+  {
+   "ref": "§28.4",
+   "level": 3,
+   "title_ru": "28.4. Возникновение возможностей при изменении отношений",
+   "title_en": "28.4. Emergence of possibilities through changed relations"
+  },
+  {
+   "ref": "§28.5",
+   "level": 3,
+   "title_ru": "28.5. Взаимное воспроизводство конфигурации и среды",
+   "title_en": "28.5. Mutual reproduction of a configuration and its environment"
+  },
+  {
+   "ref": "§28.6",
+   "level": 3,
+   "title_ru": "28.6. Избирательность, потребность и сохранение идентичности",
+   "title_en": "28.6. Selectivity, need and preservation of identity"
+  },
+  {
+   "ref": "§28.7",
+   "level": 3,
+   "title_ru": "28.7. Реестр принципов EF",
+   "title_en": "28.7. Register of EF principles"
+  },
+  {
+   "ref": "Part IX",
+   "level": 1,
+   "title_ru": "Часть IX. Статус утверждений и исследовательская программа",
+   "title_en": "Part IX. Status of claims and the research programme"
+  },
+  {
+   "ref": "§29",
+   "level": 2,
+   "title_ru": "29. Реестр утверждений",
+   "title_en": "29. Register of claims"
+  },
+  {
+   "ref": "§29.1",
+   "level": 3,
+   "title_ru": "29.1. Авторские онтологические положения [АО]",
+   "title_en": "29.1. Authorial ontological positions [ONT]"
+  },
+  {
+   "ref": "§29.2",
+   "level": 3,
+   "title_ru": "29.2. Доказанные условные результаты [Т]",
+   "title_en": "29.2. Proved conditional results [T]"
+  },
+  {
+   "ref": "§29.3",
+   "level": 3,
+   "title_ru": "29.3. Вычислительные эксперименты",
+   "title_en": "29.3. Computational experiments"
+  },
+  {
+   "ref": "§29.4",
+   "level": 3,
+   "title_ru": "29.4. Физические соответствия [Ф]",
+   "title_en": "29.4. Physical correspondences [FACT]"
+  },
+  {
+   "ref": "§29.5",
+   "level": 3,
+   "title_ru": "29.5. Гипотезы [ГП]",
+   "title_en": "29.5. Hypotheses [HYP]"
+  },
+  {
+   "ref": "§29.6",
+   "level": 3,
+   "title_ru": "29.6. Формальный аудит аксиоматического ядра (ОВ-07)",
+   "title_en": "29.6. Formal audit of the axiomatic core (OQ-07)"
+  },
+  {
+   "ref": "§30",
+   "level": 2,
+   "title_ru": "30. Исследовательская программа EF",
+   "title_en": "30. Research programme of EF"
+  },
+  {
+   "ref": "§30.1",
+   "level": 3,
+   "title_ru": "30.1. Задачи, закрытые в редакции 3.0",
+   "title_en": "30.1. Problems closed in version 3.0"
+  },
+  {
+   "ref": "§30.2",
+   "level": 3,
+   "title_ru": "30.2. Задачи программы",
+   "title_en": "30.2. Problems of the programme"
+  },
+  {
+   "ref": "§30.3",
+   "level": 3,
+   "title_ru": "30.3. История критериев открытых задач",
+   "title_en": "30.3. History of the criteria of open problems"
+  },
+  {
+   "ref": "A",
+   "level": 1,
+   "title_ru": "Приложение А. Математическое и вычислительное приложение",
+   "title_en": "Appendix A. Mathematical and computational appendix"
+  },
+  {
+   "ref": "A.1",
+   "level": 2,
+   "title_ru": "А.1. Назначение и границы",
+   "title_en": "A.1. Purpose and limits"
+  },
+  {
+   "ref": "A.2",
+   "level": 2,
+   "title_ru": "А.2. Вычислительные эксперименты исследования",
+   "title_en": "A.2. Computational experiments of the study"
+  },
+  {
+   "ref": "A.3",
+   "level": 2,
+   "title_ru": "А.3. EX-06: зависимость от правила обновления",
+   "title_en": "A.3. EX-06: dependence on the update rule"
+  },
+  {
+   "ref": "A.4",
+   "level": 2,
+   "title_ru": "А.4. Модель 01",
+   "title_en": "A.4. Model 01"
+  },
+  {
+   "ref": "A.5",
+   "level": 2,
+   "title_ru": "А.5. Проверки результатов, уточнённых в этой редакции",
+   "title_en": "A.5. Checks of results refined in this version"
+  },
+  {
+   "ref": "A.6",
+   "level": 2,
+   "title_ru": "А.6. Проверки результатов редакции 3.0 (§4, §6, §10.4, §28, §29.6)",
+   "title_en": "A.6. Checks of the results of version 3.0 (§4, §6, §10.4, §28, §29.6)"
+  },
+  {
+   "ref": "A.7",
+   "level": 2,
+   "title_ru": "А.7. Воспроизведение",
+   "title_en": "A.7. Reproduction"
+  },
+  {
+   "ref": "B",
+   "level": 1,
+   "title_ru": "Приложение Б. Переход от корпуса v2.0 к архитектуре v3.0",
+   "title_en": "Appendix B. Transition from the v2.0 corpus to the v3.0 architecture"
+  },
+  {
+   "ref": "B.1",
+   "level": 2,
+   "title_ru": "Б.1. Понятия и символы",
+   "title_en": "B.1. Concepts and symbols"
+  },
+  {
+   "ref": "B.2",
+   "level": 2,
+   "title_ru": "Б.2. Аксиомы EF-AXIOMS v2.0",
+   "title_en": "B.2. Axioms of EF-AXIOMS v2.0"
+  },
+  {
+   "ref": "B.3",
+   "level": 2,
+   "title_ru": "Б.3. Правила вывода R1–R4",
+   "title_en": "B.3. Inference rules R1–R4"
+  },
+  {
+   "ref": "B.4",
+   "level": 2,
+   "title_ru": "Б.4. Теоремы EF-MATH FOUNDATIONS v2.0",
+   "title_en": "B.4. Theorems of EF-MATH FOUNDATIONS v2.0"
+  },
+  {
+   "ref": "B.5",
+   "level": 2,
+   "title_ru": "Б.5. Теоремы EF-PREPRINT v2.0",
+   "title_en": "B.5. Theorems of EF-PREPRINT v2.0"
+  },
+  {
+   "ref": "B.6",
+   "level": 2,
+   "title_ru": "Б.6. Пятнадцать положений S25 в архитектуре v3.0",
+   "title_en": "B.6. The fifteen positions of S25 in the v3.0 architecture"
+  },
+  {
+   "ref": "B.7",
+   "level": 2,
+   "title_ru": "Б.7. Прикладные и сопутствующие модули",
+   "title_en": "B.7. Applied and accompanying modules"
+  },
+  {
+   "ref": "C",
+   "level": 1,
+   "title_ru": "Приложение В. Лексикографическая сверка номенклатуры",
+   "title_en": "Appendix C. Lexicographic check of the nomenclature"
+  }
+ ]
+}

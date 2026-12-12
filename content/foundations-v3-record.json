@@ -1,0 +1,65 @@
+{
+ "source": "Zenodo record 25114051 (API, read 2026-12-12). Exact author abstract; do not edit, re-export from Zenodo if the record changes.",
+ "title": "EF Foundations v3.0: Foundations of Informational Reality",
+ "doi": "10.5281/zenodo.25114051",
+ "concept_doi": "10.5281/zenodo.25114050",
+ "publication_date": "2026-12-12",
+ "version": "3.0",
+ "resource_type": "Preprint",
+ "publisher": "Zenodo",
+ "license": "CC BY-NC-ND 4.0",
+ "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+ "language": "en",
+ "creators": [
+  {
+   "name": "Pavlova, Elena",
+   "affiliation": "Independent Researcher",
+   "orcid": "0009-0008-0372-166X"
+  }
+ ],
+ "keywords": [
+  "Emotional Field Theory",
+  "Informational Reality",
+  "Information Theory",
+  "Structural Density",
+  "Field Theory",
+  "Dynamical Systems",
+  "Complex Systems",
+  "Self-Organization",
+  "Network Theory",
+  "Information Dynamics",
+  "Leges Interactionis",
+  "Structural Correspondence",
+  "Information Ontology",
+  "Mathematical Modelling",
+  "Computational Experiments",
+  "Generative Potential",
+  "Relational Time",
+  "Emergence"
+ ],
+ "files": [
+  {
+   "key": "EF_Foundations_v3_0_EN.pdf",
+   "lang": "en",
+   "size": 598144,
+   "md5": "42f4f80318ab30f1d7f973961fe63401",
+   "url": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf"
+  },
+  {
+   "key": "EF_Foundations_v3_0_RU.pdf",
+   "lang": "ru",
+   "size": 671570,
+   "md5": "c1e6b66252b81376e87f0e9b0fb0c86b",
+   "url": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_RU.pdf"
+  },
+  {
+   "key": "EF_Foundations_v3_0_Zenodo_Package.zip",
+   "lang": null,
+   "size": 1266837,
+   "md5": "26ac6ef81d4fed9bae7d15325bbbde50",
+   "url": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_Zenodo_Package.zip"
+  }
+ ],
+ "abstract_html": "<p><strong>EF Foundations v3.0: Foundations of Informational Reality</strong></p>\n<p>Emotional Field Theory (EF) is a field-based theoretical framework for investigating the organization, conservation, transformation, and propagation of information across different scales and classes of systems.</p>\n<p>The framework introduces a unified field (Campus) as its ontological foundation. Information (Informatio) is defined as a particular organization of the field, existing independently of perception. Velocity (Velocitas) and structural density (Densitas) are treated as fundamental characteristics, while time (Tempus) is considered a relational measurement of change.</p>\n<p>The mathematical architecture integrates transformation algebra, measure theory, information theory, network dynamics, topology, dynamical systems, and multiscale analysis. Structural density is distinguished from information quantity, physical concentration, and carrier density.</p>\n<p>The central section, <strong>Leges Interactionis</strong>, establishes a unified conceptual architecture of interaction:</p>\n<ul>\n<li><p>Structural correspondence (Concordantia);</p></li>\n<li><p>Mutual transformation of configurations and their environment (Interactio);</p></li>\n<li><p>Transformation of the set of accessible interactions;</p></li>\n<li><p>Generation of new possibilities through organizational change;</p></li>\n<li><p>Mutual reproduction of configurations and their supporting environments;</p></li>\n<li><p>Non-monotonic relationships between structural organization and generative potential.</p></li>\n</ul>\n<p>The framework includes conditional mathematical theorems, counterexamples, reproducible computational experiments, and explicit applicability boundaries.</p>\n<p>Authorial ontological propositions, mathematical definitions, model assumptions, established scientific facts, computational results, and testable hypotheses are systematically distinguished. The universality of EF remains a research hypothesis rather than an established empirical result.</p>\n<p>The publication includes a structured research programme, a comprehensive Latin&ndash;Russian&ndash;English nomenclature, mathematical appendices, and reproducibility materials.</p>\n<p>EF Foundations v3.0 constitutes a distinct ontological development of Emotional Field Theory. The previously published v2.0 corpus remains preserved as a separate historical framework.</p>\n<p>Author: Elena Pavlova, Independent Researcher, Tashkent, Uzbekistan.</p>\n<p>ORCID: 0009-0008-0372-166X.</p>",
+ "abstract_text": "EF Foundations v3.0: Foundations of Informational Reality Emotional Field Theory (EF) is a field-based theoretical framework for investigating the organization, conservation, transformation, and propagation of information across different scales and classes of systems. The framework introduces a unified field (Campus) as its ontological foundation. Information (Informatio) is defined as a particular organization of the field, existing independently of perception. Velocity (Velocitas) and structural density (Densitas) are treated as fundamental characteristics, while time (Tempus) is considered a relational measurement of change. The mathematical architecture integrates transformation algebra, measure theory, information theory, network dynamics, topology, dynamical systems, and multiscale analysis. Structural density is distinguished from information quantity, physical concentration, and carrier density. The central section, Leges Interactionis , establishes a unified conceptual architecture of interaction: Structural correspondence (Concordantia); Mutual transformation of configurations and their environment (Interactio); Transformation of the set of accessible interactions; Generation of new possibilities through organizational change; Mutual reproduction of configurations and their supporting environments; Non-monotonic relationships between structural organization and generative potential. The framework includes conditional mathematical theorems, counterexamples, reproducible computational experiments, and explicit applicability boundaries. Authorial ontological propositions, mathematical definitions, model assumptions, established scientific facts, computational results, and testable hypotheses are systematically distinguished. The universality of EF remains a research hypothesis rather than an established empirical result. The publication includes a structured research programme, a comprehensive Latin–Russian–English nomenclature, mathematical appendices, and reproducibility materials. EF Foundations v3.0 constitutes a distinct ontological development of Emotional Field Theory. The previously published v2.0 corpus remains preserved as a separate historical framework. Author: Elena Pavlova, Independent Researcher, Tashkent, Uzbekistan. ORCID: 0009-0008-0372-166X."
+}

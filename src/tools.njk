@@ -1,0 +1,15 @@
+---
+pagination: { data: ef.langs, size: 1, alias: lang }
+permalink: "{{ 'tools' | url(lang) }}index.html"
+layout: base.njk
+key: tools
+eyebrow: EF
+eleventyComputed:
+  title: "{{ ef.s.pages.tools[lang].title }} · EF"
+  description: "{{ ef.s.pages.tools[lang].description }}"
+---
+{%- set t = ef.s.tools_page[lang] -%}
+{% include "header.njk" %}
+<section class="doc"><div class="wrap"><div class="prose">
+<div class="tool"><h2>{{ t.name }}</h2><p class="eyebrow">{{ t.kind }}</p><p>{{ t.text }}</p><p class="src">{{ t.basis | safe }}</p></div>
+</div></div></section>

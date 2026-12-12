@@ -1,0 +1,27 @@
+---
+pagination: { data: ef.canonList, size: 1, alias: pg }
+permalink: "{{ pg.key | url(pg.lang) }}index.html"
+layout: base.njk
+math: true
+eleventyComputed:
+  lang: "{{ pg.lang }}"
+  key: "{{ pg.key }}"
+  title: "{{ ef.s.pages[pg.key][pg.lang].title }} · EF"
+  description: "{{ ef.s.pages[pg.key][pg.lang].description }}"
+---
+{%- set person = ef.ld.person -%}{%- set foundationsWork = ef.ld.foundationsWork -%}
+{%- set p = ef.s.pages[key][lang] -%}
+{%- set c = ef.canon[key][lang] -%}
+{%- set ui = ef.s.ui[lang] -%}
+{%- set ld = { "@type": "WebPage", "name": p.h1 | striptags, "url": key | abs(lang), "inLanguage": lang, "description": p.description, "isBasedOn": "https://doi.org/" + ef.doi, "author": { "@id": ef.ld.authorId }, "isPartOf": { "@id": ef.base + "/#website" }, "license": ef.ld.license } -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [ld, person] } | json | safe }}</script>
+{% include "header.njk" %}
+<section class="doc"><div class="wrap grid">
+<nav class="toc" aria-label="{{ ui.on_page }}"><p>{{ ui.on_page }}</p><ol>{% for i in c.toc %}<li><a href="#{{ i.id }}">{{ i.title }}</a></li>{% endfor %}</ol></nav>
+<article class="prose">
+{%- if key == 'applications' %}{% include "applications-extra.njk" %}{% endif %}
+{%- if key == 'history' %}{% include "history-extra.njk" %}{% endif %}
+<p class="src">{{ ui.verbatim }} <a href="https://doi.org/{{ ef.doi }}">DOI {{ ef.doi }}</a></p>
+{{ c.html | safe }}
+</article>
+</div></section>

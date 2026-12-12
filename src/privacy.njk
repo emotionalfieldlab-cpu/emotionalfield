@@ -1,0 +1,15 @@
+---
+permalink: "/privacy/index.html"
+layout: base.njk
+key: privacy
+lang: en
+eyebrow: EF
+eleventyComputed:
+  title: "{{ ef.s.pages.privacy.en.title }} · EF"
+  description: "{{ ef.s.pages.privacy.en.description }}"
+---
+{%- set t = ef.s.privacy_page.en -%}
+{% include "header.njk" %}
+<section class="doc"><div class="wrap"><div class="prose">
+<p>{{ t.p1 }}</p><p>{{ t.p2 }}</p><p>{{ t.p3 }} <a href="https://www.goatcounter.com/privacy">{{ t.gc }} ↗</a></p><p>{{ t.p4 }}</p><p>{{ t.p5 }}</p>
+</div></div></section>

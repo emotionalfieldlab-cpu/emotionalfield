@@ -1,0 +1,1493 @@
+{
+ "edition": "EF Foundations v3.0",
+ "source_sections": [
+  "§7",
+  "§8",
+  "Приложение В / Appendix C"
+ ],
+ "lex_marks": {
+  "LS": "headword in Lewis & Short (1879); EF meaning is scientific usage",
+  "NL/НЛ": "not a headword in Lewis & Short; New Latin scientific term"
+ },
+ "status_labels": {
+  "ONT": {
+   "ru": "[АО]",
+   "en": "[ONT]",
+   "name_ru": "Авторское онтологическое положение",
+   "name_en": "Authorial ontological position"
+  },
+  "DEF": {
+   "ru": "[ОП]",
+   "en": "[DEF]",
+   "name_ru": "Определение",
+   "name_en": "Definition"
+  },
+  "MA": {
+   "ru": "[МД]",
+   "en": "[MA]",
+   "name_ru": "Модельное допущение",
+   "name_en": "Model assumption"
+  },
+  "T": {
+   "ru": "[Т]",
+   "en": "[T]",
+   "name_ru": "Доказанный условный результат",
+   "name_en": "Proved conditional result"
+  },
+  "CE✓": {
+   "ru": "[ВЭ✓]",
+   "en": "[CE✓]",
+   "name_ru": "Вычислительный эксперимент, воспроизведён",
+   "name_en": "Computational experiment, reproduced"
+  },
+  "CE≠": {
+   "ru": "[ВЭ≠]",
+   "en": "[CE≠]",
+   "name_ru": "Вычислительный эксперимент, расхождение",
+   "name_en": "Computational experiment, discrepancy"
+  },
+  "FACT": {
+   "ru": "[Ф]",
+   "en": "[FACT]",
+   "name_ru": "Установленный внешний факт",
+   "name_en": "Established external fact"
+  },
+  "HYP": {
+   "ru": "[ГП]",
+   "en": "[HYP]",
+   "name_ru": "Гипотеза",
+   "name_en": "Hypothesis"
+  },
+  "OQ": {
+   "ru": "[ОВ]",
+   "en": "[OQ]",
+   "name_ru": "Открытый вопрос",
+   "name_en": "Open question"
+  },
+  "SL": {
+   "ru": "[ГР]",
+   "en": "[SL]",
+   "name_ru": "Граница применимости",
+   "name_en": "Scope limit"
+  }
+ },
+ "terms": [
+  {
+   "latin": "Campus",
+   "ru": "Поле",
+   "en": "Field",
+   "definition_ru": "Первичная сущность; $X$ есть модель, а не само поле",
+   "definition_en": "Primary entity; $X$ is a model, not the field itself",
+   "status_ru": "[АО]",
+   "status_en": "[ONT]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*campus*",
+    "label_ru": "нет",
+    "gloss_ru": "поле, равнина",
+    "lemma_ls_en": "*campus*",
+    "label_en": "none",
+    "gloss_en": "field, plain"
+   }
+  },
+  {
+   "latin": "Mutatio",
+   "ru": "Сдвиг",
+   "en": "State change",
+   "definition_ru": "Переход $\\Phi_a\\to\\Phi_b$; $\\delta\\Phi$ в линейном пространстве",
+   "definition_en": "Transition $\\Phi_a\\to\\Phi_b$; $\\delta\\Phi$ in a linear space",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*mutatio*",
+    "label_ru": "нет",
+    "gloss_ru": "изменение, перемена",
+    "lemma_ls_en": "*mutatio*",
+    "label_en": "none",
+    "gloss_en": "change, alteration"
+   }
+  },
+  {
+   "latin": "Excitatio",
+   "ru": "Возбуждение",
+   "en": "Excitation",
+   "definition_ru": "Сдвиг относительно выбранного фона",
+   "definition_en": "Shift relative to a chosen background",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*excitatio*",
+    "label_ru": "послеклассич.",
+    "gloss_ru": "пробуждение, возбуждение",
+    "lemma_ls_en": "*excitatio*",
+    "label_en": "post-class.",
+    "gloss_en": "rousing, excitation"
+   }
+  },
+  {
+   "latin": "Lux",
+   "ru": "Свет",
+   "en": "Light",
+   "definition_ru": "Распространяющееся электромагнитное излучение; не всякое возбуждение",
+   "definition_en": "Propagating electromagnetic radiation; not every excitation",
+   "status_ru": "[Ф]",
+   "status_en": "[FACT]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*lux*",
+    "label_ru": "нет",
+    "gloss_ru": "свет",
+    "lemma_ls_en": "*lux*",
+    "label_en": "none",
+    "gloss_en": "light"
+   }
+  },
+  {
+   "latin": "Forma",
+   "ru": "Форма",
+   "en": "Form",
+   "definition_ru": "Организация отношений; $Q_C$ или класс $K$; может быть неустойчивой",
+   "definition_en": "Organization of relations; $Q_C$ or class $K$; may be unstable",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*forma*",
+    "label_ru": "нет",
+    "gloss_ru": "форма, облик",
+    "lemma_ls_en": "*forma*",
+    "label_en": "none",
+    "gloss_en": "form, shape"
+   }
+  },
+  {
+   "latin": "Informatio",
+   "ru": "Информация",
+   "en": "Information",
+   "definition_ru": "Поле в определённой форме, независимо от восприятия",
+   "definition_en": "Field in a definite form, independently of perception",
+   "status_ru": "[АО]",
+   "status_en": "[ONT]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*informatio*",
+    "label_ru": "нет",
+    "gloss_ru": "очертание, представление",
+    "lemma_ls_en": "*informatio*",
+    "label_en": "none",
+    "gloss_en": "outline, representation"
+   }
+  },
+  {
+   "latin": "Chaos",
+   "ru": "Хаос",
+   "en": "Chaos",
+   "definition_ru": "Отсутствие выбранной организации на заданном уровне",
+   "definition_en": "Absence of the chosen organization at a given level",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*chaos*",
+    "label_ru": "нет",
+    "gloss_ru": "хаос, первичная бездна",
+    "lemma_ls_en": "*chaos*",
+    "label_en": "none",
+    "gloss_en": "chaos, primordial void"
+   }
+  },
+  {
+   "latin": "Configuratio",
+   "ru": "Конфигурация",
+   "en": "Configuration",
+   "definition_ru": "Локальная организация поля; граница модельна",
+   "definition_en": "Local organization of the field; the boundary is a model choice",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*configuratio*",
+    "label_ru": "Тертуллиан",
+    "gloss_ru": "подобное образование",
+    "lemma_ls_en": "*configuratio*",
+    "label_en": "Tertullian",
+    "gloss_en": "similar formation"
+   }
+  },
+  {
+   "latin": "Tempus",
+   "ru": "Время",
+   "en": "Time",
+   "definition_ru": "Производная измерительная характеристика сопоставления изменений",
+   "definition_en": "Derived measuring characteristic for comparing changes",
+   "status_ru": "[АО]",
+   "status_en": "[ONT]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*tempus*",
+    "label_ru": "нет",
+    "gloss_ru": "время",
+    "lemma_ls_en": "*tempus*",
+    "label_en": "none",
+    "gloss_en": "time"
+   }
+  },
+  {
+   "latin": "Vestigium",
+   "ru": "След",
+   "en": "Trace",
+   "definition_ru": "Сохранившаяся организация, связанная с событием",
+   "definition_en": "Preserved organization connected with an event",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*vestigium*",
+    "label_ru": "нет",
+    "gloss_ru": "след",
+    "lemma_ls_en": "*vestigium*",
+    "label_en": "none",
+    "gloss_en": "trace, footprint"
+   }
+  },
+  {
+   "latin": "Praesentia",
+   "ru": "Присутствие",
+   "en": "Presence",
+   "definition_ru": "Режим, в котором текущая информация обновляет внутреннюю организацию (§24)",
+   "definition_en": "Regime in which current information updates internal organization (§24)",
+   "status_ru": "[ОП]/[ГП]",
+   "status_en": "[DEF]/[HYP]",
+   "lex": "LS",
+   "group_ru": "Ядро онтологии",
+   "group_en": "Core of the ontology",
+   "section": "§8.1",
+   "lewis_short": {
+    "lemma_ls": "*praesentia*",
+    "label_ru": "нет",
+    "gloss_ru": "присутствие",
+    "lemma_ls_en": "*praesentia*",
+    "label_en": "none",
+    "gloss_en": "presence"
+   }
+  },
+  {
+   "latin": "Velocitas",
+   "ru": "Скорость",
+   "en": "Velocity",
+   "definition_ru": "$v_{A\\mid B}=dA/dB$; скорость фронта; скорость изменения формы",
+   "definition_en": "$v_{A\\mid B}=dA/dB$; front speed; rate of change of form",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "LS",
+   "group_ru": "Характеристики",
+   "group_en": "Characteristics",
+   "section": "§8.2",
+   "lewis_short": {
+    "lemma_ls": "*velocitas*",
+    "label_ru": "нет",
+    "gloss_ru": "быстрота, скорость",
+    "lemma_ls_en": "*velocitas*",
+    "label_en": "none",
+    "gloss_en": "swiftness, speed"
+   }
+  },
+  {
+   "latin": "Densitas",
+   "ru": "Плотность",
+   "en": "Density",
+   "definition_ru": "Степень структурной организации поля относительно воспринимающей конфигурации, $\\rho_{A\\mid C}$ (N-A2); модельные меры $D=d\\nu/d\\mu$ и $D_{\\rm str}$ (§9.1, §10.4)",
+   "definition_en": "Degree of structural organization of the field relative to a perceiving configuration, $\\rho_{A\\mid C}$ (N-A2); model measures $D=d\\nu/d\\mu$ and $D_{\\rm str}$ (§9.1, §10.4)",
+   "status_ru": "[АО]; меры [ОП]",
+   "status_en": "[ONT]; measures [DEF]",
+   "lex": "LS",
+   "group_ru": "Характеристики",
+   "group_en": "Characteristics",
+   "section": "§8.2",
+   "lewis_short": {
+    "lemma_ls": "*densitas*",
+    "label_ru": "вероятно, не ранее Августа",
+    "gloss_ru": "густота, плотность",
+    "lemma_ls_en": "*densitas*",
+    "label_en": "perhaps not before Augustus",
+    "gloss_en": "thickness, density"
+   }
+  },
+  {
+   "latin": "Densitas relativa",
+   "ru": "Относительная плотность",
+   "en": "Relative density",
+   "definition_ru": "Эффективная плотность среды для данной конфигурации и характера её движения (§20)",
+   "definition_en": "Effective density of the environment for a given configuration and the character of its motion (§20)",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Характеристики",
+   "group_en": "Characteristics",
+   "section": "§8.2",
+   "lewis_short": {
+    "lemma_ls": "*densitas*",
+    "label_ru": "вероятно, не ранее Августа",
+    "gloss_ru": "густота, плотность",
+    "lemma_ls_en": "*densitas*",
+    "label_en": "perhaps not before Augustus",
+    "gloss_en": "thickness, density"
+   }
+  },
+  {
+   "latin": "Frequentia",
+   "ru": "Частота",
+   "en": "Frequency",
+   "definition_ru": "Частота изменения состояния",
+   "definition_en": "Frequency of change of state",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Характеристики",
+   "group_en": "Characteristics",
+   "section": "§8.2",
+   "lewis_short": {
+    "lemma_ls": "*frequentia*",
+    "label_ru": "нет",
+    "gloss_ru": "многочисленность, частота",
+    "lemma_ls_en": "*frequentia*",
+    "label_en": "none",
+    "gloss_en": "great number, frequency"
+   }
+  },
+  {
+   "latin": "Intensitas",
+   "ru": "Интенсивность",
+   "en": "Intensity",
+   "definition_ru": "Интенсивность возбуждения; $K(U)=\\sum_{i,j\\in U}J_{ij}$ в сетях",
+   "definition_en": "Intensity of excitation; $K(U)=\\sum_{i,j\\in U}J_{ij}$ in networks",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Характеристики",
+   "group_en": "Characteristics",
+   "section": "§8.2",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *intensus* (intendo)",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *intensus* (intendo)",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Motus",
+   "ru": "Движение",
+   "en": "Motion",
+   "definition_ru": "Последовательность или отношение переходов",
+   "definition_en": "Sequence or relation of transitions",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Характеристики",
+   "group_en": "Characteristics",
+   "section": "§8.2",
+   "lewis_short": {
+    "lemma_ls": "*motus (moveo)*",
+    "label_ru": "нет",
+    "gloss_ru": "движение",
+    "lemma_ls_en": "*motus (moveo)*",
+    "label_en": "none",
+    "gloss_en": "motion"
+   }
+  },
+  {
+   "latin": "Conservatio",
+   "ru": "Сохранение",
+   "en": "Conservation",
+   "definition_ru": "$Q(Tx)=Q(x)$ для указанного инварианта",
+   "definition_en": "$Q(Tx)=Q(x)$ for a stated invariant",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*conservatio*",
+    "label_ru": "редк.",
+    "gloss_ru": "сохранение",
+    "lemma_ls_en": "*conservatio*",
+    "label_en": "rare",
+    "gloss_en": "preservation"
+   }
+  },
+  {
+   "latin": "Transformatio",
+   "ru": "Трансформация",
+   "en": "Transformation",
+   "definition_ru": "$T:X\\to X$ или отображение между пространствами",
+   "definition_en": "$T:X\\to X$ or a map between spaces",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*transformatio*",
+    "label_ru": "церк.-лат.",
+    "gloss_ru": "изменение формы",
+    "lemma_ls_en": "*transformatio*",
+    "label_en": "eccl. Lat.",
+    "gloss_en": "change of shape"
+   }
+  },
+  {
+   "latin": "Propagatio",
+   "ru": "Распространение",
+   "en": "Propagation",
+   "definition_ru": "Передача изменения между связанными областями",
+   "definition_en": "Transfer of change between connected regions",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*propagatio*",
+    "label_ru": "нет",
+    "gloss_ru": "распространение, продолжение",
+    "lemma_ls_en": "*propagatio*",
+    "label_en": "none",
+    "gloss_en": "propagation, extension"
+   }
+  },
+  {
+   "latin": "Repetitio",
+   "ru": "Повторение",
+   "en": "Repetition",
+   "definition_ru": "Повторное воспроизведение сохранённой формы",
+   "definition_en": "Repeated reproduction of a preserved form",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*repetitio*",
+    "label_ru": "нет",
+    "gloss_ru": "повторение; истребование",
+    "lemma_ls_en": "*repetitio*",
+    "label_en": "none",
+    "gloss_en": "repetition; reclamation"
+   }
+  },
+  {
+   "latin": "Localisatio",
+   "ru": "Локализация",
+   "en": "Localization",
+   "definition_ru": "Ограничение области распределения; $H_U(t)$ (§14)",
+   "definition_en": "Restriction of the region of distribution; $H_U(t)$ (§14)",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *localis*, *locus*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *localis*, *locus*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Condensatio",
+   "ru": "Уплотнение",
+   "en": "Condensation",
+   "definition_ru": "Усиление структурной организации; не обязательно сопровождается ростом количества информации, массы или концентрации носителя (N-A2); внутреннее движение как исследуемый механизм",
+   "definition_en": "Strengthening of structural organization; need not be accompanied by growth in the amount of information, mass or carrier concentration (N-A2); internal motion as a mechanism under study",
+   "status_ru": "[АО]/[ГП]",
+   "status_en": "[ONT]/[HYP]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*condensatio*",
+    "label_ru": "Целий Аврелиан",
+    "gloss_ru": "сгущение",
+    "lemma_ls_en": "*condensatio*",
+    "label_en": "Caelius Aurelianus",
+    "gloss_en": "condensing"
+   }
+  },
+  {
+   "latin": "Dissipatio",
+   "ru": "Рассеивание",
+   "en": "Dissipation",
+   "definition_ru": "Рост области распределения / убывание концентрации",
+   "definition_en": "Growth of the region of distribution / decrease of concentration",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*dissipatio*",
+    "label_ru": "Цицерон",
+    "gloss_ru": "рассеяние",
+    "lemma_ls_en": "*dissipatio*",
+    "label_en": "Cicero",
+    "gloss_en": "scattering"
+   }
+  },
+  {
+   "latin": "Stabilitas",
+   "ru": "Устойчивость",
+   "en": "Stability",
+   "definition_ru": "Сохранение близости к выбранной организации при возмущении",
+   "definition_en": "Remaining close to a chosen organization under perturbation",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*stabilitas*",
+    "label_ru": "нет",
+    "gloss_ru": "устойчивость, твёрдость",
+    "lemma_ls_en": "*stabilitas*",
+    "label_en": "none",
+    "gloss_en": "stability, firmness"
+   }
+  },
+  {
+   "latin": "Aequilibrium",
+   "ru": "Равновесие",
+   "en": "Equilibrium",
+   "definition_ru": "Стационарность или баланс заданных потоков",
+   "definition_en": "Stationarity or balance of given flows",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*aequilibrium*",
+    "label_ru": "нет",
+    "gloss_ru": "горизонтальное положение, равновесие",
+    "lemma_ls_en": "*aequilibrium*",
+    "label_en": "none",
+    "gloss_en": "horizontal position, equilibrium"
+   }
+  },
+  {
+   "latin": "Concordantia",
+   "ru": "Структурное соответствие",
+   "en": "Structural correspondence",
+   "definition_ru": "Соответствие состава и организации локального поля организации воспринимающей конфигурации; условие доступа к взаимодействию (§28.1); в канальной модели $S_A^{\\rm out}\\cap S_B^{\\rm in}\\ne\\varnothing$ (§28.3); $b_C$ (§15) есть модельная мера соответствия по выбранному критерию",
+   "definition_en": "Correspondence of the composition and organization of the local field to the organization of the perceiving configuration; condition of access to interaction (§28.1); in the channel model $S_A^{\\rm out}\\cap S_B^{\\rm in}\\ne\\varnothing$ (§28.3); $b_C$ (§15) is a model measure of correspondence by a chosen criterion",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "NL",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *concordo*, *concors*; ср. ср.-лат. *concordantia*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *concordo*, *concors*; cf. Med. Lat. *concordantia*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Diminutio",
+   "ru": "Ослабление",
+   "en": "Weakening",
+   "definition_ru": "Уменьшение запаса или организации конфигурации",
+   "definition_en": "Decrease of the reserve or organization of a configuration",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*diminutio (deminutio)*",
+    "label_ru": "нет",
+    "gloss_ru": "уменьшение",
+    "lemma_ls_en": "*diminutio (deminutio)*",
+    "label_en": "none",
+    "gloss_en": "diminution"
+   }
+  },
+  {
+   "latin": "Generatio",
+   "ru": "Порождение",
+   "en": "Generation",
+   "definition_ru": "Порождение новых форм и возможностей организацией; модельные меры $G_{\\rm new}$, $G_q$ (§28.4); эмпирическая мера открыта (ОВ-08)",
+   "definition_en": "Generation of new forms and possibilities by an organization; model measures $G_{\\rm new}$, $G_q$ (§28.4); an empirical measure is open (OQ-08)",
+   "status_ru": "[ОП]/[ОВ]",
+   "status_en": "[DEF]/[OQ]",
+   "lex": "LS",
+   "group_ru": "Процессы и динамика формы",
+   "group_en": "Processes and dynamics of form",
+   "section": "§8.3",
+   "lewis_short": {
+    "lemma_ls": "*generatio*",
+    "label_ru": "послеавгуст.",
+    "gloss_ru": "порождение",
+    "lemma_ls_en": "*generatio*",
+    "label_en": "post-Aug.",
+    "gloss_en": "begetting, generation"
+   }
+  },
+  {
+   "latin": "Gradientia",
+   "ru": "Градиент",
+   "en": "Gradient",
+   "definition_ru": "$\\nabla f$: направление изменения величины",
+   "definition_en": "$\\nabla f$: direction of change of a quantity",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Математические структуры поля (по Максвеллу)",
+   "group_en": "Mathematical structures of the field (after Maxwell)",
+   "section": "§8.4",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *gradior*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *gradior*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Divergentia",
+   "ru": "Дивергенция",
+   "en": "Divergence",
+   "definition_ru": "$\\nabla\\cdot\\mathbf v$: локальное расхождение и схождение",
+   "definition_en": "$\\nabla\\cdot\\mathbf v$: local divergence and convergence",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Математические структуры поля (по Максвеллу)",
+   "group_en": "Mathematical structures of the field (after Maxwell)",
+   "section": "§8.4",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *di-* + *vergo*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *di-* + *vergo*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Rotatio",
+   "ru": "Ротор",
+   "en": "Curl",
+   "definition_ru": "$\\nabla\\times\\mathbf v$: локальная циркуляция",
+   "definition_en": "$\\nabla\\times\\mathbf v$: local circulation",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Математические структуры поля (по Максвеллу)",
+   "group_en": "Mathematical structures of the field (after Maxwell)",
+   "section": "§8.4",
+   "lewis_short": {
+    "lemma_ls": "*rotatio*",
+    "label_ru": "нет",
+    "gloss_ru": "вращение",
+    "lemma_ls_en": "*rotatio*",
+    "label_en": "none",
+    "gloss_en": "rotation"
+   }
+  },
+  {
+   "latin": "Fluxus",
+   "ru": "Поток",
+   "en": "Flux",
+   "definition_ru": "$\\mathbf J$: перенос величины",
+   "definition_en": "$\\mathbf J$: transfer of a quantity",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Математические структуры поля (по Максвеллу)",
+   "group_en": "Mathematical structures of the field (after Maxwell)",
+   "section": "§8.4",
+   "lewis_short": {
+    "lemma_ls": "*fluxus (fluo)*",
+    "label_ru": "нет",
+    "gloss_ru": "текучий; течение",
+    "lemma_ls_en": "*fluxus (fluo)*",
+    "label_en": "none",
+    "gloss_en": "flowing; flow"
+   }
+  },
+  {
+   "latin": "Continuitas",
+   "ru": "Непрерывность",
+   "en": "Continuity",
+   "definition_ru": "$\\partial_t D+\\nabla\\cdot\\mathbf J=0$; отсутствие источников потока",
+   "definition_en": "$\\partial_t D+\\nabla\\cdot\\mathbf J=0$; absence of sources of flux",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Математические структуры поля (по Максвеллу)",
+   "group_en": "Mathematical structures of the field (after Maxwell)",
+   "section": "§8.4",
+   "lewis_short": {
+    "lemma_ls": "*continuitas*",
+    "label_ru": "редк.",
+    "gloss_ru": "непрерывный ряд",
+    "lemma_ls_en": "*continuitas*",
+    "label_en": "rare",
+    "gloss_en": "continuous series"
+   }
+  },
+  {
+   "latin": "Interactio",
+   "ru": "Взаимодействие",
+   "en": "Interaction",
+   "definition_ru": "Процесс взаимного изменения конфигураций и организации единого поля (§28.1); в модели меняет множество доступных преобразований $\\Gamma(\\Phi)$ (§28.2)",
+   "definition_en": "Process of mutual change of configurations and of the organization of the single field (§28.1); in a model it changes the set of available transformations $\\Gamma(\\Phi)$ (§28.2)",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "NL",
+   "group_ru": "Математические структуры поля (по Максвеллу)",
+   "group_en": "Mathematical structures of the field (after Maxwell)",
+   "section": "§8.4",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; *inter* + *actio*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; *inter* + *actio*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Resistentia",
+   "ru": "Сопротивление",
+   "en": "Resistance",
+   "definition_ru": "Противодействие определённому процессу; функция отношения конфигурации, среды и движения $S=F(C,\\mathcal E,\\mathbf J)$",
+   "definition_en": "Opposition to a definite process; a function of the relation of configuration, environment and motion $S=F(C,\\mathcal E,\\mathbf J)$",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "*resistentia*",
+    "label_ru": "позднелат.",
+    "gloss_ru": "сопротивление",
+    "lemma_ls_en": "*resistentia*",
+    "label_en": "late Lat.",
+    "gloss_en": "resistance"
+   }
+  },
+  {
+   "latin": "Permeabilitas",
+   "ru": "Проходимость",
+   "en": "Permeability",
+   "definition_ru": "Доля / условие прохождения процесса конфигурации через среду; обобщает проводимость $P$",
+   "definition_en": "Fraction / condition of passage of a process of the configuration through the environment; generalizes conductance $P$",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *permeo*, *permeabilis*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *permeo*, *permeabilis*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Conflictus",
+   "ru": "Столкновение",
+   "en": "Collision",
+   "definition_ru": "Столкновение несовместимых структур или направлений изменения",
+   "definition_en": "Collision of incompatible structures or directions of change",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "*conflictus (confligo)*",
+    "label_ru": "нет",
+    "gloss_ru": "столкновение",
+    "lemma_ls_en": "*conflictus (confligo)*",
+    "label_en": "none",
+    "gloss_en": "collision"
+   }
+  },
+  {
+   "latin": "Negatio",
+   "ru": "Отрицание",
+   "en": "Denial",
+   "definition_ru": "Организация движения относительно сохранённой формы вопреки зарегистрированному состоянию поля",
+   "definition_en": "Organization of motion relative to a preserved form contrary to the registered state of the field",
+   "status_ru": "[ОП]/[ГП]",
+   "status_en": "[DEF]/[HYP]",
+   "lex": "LS",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "*negatio*",
+    "label_ru": "нет",
+    "gloss_ru": "отрицание",
+    "lemma_ls_en": "*negatio*",
+    "label_en": "none",
+    "gloss_en": "denial"
+   }
+  },
+  {
+   "latin": "Via minima",
+   "ru": "Путь наименьшего сопротивления",
+   "en": "Least-resistance path",
+   "definition_ru": "Путь $\\gamma^*$ с минимальным $R_C(\\gamma)$ (§21)",
+   "definition_en": "Path $\\gamma^*$ with minimal $R_C(\\gamma)$ (§21)",
+   "status_ru": "[ОП]/[Т]",
+   "status_en": "[DEF]/[T]",
+   "lex": "LS",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "*via*",
+    "label_ru": "нет",
+    "gloss_ru": "путь",
+    "lemma_ls_en": "*via*",
+    "label_en": "none",
+    "gloss_en": "way, path"
+   }
+  },
+  {
+   "latin": "Assimilatio",
+   "ru": "Уподобление",
+   "en": "Assimilation",
+   "definition_ru": "Изменение организации конфигурации, повышающее проходимость среды для неё",
+   "definition_en": "Change of the organization of a configuration that raises the permeability of the environment for it",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "*assimilatio (assimulatio)*",
+    "label_ru": "нет",
+    "gloss_ru": "уподобление",
+    "lemma_ls_en": "*assimilatio (assimulatio)*",
+    "label_en": "none",
+    "gloss_en": "likening"
+   }
+  },
+  {
+   "latin": "Adaptatio",
+   "ru": "Адаптация",
+   "en": "Adaptation",
+   "definition_ru": "Изменение совместимости конфигурации со средой",
+   "definition_en": "Change of the compatibility of a configuration with the environment",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *adapto*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *adapto*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Flexibilitas",
+   "ru": "Гибкость",
+   "en": "Flexibility",
+   "definition_ru": "Способность менять путь взаимодействия",
+   "definition_en": "Ability to change the path of interaction",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Среда, сопротивление, путь",
+   "group_en": "Environment, resistance, path",
+   "section": "§8.5",
+   "lewis_short": {
+    "lemma_ls": "*flexibilitas*",
+    "label_ru": "позднелат.",
+    "gloss_ru": "гибкость",
+    "lemma_ls_en": "*flexibilitas*",
+    "label_en": "late Lat.",
+    "gloss_en": "flexibility"
+   }
+  },
+  {
+   "latin": "Perceptio",
+   "ru": "Восприятие",
+   "en": "Perception",
+   "definition_ru": "Избирательная доступность $h_C:E\\to Y$",
+   "definition_en": "Selective accessibility $h_C:E\\to Y$",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*perceptio*",
+    "label_ru": "нет",
+    "gloss_ru": "восприятие, собирание",
+    "lemma_ls_en": "*perceptio*",
+    "label_en": "none",
+    "gloss_en": "perception, gathering"
+   }
+  },
+  {
+   "latin": "Attentio",
+   "ru": "Внимание",
+   "en": "Attention",
+   "definition_ru": "Выбор активного канала и области доступного взаимодействия",
+   "definition_en": "Choice of the active channel and of the region of available interaction",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*attentio*",
+    "label_ru": "нет",
+    "gloss_ru": "внимание",
+    "lemma_ls_en": "*attentio*",
+    "label_en": "none",
+    "gloss_en": "attention"
+   }
+  },
+  {
+   "latin": "Selectio attentionis",
+   "ru": "Выбор направленности внимания",
+   "en": "Attentional selection",
+   "definition_ru": "Выбор $h\\in\\mathcal H_C$ из доступных каналов",
+   "definition_en": "Choice of $h\\in\\mathcal H_C$ among available channels",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*selectio*",
+    "label_ru": "нет",
+    "gloss_ru": "выбор, отбор",
+    "lemma_ls_en": "*selectio*",
+    "label_en": "none",
+    "gloss_en": "choice, selection"
+   }
+  },
+  {
+   "latin": "Integratio",
+   "ru": "Интеграция",
+   "en": "Integration",
+   "definition_ru": "Сохранённое изменение внутренней организации под действием воспринятого",
+   "definition_en": "Preserved change of internal organization under the action of what has been perceived",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*integratio*",
+    "label_ru": "нет",
+    "gloss_ru": "восстановление",
+    "lemma_ls_en": "*integratio*",
+    "label_en": "none",
+    "gloss_en": "renewal, restoration"
+   }
+  },
+  {
+   "latin": "Status referens",
+   "ru": "Референтное состояние",
+   "en": "Reference state",
+   "definition_ru": "База сравнения $\\Phi_{\\rm ref}$",
+   "definition_en": "Basis of comparison $\\Phi_{\\rm ref}$",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*status (sisto)*",
+    "label_ru": "нет",
+    "gloss_ru": "положение, состояние",
+    "lemma_ls_en": "*status (sisto)*",
+    "label_en": "none",
+    "gloss_en": "position, state"
+   }
+  },
+  {
+   "latin": "Deviatio",
+   "ru": "Отклонение",
+   "en": "Deviation",
+   "definition_ru": "$\\delta\\Phi=\\Phi-\\Phi_{\\rm ref}$",
+   "definition_en": "$\\delta\\Phi=\\Phi-\\Phi_{\\rm ref}$",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *devio*, *devius*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *devio*, *devius*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Amplitudo perceptionis",
+   "ru": "Широта восприятия",
+   "en": "Perceptual amplitude",
+   "definition_ru": "Мощность / ранг / информативность доступного канала (§25)",
+   "definition_en": "Cardinality / rank / informativeness of the available channel (§25)",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*amplitudo*",
+    "label_ru": "нет",
+    "gloss_ru": "протяжённость, величина",
+    "lemma_ls_en": "*amplitudo*",
+    "label_en": "none",
+    "gloss_en": "extent, magnitude"
+   }
+  },
+  {
+   "latin": "Stratum",
+   "ru": "Слой (Layer)",
+   "en": "Layer",
+   "definition_ru": "Образ $h_C(E)$ или фактор $E/\\!\\sim$: область доступных взаимодействий",
+   "definition_en": "Image $h_C(E)$ or quotient $E/\\!\\sim$: region of available interactions",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Восприятие, внимание, присутствие",
+   "group_en": "Perception, attention, presence",
+   "section": "§8.6",
+   "lewis_short": {
+    "lemma_ls": "*stratum (sterno)*",
+    "label_ru": "нет",
+    "gloss_ru": "покрытие, настил",
+    "lemma_ls_en": "*stratum (sterno)*",
+    "label_en": "none",
+    "gloss_en": "covering, layer"
+   }
+  },
+  {
+   "latin": "Stagnatio",
+   "ru": "Стагнация",
+   "en": "Stagnation",
+   "definition_ru": "Преобладание воспроизводящего движения над преобразующим",
+   "definition_en": "Predominance of reproducing motion over transforming motion",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Режимы развития и переживание",
+   "group_en": "Regimes of development and experience",
+   "section": "§8.7",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *stagno*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *stagno*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Expansio",
+   "ru": "Расширение",
+   "en": "Expansion",
+   "definition_ru": "Расширение диапазона возможных взаимодействий",
+   "definition_en": "Widening of the range of possible interactions",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Режимы развития и переживание",
+   "group_en": "Regimes of development and experience",
+   "section": "§8.7",
+   "lewis_short": {
+    "lemma_ls": "*expansio*",
+    "label_ru": "позднелат., Целий Аврелиан",
+    "gloss_ru": "расширение",
+    "lemma_ls_en": "*expansio*",
+    "label_en": "late Lat., Caelius Aurelianus",
+    "gloss_en": "expansion"
+   }
+  },
+  {
+   "latin": "Plasticitas",
+   "ru": "Пластичность",
+   "en": "Plasticity",
+   "definition_ru": "Способность трансформироваться",
+   "definition_en": "Ability to transform",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "NL",
+   "group_ru": "Режимы развития и переживание",
+   "group_en": "Regimes of development and experience",
+   "section": "§8.7",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *plasticus*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *plasticus*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Emotio",
+   "ru": "Эмоция",
+   "en": "Emotion",
+   "definition_ru": "Переживаемый сдвиг состояния воспринимающей конфигурации",
+   "definition_en": "Experienced shift of state of a perceiving configuration",
+   "status_ru": "[АО]/[ОП]",
+   "status_en": "[ONT]/[DEF]",
+   "lex": "NL",
+   "group_ru": "Режимы развития и переживание",
+   "group_en": "Regimes of development and experience",
+   "section": "§8.7",
+   "lewis_short": {
+    "lemma_ls": "не зафиксировано; от *emoveo*, *motus*",
+    "label_ru": "нет",
+    "gloss_ru": "научное образование",
+    "lemma_ls_en": "not attested; from *emoveo*, *motus*",
+    "label_en": "none",
+    "gloss_en": "scientific formation"
+   }
+  },
+  {
+   "latin": "Levitas",
+   "ru": "Лёгкость",
+   "en": "Lightness",
+   "definition_ru": "Переживание; возможный сигнал низкого сопротивления при проверке цели, безопасности и целостности (§21.3)",
+   "definition_en": "An experience; a possible signal of low resistance when goal, safety and integrity are checked (§21.3)",
+   "status_ru": "[ГП]",
+   "status_en": "[HYP]",
+   "lex": "LS",
+   "group_ru": "Режимы развития и переживание",
+   "group_en": "Regimes of development and experience",
+   "section": "§8.7",
+   "lewis_short": {
+    "lemma_ls": "*levitas*",
+    "label_ru": "редк.",
+    "gloss_ru": "лёгкость",
+    "lemma_ls_en": "*levitas*",
+    "label_en": "rare",
+    "gloss_en": "lightness"
+   }
+  },
+  {
+   "latin": "Campus socialis",
+   "ru": "Социальное поле",
+   "en": "Social field",
+   "definition_ru": "Среда, формируемая распространением способов взаимодействия (§27)",
+   "definition_en": "Environment formed by the propagation of ways of interacting (§27)",
+   "status_ru": "[ОП]/[ГП]",
+   "status_en": "[DEF]/[HYP]",
+   "lex": "LS",
+   "group_ru": "Коллективная реальность",
+   "group_en": "Collective reality",
+   "section": "§8.8",
+   "lewis_short": {
+    "lemma_ls": "*campus*",
+    "label_ru": "нет",
+    "gloss_ru": "поле, равнина",
+    "lemma_ls_en": "*campus*",
+    "label_en": "none",
+    "gloss_en": "field, plain"
+   }
+  },
+  {
+   "latin": "Selectio",
+   "ru": "Выбор",
+   "en": "Selection",
+   "definition_ru": "Выбор способа взаимодействия",
+   "definition_en": "Choice of a way of interacting",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Коллективная реальность",
+   "group_en": "Collective reality",
+   "section": "§8.8",
+   "lewis_short": {
+    "lemma_ls": "*selectio*",
+    "label_ru": "нет",
+    "gloss_ru": "выбор, отбор",
+    "lemma_ls_en": "*selectio*",
+    "label_en": "none",
+    "gloss_en": "choice, selection"
+   }
+  },
+  {
+   "latin": "Actio",
+   "ru": "Действие",
+   "en": "Action",
+   "definition_ru": "Исходящее воздействие конфигурации",
+   "definition_en": "Outgoing action of a configuration",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Коллективная реальность",
+   "group_en": "Collective reality",
+   "section": "§8.8",
+   "lewis_short": {
+    "lemma_ls": "*actio*",
+    "label_ru": "нет",
+    "gloss_ru": "действие",
+    "lemma_ls_en": "*actio*",
+    "label_en": "none",
+    "gloss_en": "action"
+   }
+  },
+  {
+   "latin": "Consolidatio",
+   "ru": "Закрепление",
+   "en": "Consolidation",
+   "definition_ru": "Устойчивое воспроизведение коллективной нормы",
+   "definition_en": "Stable reproduction of a collective norm",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "lex": "LS",
+   "group_ru": "Коллективная реальность",
+   "group_en": "Collective reality",
+   "section": "§8.8",
+   "lewis_short": {
+    "lemma_ls": "*consolidatio*",
+    "label_ru": "юрид.",
+    "gloss_ru": "упрочение",
+    "lemma_ls_en": "*consolidatio*",
+    "label_en": "jurid.",
+    "gloss_en": "confirmation, strengthening"
+   }
+  },
+  {
+   "latin": "Influentia",
+   "ru": "Влияние",
+   "en": "Influence",
+   "definition_ru": "Перестройка организации одной конфигурации под воздействием организации другой в пределах доступного взаимодействия; не передача дополнительного количества информации (§27.5); производный принцип реестра §28.7",
+   "definition_en": "Restructuring of the organization of one configuration under the action of the organization of another within the available interaction; not a transfer of an additional amount of information (§27.5); derived principle of the register §28.7",
+   "status_ru": "[ГП]; [Т] в модели",
+   "status_en": "[HYP]; [T] in the model",
+   "lex": "NL",
+   "section": "§27.5, §28.7",
+   "claims": [
+    "EF3-27.5-HYP-01",
+    "EF3-27.5-MA-01",
+    "EF3-27.5-T-01",
+    "EF3-27.5-T-02",
+    "EF3-27.5-SL-01"
+   ],
+   "added_from": "Leges Interactionis completion (KP r2); term and status taken verbatim from the manuscript; not a row of the §8 table"
+  },
+  {
+   "latin": "Leges Interactionis",
+   "ru": "Законы взаимодействия",
+   "en": "Laws of interaction",
+   "definition_ru": "Название части VIII (§28): общие принципы взаимодействия и динамики организации поля; универсальность принципов имеет статус гипотезы",
+   "definition_en": "Title of Part VIII (§28): general principles of interaction and of the dynamics of the organization of the field; the universality of the principles has the status of a hypothesis",
+   "status_ru": "[АО] (положения §28.1); [ГП] (универсальность)",
+   "status_en": "[ONT] (positions of §28.1); [HYP] (universality)",
+   "lex": "NL",
+   "section": "§28",
+   "claims": [
+    "EF3-28.1-ONT-01",
+    "EF3-28.1-ONT-02",
+    "EF3-28.1-ONT-03",
+    "EF3-28.1-ONT-04",
+    "EF3-28.1-HYP-01",
+    "EF3-28.1-SL-01"
+   ],
+   "added_from": "Leges Interactionis completion (KP r2); term and status taken verbatim from the manuscript; not a row of the §8 table"
+  },
+  {
+   "latin": null,
+   "ru": "Принцип рекурсивной трансформации поля",
+   "en": "Principle of recursive transformation of the field",
+   "status_ru": "[АО]; [Т] в моделях",
+   "status_en": "[ONT]; [T] in models",
+   "section": "§28.1, §28.2, §28.7",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Множество доступных преобразований Γ(Φ)",
+   "en": "Set of available transformations Γ(Φ)",
+   "status_ru": "[ОП]",
+   "status_en": "[DEF]",
+   "section": "§28.2",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Изменение пространства возможностей ΔG",
+   "en": "Change of the space of possibilities ΔG",
+   "status_ru": "[ОП]; для конечного множества индексов",
+   "status_en": "[DEF]; for a finite index set",
+   "section": "§28.2",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Рекурсивная динамика",
+   "en": "Recursive dynamics",
+   "status_ru": "[МД]",
+   "status_en": "[MA]",
+   "section": "§28.2",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Канальная модель (S_out, S_in)",
+   "en": "Channel model (S_out, S_in)",
+   "status_ru": "[МД]",
+   "status_en": "[MA]",
+   "section": "§28.3",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Посредник",
+   "en": "Mediator",
+   "status_ru": "[Т]",
+   "status_en": "[T]",
+   "section": "§28.3",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Эффект соединения ΔΓ = nm",
+   "en": "Connection effect ΔΓ = nm",
+   "status_ru": "[Т]",
+   "status_en": "[T]",
+   "section": "§28.4",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Генеративный потенциал G_new, G_q",
+   "en": "Generative potential G_new, G_q",
+   "status_ru": "[ОП]; [ВЭ✓] немонотонность",
+   "status_en": "[DEF]; [CE✓] non-monotonicity",
+   "section": "§5, §28.4",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Принцип взаимного поддержания",
+   "en": "Principle of mutual maintenance",
+   "status_ru": "[ГП]; [Т] в трёх моделях",
+   "status_en": "[HYP]; [T] in three models",
+   "section": "§28.5",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Избирательность взаимодействия",
+   "en": "Selectivity of interaction",
+   "status_ru": "[Т]",
+   "status_en": "[T]",
+   "section": "§28.6",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Потребность N_u",
+   "en": "Need N_u",
+   "status_ru": "[ОП]; [Т] N_u ≥ 0",
+   "status_en": "[DEF]; [T] N_u ≥ 0",
+   "section": "§28.6",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Функциональная идентичность",
+   "en": "Functional identity",
+   "status_ru": "[ВЭ✓]",
+   "status_en": "[CE✓]",
+   "section": "§28.6",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  },
+  {
+   "latin": null,
+   "ru": "Универсальность принципов",
+   "en": "Universality of the principles",
+   "status_ru": "[ГП]",
+   "status_en": "[HYP]",
+   "section": "§28.1, §28.7, §30 (П-1/P-1)",
+   "added_from": "Leges Interactionis completion (KP r2); concept without a Latin name in the manuscript"
+  }
+ ],
+ "note_r2": "Rows 1–60 reproduce the §8 nomenclature table. Rows marked added_from complete the glossary with terms of §27.5 and §28 (Influentia, Leges Interactionis and the concepts of §28) without changing their scientific statuses."
+}

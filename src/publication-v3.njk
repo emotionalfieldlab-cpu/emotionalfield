@@ -1,0 +1,45 @@
+---
+permalink: "/publications/foundations-v3/index.html"
+layout: base.njk
+key: publications/foundations-v3
+here: publications
+lang: en
+citation: true
+eleventyComputed:
+  title: "{{ ef.record.title }} · Zenodo preprint · EF"
+  description: "{{ ef.ld.abstractBody | trunc(155) }}"
+---
+{%- set ui = ef.s.ui.en -%}{%- set r = ef.record -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [ef.ld.foundationsWork, ef.ld.person] } | json | safe }}</script>
+<section class="ph pub-ph"><div class="wrap">
+<p class="eyebrow"><a href="{{ 'publications' | url('en') }}">{{ ef.s.nav.en.publications }}</a> · {{ ui.pub_eyebrow }}</p>
+<h1>{{ r.title }}</h1>
+<p class="lead">{% for c in r.creators %}<a href="{{ 'about' | url('en') }}">Elena Pavlova</a> · {{ c.affiliation }} · <a href="https://orcid.org/{{ c.orcid }}">ORCID {{ c.orcid }}</a>{% endfor %}</p>
+<div class="acts"><a class="btn" href="https://doi.org/{{ r.doi }}">DOI {{ r.doi }} ↗</a><a class="more" href="{{ ef.ld.pdfEn.url }}">{{ ui.pdf_en }} ↗</a><a class="more" href="{{ ef.ld.pdfRu.url }}">{{ ui.pdf_ru }} ↗</a></div>
+</div></section>
+<section class="doc"><div class="wrap"><div class="prose">
+<div class="facts">
+<div><b>{{ ui.published }}</b><span>{{ r.publication_date }} · {{ ui.version }} {{ r.version }}</span></div>
+<div><b>{{ ui.type }}</b><span>{{ ui.type_v }}</span></div>
+<div><b>DOI</b><span><a href="https://doi.org/{{ r.doi }}">{{ r.doi }}</a></span></div>
+<div><b>{{ ui.concept_doi }}</b><span><a href="https://doi.org/{{ r.concept_doi }}">{{ r.concept_doi }}</a></span></div>
+<div><b>{{ ui.licence }}</b><span><a href="{{ r.license_url }}" rel="license">{{ r.license }}</a></span></div>
+<div><b>{{ ui.files }}</b><span>{% for f in r.files %}<a href="{{ f.url }}">{{ f.key }}</a> ({{ (f.size / 1024) | round | int }} KB){% if not loop.last %}<br>{% endif %}{% endfor %}</span></div>
+</div>
+<h2 id="abstract">{{ ui.abstract }}</h2>
+<div class="abstract">{{ r.abstract_html | safe }}</div>
+<p class="src plain">{{ ui.abstract_src }} <a href="https://zenodo.org/records/25114051">{{ ui.record }} ↗</a></p>
+<h2 id="keywords">{{ ui.keywords }}</h2>
+<p class="kw">{{ r.keywords | join(' · ') }}</p>
+{%- set permalink = key | abs('en') -%}
+{%- set citation = "Pavlova, E. (2026). " + r.title + " (Version " + r.version + ") [Preprint]. Zenodo. https://doi.org/" + r.doi -%}
+<div class="citebox" data-ef-cite>
+<p class="kicker">{{ ui.cite_h }}</p>
+<p class="cite-text" data-copy-source="cite">{{ citation }}</p>
+<p class="cite-link"><span class="k">{{ ui.permalink }}</span> <a href="https://doi.org/{{ r.doi }}" data-copy-source="link">https://doi.org/{{ r.doi }}</a></p>
+<p class="cite-acts"><button type="button" class="cbtn" data-copy="link" data-event="copy_link">{{ ui.copy_link }}</button><button type="button" class="cbtn" data-copy="cite" data-event="copy_citation">{{ ui.copy_cite }}</button><span class="copied" role="status" aria-live="polite" data-ok="{{ ui.copied }}"></span></p>
+</div>
+<h2 id="read">{{ ui.read_site }}</h2>
+<p>{{ ui.read_site_t }}</p>
+<div class="arch">{% for k in ['foundations', 'principles', 'research', 'concepts'] %}<a class="row" href="{{ k | url('en') }}"><span class="lat">{{ ef.s.nav.en[k] }}</span><span class="txt">{{ ef.s.pages[k].en.lead | striptags | trunc(90) }}</span><span class="anc">→</span></a>{% endfor %}</div>
+</div></div></section>

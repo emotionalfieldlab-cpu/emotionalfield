@@ -1,0 +1,65 @@
+{
+ "note": "Single approved configuration of emotionalfield.org. Change values here, never in templates.",
+ "base": "https://emotionalfield.org",
+ "languages": [
+  "en"
+ ],
+ "languages_note": "Interface language: English only (author decision 12.12.2026). Russian scientific publications remain in the library. The build can generate /ru/ again by adding \"ru\".",
+ "modes": {
+  "production": {
+   "output": "_site",
+   "indexable": true,
+   "robots": "allow",
+   "cname": "emotionalfield.org",
+   "banner": false,
+   "analytics": true
+  },
+  "preview": {
+   "output": "_preview",
+   "indexable": false,
+   "robots": "disallow",
+   "cname": null,
+   "banner": true,
+   "analytics": false,
+   "privacy_note": "robots.txt and noindex only ask crawlers not to index. Privacy of the preview comes from where it is hosted: a private Claude artifact or a password-protected host, never the public GitHub Pages site."
+  }
+ },
+ "analytics": {
+  "provider": "goatcounter",
+  "provider_note": "GoatCounter (hosted, cookieless, private dashboard; author decision 12.12.2026). Set endpoint to https://<code>.goatcounter.com/count after the account is created, then rebuild. While endpoint is null no analytics code is included.",
+  "endpoint": "https://emotionalfield.goatcounter.com/count",
+  "events": {
+   "read_depth": [
+    25,
+    50,
+    75,
+    100
+   ],
+   "outbound_publication_hosts": [
+    "doi.org",
+    "zenodo.org",
+    "ssrn.com",
+    "papers.ssrn.com"
+   ],
+   "glossary": [
+    "glossary_search (with-results / no-results only, no query text)",
+    "copy_link",
+    "copy_citation"
+   ],
+   "share": [
+    "copy_link",
+    "copy_citation",
+    "native_share"
+   ],
+   "contact_hosts": [
+    "t.me",
+    "linkedin.com",
+    "orcid.org"
+   ]
+  }
+ },
+ "search_console": {
+  "verification": null,
+  "note": "Google Search Console: either add the domain property with a DNS TXT record at the registrar (preferred, no site change), or put the HTML-tag token here; it is emitted as <meta name=\"google-site-verification\"> on the production home page only. After launch submit https://emotionalfield.org/sitemap.xml."
+ }
+}

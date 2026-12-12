@@ -1,0 +1,48 @@
+---
+pagination: { data: ef.conceptPages, size: 1, alias: cp }
+permalink: "{{ ('concepts/' + ef.concepts[cp.id].slug) | url(cp.lang) }}index.html"
+layout: base.njk
+here: concepts
+math: true
+eleventyComputed:
+  lang: "{{ cp.lang }}"
+  key: "concepts/{{ ef.concepts[cp.id].slug }}"
+  title: "{{ ef.concepts[cp.id].latin or ef.concepts[cp.id][cp.lang].name }}{% if ef.concepts[cp.id].latin %} ({{ ef.concepts[cp.id][cp.lang].name }}){% endif %} · EF v3.0"
+  description: "{{ (ef.concepts[cp.id].latin or ef.concepts[cp.id][cp.lang].name) + ': ' + (ef.concepts[cp.id][cp.lang].definitionText or ef.concepts[cp.id][cp.lang].name) | trunc(155) }}"
+---
+{%- set c = ef.concepts[cp.id] -%}{%- set d = c[lang] -%}{%- set ui = ef.s.ui[lang] -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTerm", "name": c.latin or d.name, "alternateName": d.name, "description": d.definitionText or d.name, "inDefinedTermSet": ef.base + "/concepts/#set", "url": key | abs(lang), "inLanguage": lang, "subjectOf": { "@id": ef.ld.foundationsWork["@id"] } } | json | safe }}</script>
+<section class="ph concept"><div class="wrap">
+<p class="eyebrow"><a href="{{ 'concepts' | url(lang) }}">{{ ui.concepts_eyebrow }}</a> · {{ c.section }}</p>
+<h1>{{ c.latin or d.name }}.</h1>
+{% if c.latin %}<p class="lead">{{ d.name }}.</p>{% endif %}
+</div></section>
+<section class="doc"><div class="wrap"><div class="prose">
+<p class="kicker">{{ ui.simple }}</p>
+{%- if d.definition %}<p class="defn">{{ d.definition | safe }}</p><p class="src plain">{{ ui.glossary_def }}</p>
+{%- else %}<p class="src plain">{{ ui.no_def }}</p>{% endif %}
+<div class="facts">
+<div><b>{{ ui.status }}</b><span>{{ d.status | safe }}</span></div>
+<div><b>{{ ui.section }}</b><span>{{ c.section }} · EF Foundations v3.0</span></div>
+<div><b>DOI</b><span><a href="https://doi.org/{{ ef.doi }}">{{ ef.doi }}</a></span></div>
+{%- if d.lewis %}<div><b>{{ ui.lewis }}</b><span>{{ d.lewis.lemma | safe }}: {{ d.lewis.gloss }}</span></div>{% endif %}
+</div>
+{%- for kind in ['def', 'math', 'limits'] %}{% if d.claims[kind].length %}
+<details class="disc"{% if kind == 'def' %} open{% endif %}><summary>{{ ui[{ "def": "sci_def", "math": "math", "limits": "limits" }[kind]] }} <span class="n">{{ d.claims[kind].length }}</span></summary>
+<p class="src plain">{{ ui.claims_note }}</p>
+{%- for cl in d.claims[kind] %}<div class="claim" id="{{ cl.uid | lower }}">{{ cl.html | safe }}<p class="uid">{{ cl.uid }}</p></div>{% endfor %}
+</details>{% endif %}{% endfor %}
+<details class="disc"><summary>{{ ui.related }} <span class="n">{{ c.related.length }}</span></summary>
+<div class="arch">{% for id in c.related %}{% set r = ef.concepts[id] %}<a class="row" href="{{ ('concepts/' + r.slug) | url(lang) }}"><span class="lat">{{ r.latin or r[lang].name }}</span><span class="txt">{{ r[lang].name if r.latin else '' }}</span><span class="anc">{{ r.section }}</span></a>{% endfor %}</div>
+</details>
+<details class="disc"><summary>{{ ui.applications }}</summary><p>{{ ui.applications_none }}</p></details>
+{%- set permalink = key | abs(lang) -%}
+{%- set citation = "Pavlova, E. (2026). " + (c.latin + " (" + d.name + ")" if c.latin else d.name) + ". In EF Foundations v3.0: Foundations of Informational Reality, " + c.section + ". Zenodo. https://doi.org/" + ef.doi -%}
+<div class="citebox" data-ef-cite>
+<p class="kicker">{{ ui.cite_h }}</p>
+<p class="cite-text" data-copy-source="cite">{{ citation }}</p>
+<p class="cite-link"><span class="k">{{ ui.permalink }}</span> <a href="{{ permalink }}" data-copy-source="link">{{ permalink }}</a></p>
+<p class="cite-acts"><button type="button" class="cbtn" data-copy="link" data-event="copy_link">{{ ui.copy_link }}</button><button type="button" class="cbtn" data-copy="cite" data-event="copy_citation">{{ ui.copy_cite }}</button><span class="copied" role="status" aria-live="polite" data-ok="{{ ui.copied }}"></span></p>
+</div>
+<p class="src orig">{{ ui.original }} · <a href="https://doi.org/{{ ef.doi }}">DOI {{ ef.doi }}</a>{% if c.canonPage %} · <a href="{{ c.canonPage | url(lang) }}#{{ c.canonAnchor }}">{{ ui.in_canon }} →</a>{% endif %}</p>
+</div></div></section>

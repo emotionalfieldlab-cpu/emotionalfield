@@ -1,0 +1,164 @@
+{
+ "pack": "EF Canonical Knowledge Pack",
+ "pack_version": "3.0",
+ "date": "2026-12-12",
+ "author": "Elena Pavlova",
+ "orcid": "0009-0008-0372-166X",
+ "canonical_source": {
+  "title": "EF Foundations v3.0: Foundations of Informational Reality",
+  "version": "3.0",
+  "doi": "10.5281/zenodo.25114051",
+  "license": "CC BY-NC-ND 4.0",
+  "editions": [
+   {
+    "language": "ru",
+    "file": "EF_Foundations_v3_0_RU.pdf",
+    "sha256": "ff8b77174cd695d6933db403d46700ab7483a15d380c6267b83dd592deba6c8b",
+    "sha256_in_package": "e663692e4cb5a25829d4cc83a4906ecfa1db91cc7ba1c5446082f67ad2862e2c",
+    "bytes": 671570,
+    "note": "sha256: file published in Zenodo record 25114051; sha256_in_package: copy inside the Zenodo package (same document, different PDF serialization, identical text)"
+   },
+   {
+    "language": "en",
+    "file": "EF_Foundations_v3_0_EN.pdf",
+    "sha256": "cc990269f840559c849b9059353e550d6e2cc1abc19d17357ee2315e09257e08",
+    "sha256_in_package": "e56cb2a6b9801c038f71a4314f2b4e42785b9f052f7ed063d404489228f5bc3e",
+    "bytes": 598144,
+    "note": "sha256: file published in Zenodo record 25114051; sha256_in_package: copy inside the Zenodo package (same document, different PDF serialization, identical text)"
+   }
+  ],
+  "title_ru": "EF Foundations v3.0: Основания информационной реальности",
+  "concept_doi": "10.5281/zenodo.25114050",
+  "package": [
+   {
+    "file": "EF_Foundations_v3_0_Zenodo_Package.zip",
+    "sha256": "2a577396b97a63cd5527d09e69d19a5b23d2fdb3658da98df5c4d13c4fbfed2d",
+    "bytes": 1266837,
+    "md5_zenodo": "26ac6ef81d4fed9bae7d15325bbbde50"
+   }
+  ]
+ },
+ "historical_sources": [
+  {
+   "title": "Emotional Field Theory (EF) v2.0 corpus",
+   "doi": "10.5281/zenodo.19924326",
+   "status": "historical EF v2.0 model, unchanged"
+  },
+  {
+   "title": "EF Errata v1.0",
+   "doi": "10.5281/zenodo.25096068"
+  },
+  {
+   "title": "Study I v2.1",
+   "doi": "10.5281/zenodo.25096995"
+  }
+ ],
+ "status_labels": {
+  "ru": [
+   "АО",
+   "ОП",
+   "МД",
+   "Т",
+   "ВЭ✓",
+   "ВЭ≠",
+   "Ф",
+   "ГП",
+   "ОВ",
+   "ГР"
+  ],
+  "en": [
+   "ONT",
+   "DEF",
+   "MA",
+   "T",
+   "CE✓",
+   "CE≠",
+   "FACT",
+   "HYP",
+   "OQ",
+   "SL"
+  ]
+ },
+ "files": [
+  {
+   "file": "EF_CANON.md",
+   "sha256": "838021011e0d7097e944b0e7f4c1c8b3691871d56c699b80a2cfca780629ad40",
+   "bytes": 91891,
+   "content": "Утверждённая онтология: статусы, Части I–II (§1–§6), все положения [АО]/[ONT] (дословно RU/EN)"
+  },
+  {
+   "file": "EF_CLAIMS_REGISTER.json",
+   "sha256": "62e57178983282df08eca2a55175d1faf136ca5ce7ec04589fc9d60cedebe7f6",
+   "bytes": 464760,
+   "content": "306 утверждений: уникальный uid (EF3-…), научный идентификатор и его роль, раздел, статус, полный текст RU/EN, content_hash"
+  },
+  {
+   "file": "EF_GLOSSARY.json",
+   "sha256": "791f0022ce5c36f93b5ba8c6a4dbfeb00ef4754af66f6a7d3f1559ad6b3aa785",
+   "bytes": 55412,
+   "content": "Номенклатура §8 (60 строк) и дополнение терминами §27.5 и §28 (15 строк, включая Influentia и Leges Interactionis) без изменения статусов; сверка Lewis & Short"
+  },
+  {
+   "file": "EF_LEGES_INTERACTIONIS.md",
+   "sha256": "cd1f3c74bb06fc2e4919b3bbfe9019a8e86c4a8032ce5a72a2360dfc0a26fcb9",
+   "bytes": 53559,
+   "content": "Часть VIII, §28 (дословно RU/EN)"
+  },
+  {
+   "file": "EF_MATHEMATICAL_FOUNDATIONS.md",
+   "sha256": "f1a3df995bb185a01b318c2f08f6885537e06e4a4956cecb4b98a8ce174333d4",
+   "bytes": 193026,
+   "content": "Часть III (§9–§15), реестр доказанных результатов §29.2, формальный аудит §29.6 (дословно RU/EN)"
+  },
+  {
+   "file": "EF_PRODUCTION_STANDARD.md",
+   "sha256": "6e4d336a705724a0da84cd1e171056831766d34daaf2ad1f77097284c8d1d0fc",
+   "bytes": 11129,
+   "content": "Стандарт производных материалов v1.1 (с производными метками)"
+  },
+  {
+   "file": "EF_PROJECT_PROTOCOL.md",
+   "sha256": "ab0cfe53993ad3e91af3abd6b68eafdc5133950ba9cd19b6deb613955b17b47a",
+   "bytes": 8579,
+   "content": "Инструкции для проектов ИИ v1.1 (канон неизменен, производное развитие разрешено с маркировкой)"
+  },
+  {
+   "file": "EF_RESEARCH_PROGRAM.md",
+   "sha256": "0b84e715e09908049597fa06281a53917ab4ada0a7b8860d885f92b93fed8d23",
+   "bytes": 19551,
+   "content": "§30 (дословно RU/EN)"
+  },
+  {
+   "file": "EF_SECTIONS.json",
+   "sha256": "754b1b361dae92b68721f0f999bb80de528ea2cef7acd0d22d03c9a5398e5b18",
+   "bytes": 27487,
+   "content": "Каталог якорей разделов рукописи (RU/EN заголовки) для ссылок и автоматической проверки"
+  },
+  {
+   "file": "EF_VALIDATE.py",
+   "sha256": "50c9bb15d4aca59b49d5b1ab50c5c721f9914d61f467e87470bc738dd20a1b43",
+   "bytes": 14318,
+   "content": "Валидатор пакета и производных материалов (pack, doc, selftest)"
+  },
+  {
+   "file": "EF_VERSION_TRANSITION.md",
+   "sha256": "6a211be0d7f1a152fa8db02e258af886586ecb70cc6b919a90d1f88811890041",
+   "bytes": 30524,
+   "content": "§2 и Приложение Б/B (дословно RU/EN)"
+  },
+  {
+   "file": "README.md",
+   "sha256": "00c446d19c00a8223d9a4a2be8a1caad11a5b6ce03e1a17c5cf3fe3c6896f792",
+   "bytes": 3912,
+   "content": "Описание пакета"
+  },
+  {
+   "file": "references.bib",
+   "sha256": "d65897121318e391129d61b4be915d5f8fade28c7a8dcb8e1e1395e89682a31d",
+   "bytes": 17611,
+   "content": "Библиография рукописи (66 записей) и запись канонического источника EFfoundations3"
+  }
+ ],
+ "note": "EF_MANIFEST.json itself is not listed.",
+ "pack_revision": "r3 (2026-12-12): metadata only. Concept DOI 10.5281/zenodo.25114050; both checksums of each PDF edition and the Zenodo package; validator checks editions and accepts the concept DOI. Canonical text unchanged. Previous: r2 (2026-12-12): claim UIDs and content hashes, EF_SECTIONS.json, glossary completion for §27.5 and §28, derived-development rules, EF_VALIDATE.py."
+}

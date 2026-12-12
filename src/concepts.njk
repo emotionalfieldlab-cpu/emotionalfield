@@ -1,0 +1,20 @@
+---
+pagination: { data: ef.langs, size: 1, alias: lang }
+permalink: "{{ 'concepts' | url(lang) }}index.html"
+layout: base.njk
+key: concepts
+eyebrow: "EF · §8, §27, §28"
+eleventyComputed:
+  title: "{{ ef.s.pages.concepts[lang].title }} · EF"
+  description: "{{ ef.s.pages.concepts[lang].description }}"
+---
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTermSet", "@id": ef.base + "/concepts/#set", "name": "EF v3.0 nomenclature", "url": 'concepts' | abs(lang), "inLanguage": lang, "isBasedOn": "https://doi.org/" + ef.doi } | json | safe }}</script>
+{% include "header.njk" %}
+{%- set ui = ef.s.ui[lang] %}
+<section class="doc"><div class="wrap"><div class="prose wide">
+<div class="search" data-ef-search hidden><label for="q" class="kicker">{{ ui.search_label }}</label><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="{{ ui.search_ph }}" data-count="{{ ui.search_count }}" data-total="{{ ef.concepts.length }}"><p class="search-count" role="status" aria-live="polite"></p><p class="search-none" hidden>{{ ui.search_none }}</p></div>
+{%- for g in ef.conceptGroups[lang] %}
+<div class="cgroup"><h2>{{ g.name }}</h2><div class="arch">{% for id in g.items %}{% set c = ef.concepts[id] %}<a class="row" data-q="{{ (c.latin or '') + ' ' + c[lang].name + ' ' + c.section + ' ' + g.name + ' ' + c[lang].definitionText + ' ' + (c.codes | join(' ')) }}" href="{{ ('concepts/' + c.slug) | url(lang) }}"><span class="lat">{{ c.latin or c[lang].name }}</span><span class="txt">{{ c[lang].name if c.latin else '' }}</span><span class="anc">{{ c.section }} {{ c.codes | chips(lang) | safe }}</span></a>{% endfor %}</div></div>
+{%- endfor %}
+<p class="src plain">{{ ui.glossary_def }} EF Foundations v3.0 · <a href="https://doi.org/{{ ef.doi }}">DOI {{ ef.doi }}</a> · <a href="/publications/foundations-v3/">{{ ui.abstract }} →</a></p>
+</div></div></section>

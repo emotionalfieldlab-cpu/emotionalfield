@@ -1,0 +1,69 @@
+---
+pagination: { data: ef.langs, size: 1, alias: lang }
+permalink: "{{ 'home' | url(lang) }}index.html"
+layout: base.njk
+key: home
+eleventyComputed:
+  title: "{{ ef.s.home[lang].title }}"
+  description: "{{ ef.s.home[lang].description }}"
+---
+{%- set person = ef.ld.person -%}{%- set foundationsWork = ef.ld.foundationsWork -%}
+{%- set h = ef.s.home[lang] -%}
+{%- set ld = { "@context": "https://schema.org", "@graph": [ef.ld.website, person, foundationsWork] } -%}
+<script type="application/ld+json">{{ ld | json | safe }}</script>
+<section class="hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">{{ h.eyebrow }}</p>
+    <h1>{{ h.h1 | safe }}</h1>
+    <p class="sub">{{ h.sub | safe }}</p>
+    <div class="acts"><a class="btn" href="{{ 'foundations' | url(lang) }}">{{ h.cta1 }}</a><a class="more" href="/publications/foundations-v3/">{{ h.cta2 }}</a></div>
+    <p class="byline">{{ h.byline | safe }}</p>
+    <p class="note-comm">{{ h.hero_note }}</p>
+  </div>
+</div></section>
+
+{%- set qa = ef.homeQA -%}{%- set cn = qa.results.counts -%}
+<section class="s qa"><div class="wrap">
+  <p class="eyebrow">{{ h.qa_eyebrow }}</p><h2>{{ h.qa_h2 | safe }}</h2>
+  <div class="qa-grid">
+    <div class="q"><h3>{{ h.q1 }}</h3><div class="claim">{{ qa.study.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.study.section }} · {{ qa.study.uid }} · <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
+    <div class="q"><h3>{{ h.q2 }}</h3><div class="claim">{{ qa.differs.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.differs.section }} · {{ qa.differs.uid }} · <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
+    <div class="q"><h3>{{ h.q3 }}</h3><p class="body">{{ h.q3_counts | replace('{T}', cn['T']) | replace('{CE}', cn['CE✓']) | replace('{HYP}', cn['HYP']) | replace('{OQ}', cn['OQ']) | statusmark | safe }}</p><div class="claim">{{ qa.results.hyp.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.results.hyp.section }} · {{ qa.results.hyp.uid }} · <a href="{{ 'research' | url(lang) }}">{{ h.qa_more3 }} →</a></p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap two">
+  <div><p class="eyebrow">{{ h.arch_eyebrow }}</p><h2>{{ h.arch_h2 | safe }}</h2><p class="body">{{ h.arch_lead | safe }}</p></div>
+  <div><div class="arch">{% for a in ef.arch %}<a class="row" href="{{ ('concepts/' + a.slugs[0]) | url(lang) }}"><span class="lat">{{ a.latin }}</span><span class="txt">{{ a[lang] }}</span><span class="anc">{{ a.anchor }} {{ a.codes | chips(lang) | safe }}</span></a>{% endfor %}</div>
+  <p class="note-comm">{{ h.arch_note }}</p></div>
+</div></section>
+
+<section class="s leges"><div class="wrap two">
+  <div><p class="eyebrow">{{ h.leges_eyebrow }}</p><h2>{{ h.leges_h2 | safe }}</h2><p class="sub">{{ h.leges_sub | safe }}</p></div>
+  <div><blockquote>{{ ef.s.leges_canon[lang] | safe }}<cite>{{ h.leges_note | statusmark | safe }}</cite></blockquote>
+  <p class="acts"><a class="btn" href="{{ 'principles' | url(lang) }}">{{ h.leges_cta }}</a></p></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <p class="eyebrow">{{ h.research_eyebrow }}</p>
+  <div class="two">
+    <div><h2>{{ h.research_h2 | safe }}</h2><p class="date">{{ h.research_date }}</p></div>
+    <div class="eds">
+      <a href="{{ ef.pdf.en }}" hreflang="en">{{ h.ed_en }}</a>
+      <a href="{{ ef.pdf.ru }}" hreflang="ru">{{ h.ed_ru }}</a>
+      <p class="doi">DOI <a href="https://doi.org/{{ ef.doi }}">{{ ef.doi }}</a><br>{{ ef.s.ui[lang].concept_doi }} <a href="https://doi.org/{{ ef.conceptDoi }}">{{ ef.conceptDoi }}</a></p>
+      <p class="more2"><a class="more" href="{{ 'publications' | url(lang) }}">{{ ef.s.nav[lang].publications }} →</a></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s status"><div class="wrap two">
+  <p class="body">{{ h.status_note | safe }}</p>
+  <p><a class="more" href="{{ 'foundations' | url(lang) }}#statuses">{{ h.status_link }} →</a></p>
+</div></section>
+
+<section class="s"><div class="wrap two">
+  <h2>{{ h.follow_h2 | safe }}</h2>
+  <div><p class="body">{{ h.follow_p | safe }}</p>
+  <div class="follow"><a href="{{ ef.tg }}">Telegram</a><a href="{{ ef.linkedin }}">LinkedIn</a><a href="{{ ef.orcid }}">ORCID</a></div></div>
+</div></section>

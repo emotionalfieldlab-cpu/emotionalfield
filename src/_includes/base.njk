@@ -1,0 +1,77 @@
+{%- set other = lang | other -%}
+{%- set ak = altKey or key -%}
+{%- set n = ef.s.nav[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+{%- if description %}
+<meta name="description" content="{{ description }}">{% endif %}
+{%- if ef.preview or noindex %}
+<meta name="robots" content="noindex, nofollow">{% endif %}
+{%- if key != '404' %}
+<link rel="canonical" href="{{ key | abs(lang) }}">
+{%- if ef.multilingual %}
+<link rel="alternate" hreflang="en" href="{{ (key if lang == 'en' else ak) | abs('en') }}">
+<link rel="alternate" hreflang="ru" href="{{ (key if lang == 'ru' else ak) | abs('ru') }}">
+<link rel="alternate" hreflang="x-default" href="{{ (key if lang == 'en' else ak) | abs('en') }}">
+{%- endif %}
+{%- endif %}
+<meta property="og:type" content="{{ 'website' if key == 'home' else 'article' }}">
+<meta property="og:site_name" content="Emotional Field Theory">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ key | abs(lang) }}">
+<meta property="og:image" content="{{ ef.base }}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Emotional Field Theory · EF Foundations v3.0">
+<meta property="og:locale" content="{{ 'ru_RU' if lang == 'ru' else 'en_US' }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="preload" href="/assets/fonts/dm-sans-200-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+{%- if math %}
+<link rel="stylesheet" href="/assets/katex/katex.min.css">{% endif %}
+{%- if citation %}{% for m in ef.ld.citationMeta %}
+<meta name="{{ m[0] }}" content="{{ m[1] }}">{% endfor %}
+<link rel="license" href="{{ ef.ld.license }}">
+<link rel="alternate" type="application/pdf" href="{{ ef.ld.pdfEn.url }}" hreflang="en">
+<link rel="alternate" type="application/pdf" href="{{ ef.ld.pdfRu.url }}" hreflang="ru">{% endif %}
+{%- if ef.searchConsole and not ef.preview and key == 'home' %}
+<meta name="google-site-verification" content="{{ ef.searchConsole }}">{% endif %}
+{%- if ld %}
+<script type="application/ld+json">{{ ld | json | safe }}</script>{% endif %}
+</head>
+<body class="p-{{ (here or key) | replace('/', '-') }}">
+<a class="skip" href="#main">{{ 'Skip to content' if lang == 'en' else 'К содержанию' }}</a>
+{% if ef.preview %}<div class="pv">{{ ef.s.ui[lang].preview }}</div>{% endif %}
+{%- set items %}{% for k in ['foundations', 'principles', 'concepts', 'research', 'publications', 'about'] %}<a href="{{ k | url(lang) }}"{% if (here or key) == k %} aria-current="page"{% endif %}>{{ n[k] }}</a>{% endfor %}{% endset %}
+{%- set sw %}{% if ef.multilingual %}<a class="lang" href="{{ ak | url(other) }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{{ n.lang_label }}">{{ n.lang }}</a>{% endif %}{% endset %}
+<header class="nav"><div class="wrap"><a href="{{ 'home' | url(lang) }}" class="brand" aria-label="{{ ef.s.site[lang].name }}">{% include "mark.njk" %}<span>Emotional Field</span></a>
+<nav class="links" aria-label="Main">{{ items | safe }}{{ sw | safe }}</nav>
+<details class="menu"><summary>{{ n.menu }}</summary><nav aria-label="Main">{{ items | safe }}</nav></details>{{ sw | replace('class="lang"', 'class="lang m"') | safe }}
+</div></header>
+<main id="main">
+{{ content | safe }}
+</main>
+{%- set m = ef.s.more_nav[lang] %}
+<footer><div class="wrap">
+<div class="fbrand">{% include "mark.njk" %}<span>Emotional Field Theory · {{ ef.s.site[lang].author }}</span></div>
+<nav class="fl" aria-label="Secondary">{% for k in ['applications', 'tools', 'history'] %}<a href="{{ k | url(lang) }}">{{ m[k] }}</a>{% endfor %}</nav>
+<nav class="fl" aria-label="External"><a href="{{ ef.tg }}">Telegram</a><a href="{{ ef.linkedin }}">LinkedIn</a><a href="{{ ef.orcid }}">ORCID</a><a href="mailto:{{ ef.email }}">Email</a></nav>
+<div class="legal">© 2026 {{ ef.s.site[lang].author }} · CC BY-NC-ND 4.0 · emotionalfield.org · <a href="{{ 'privacy' | url(lang) }}">{{ ef.s.ui[lang].privacy or 'Privacy' }}</a></div>
+</div></footer>
+{%- if key == 'home' and lang == 'en' %}
+<script>(function(){var m={"#theory":"/foundations/","#framework":"/principles/","#applications":"/applications/","#research":"/research/"};var t=m[location.hash];if(t)location.replace(t);})();</script>
+{%- endif %}
+<script src="/assets/site.js" defer></script>
+{%- if ef.analytics %}
+<script>window.EF_ANALYTICS={{ ef.analytics | json | safe }};</script>
+<script src="/assets/analytics.js" defer></script>
+{%- endif %}
+</body>
+</html>

@@ -1,0 +1,3 @@
+{%- set hx = ef.s.history_extra[lang] -%}
+<h2 id="previous">{{ hx.h2 }}</h2><p class="callout">{{ hx.note }}</p>
+<div class="facts">{% for r in hx.rows %}<div><b class="f">{{ r[0] }}</b><span>{{ r[1] }}</span></div>{% endfor %}</div>
