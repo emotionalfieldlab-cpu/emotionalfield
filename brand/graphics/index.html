@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EF Graphic Language · six compositions · for approval</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1c1c1c;font-family:'DM Sans',sans-serif;padding:40px 0}
+.poster{display:block;width:min(800px,94vw);height:auto;margin:0 auto 40px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+svg text{font-family:'DM Sans',sans-serif}
+svg .mono{font-family:'DM Mono',monospace}
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+// EF Graphic Language · composition samples. Geometry is computed from the stated models (viz/ef-math.js, unchanged).
+import EF from '../dist/ef-tokens.js';
+import * as M from '../viz/ef-math.js';
+
+const W = 1600, H = 2000, PAD = 104;
+const K = { black: '#0A0A0A', ink: '#111111', paper: '#F5F3EF', blue: '#B8D4F0', lime: '#D4FF00', pink: '#FF80B5', cyan: '#00E5EF', mint: '#65FFBA', violet: '#A78BFA', orange: '#FF7833' };
+const f1 = v => (+v).toFixed(1);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const P = (pts, X, Y) => pts.map((p, i) => (i ? 'L' : 'M') + f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('');
+const mark = (x, y, h, d, r) => `<svg x="${x}" y="${y}" height="${h}" width="${h * 976 / 910}" viewBox="${EF.mark.viewBox}"><path d="${EF.mark.partial}" fill="${d}"/><path d="${EF.mark.rho}" fill="${r}"/></svg>`;
+function frame({ bg, fg, sub, no, kind, title, tag, method, note, body, markR }) {
+  const lines = title.split('|');
+  return `<svg class="poster" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="${W}" height="${H}" fill="${bg}"/>
+  <text class="mono" x="${PAD}" y="${PAD + 18}" font-size="22" font-weight="500" letter-spacing="3.5" fill="${sub}">EF GRAPHIC LANGUAGE · ${no} · ${kind}</text>
+  ${lines.map((l, i) => `<text x="${PAD - 6}" y="${PAD + 150 + i * 122}" font-size="134" font-weight="700" letter-spacing="-4.2" fill="${fg}">${esc(l)}</text>`).join('')}
+  ${body}
+  <line x1="${PAD}" y1="${H - 178}" x2="${W - PAD}" y2="${H - 178}" stroke="${fg}" stroke-opacity=".25" stroke-width="2"/>
+  <rect x="${PAD}" y="${H - 148}" width="${tag.length * 15.5 + 28}" height="38" fill="none" stroke="${fg}" stroke-width="2.5"/>
+  <text class="mono" x="${PAD + 14}" y="${H - 122}" font-size="20" font-weight="500" letter-spacing="2.4" fill="${fg}">${tag}</text>
+  <text class="mono" x="${PAD + tag.length * 15.5 + 52}" y="${H - 122}" font-size="20" fill="${fg}" fill-opacity=".85">${esc(method)}</text>
+  <text class="mono" x="${PAD}" y="${H - 76}" font-size="20" fill="${fg}" fill-opacity=".7">${esc(note)}</text>
+  ${mark(W - PAD - 76, H - 150, 70, fg, markR || fg)}
+</svg>`;
+}
+const DEMO = 'Demonstration of standard mathematics · not an EF result';
+const out = [];
+
+// 01 · FUNCTION · damped oscillator, exact solutions
+{
+  const Z = [0.1, 1, 2], S = Z.map(z => M.oscillator(z, 2 * Math.PI, 4, 1601));
+  const x0 = PAD, x1 = W - PAD, yT = 620, yB = 1380; const X = sc(0, 4, x0, x1), Y = sc(-1, 1, yB, yT), y0 = Y(0);
+  const area = P(S[0], X, Y) + `L${f1(X(4))} ${f1(y0)}L${f1(X(0))} ${f1(y0)}Z`;
+  const col = [K.lime, K.pink, K.cyan];
+  let b = `<defs><clipPath id="up"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="dn"><rect x="0" y="${y0}" width="${W}" height="${H}"/></clipPath></defs>
+  <path d="${area}" fill="${K.lime}" clip-path="url(#up)"/><path d="${area}" fill="${K.violet}" clip-path="url(#dn)"/>
+  <line x1="${x0}" y1="${f1(y0)}" x2="${x1}" y2="${f1(y0)}" stroke="${K.paper}" stroke-width="3"/>`;
+  for (const i of [2, 1]) b += `<path d="${P(S[i], X, Y)}" fill="none" stroke="${K.ink}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><path d="${P(S[i], X, Y)}" fill="none" stroke="${col[i]}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (const t of [0, 1, 2, 3, 4]) b += `<text x="${f1(X(t))}" y="${yB + 56}" font-size="30" font-weight="700" fill="${K.paper}" text-anchor="${t === 0 ? 'start' : t === 4 ? 'end' : 'middle'}">${t}</text>`;
+  b += `<text class="mono" x="${x1}" y="${yB + 96}" font-size="20" fill="${K.paper}" fill-opacity=".7" text-anchor="end">TIME · PERIODS OF THE UNDAMPED SYSTEM</text>`;
+  b += `<text x="${x0}" y="${yT - 24}" font-size="30" font-weight="700" fill="${K.paper}">+1</text><text class="mono" x="${x0 + 56}" y="${yT - 26}" font-size="20" fill="${K.paper}" fill-opacity=".7">DISPLACEMENT</text>`;
+  // settling times (|x| < 2 % for good), computed: 6.11 / 0.93 / 2.37 periods
+  const st = [['Light damping', 'ζ = 0.1', '6.11', K.lime, K.violet], ['Critical', 'ζ = 1', '0.93', K.pink, null], ['Heavy damping', 'ζ = 2', '2.37', K.cyan, null]];
+  const yR = 1560; const cw = (x1 - x0) / 3;
+  st.forEach(([n, z, v, c, c2], i) => { const x = x0 + i * cw;
+    b += `<rect x="${x}" y="${yR - 22}" width="44" height="14" fill="${c}"/>${c2 ? `<rect x="${x}" y="${yR - 8}" width="44" height="14" fill="${c2}"/>` : ''}
+    <text x="${x + 60}" y="${yR - 2}" font-size="30" font-weight="700" fill="${K.paper}">${n}</text>
+    <text x="${x}" y="${yR + 118}" font-size="132" font-weight="700" letter-spacing="-4" fill="${c}">${v}</text>
+    <text class="mono" x="${x}" y="${yR + 160}" font-size="20" fill="${K.paper}" fill-opacity=".7">PERIODS TO SETTLE · ${z}</text>`; });
+  out.push(frame({ bg: K.ink, fg: K.paper, sub: K.blue, markR: K.blue, no: '01', kind: 'MATHEMATICAL DEPENDENCE', title: 'Critical damping|settles first.', tag: 'ANALYTIC', method: "x″ + 2ζω₀x′ + ω₀²x = 0 · x(0) = 1 · settling: |x| < 0.02 for good", note: DEMO, body: b }));
+}
+
+// 02 · COMPARISON · tail risk, exact
+{
+  const rows = [['Normal', [370.4, 1744278]], ['Student t, 3 df', [72.2, 308.7]], ['Laplace', [69.6, 1177.4]]];
+  const col = [K.ink, K.pink, K.violet]; const x0 = PAD + 300, x1 = W - PAD; const X = sc(0, 6.5, x0, x1);
+  let b = ''; const blocks = [['Beyond 3 standard deviations', 0, 640], ['Beyond 5 standard deviations', 1, 1110]];
+  for (const [h, k, y] of blocks) {
+    b += `<text x="${PAD}" y="${y}" font-size="38" font-weight="700" fill="${K.ink}">${h}</text>`;
+    rows.forEach(([n, v], i) => { const yy = y + 44 + i * 118, len = X(Math.log10(v[k])) - x0;
+      b += `<text x="${PAD}" y="${yy + 64}" font-size="30" font-weight="500" fill="${K.ink}">${n}</text>
+      <rect x="${x0}" y="${yy}" width="${f1(len)}" height="96" fill="${col[i]}"/>
+      ${len > 700 ? `<text x="${f1(x0 + len - 22)}" y="${yy + 74}" font-size="66" font-weight="700" letter-spacing="-2" fill="${K.lime}" text-anchor="end">1 in ${Math.round(v[k]).toLocaleString('en')}</text>` : `<text x="${f1(x0 + len + 18)}" y="${yy + 74}" font-size="66" font-weight="700" letter-spacing="-2" fill="${K.ink}">1 in ${Math.round(v[k]).toLocaleString('en')}</text>`}`; });
+  }
+  const yA = 1500;
+  for (let e = 0; e <= 6; e++) b += `<line x1="${f1(X(e))}" y1="${yA - 14}" x2="${f1(X(e))}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text x="${f1(X(e))}" y="${yA + 40}" font-size="28" font-weight="700" fill="${K.ink}" text-anchor="middle">${['1', '10', '100', '1k', '10k', '100k', '1M'][e]}</text>`;
+  b += `<line x1="${x0}" y1="${yA}" x2="${x1}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text class="mono" x="${x0}" y="${yA + 84}" font-size="20" fill="${K.ink}" fill-opacity=".75">BAR LENGTH · LOG SCALE · HOW RARE THE EVENT IS</text>`;
+  b += `<text x="${PAD}" y="${1680}" font-size="34" font-weight="500" fill="${K.ink}">All three have mean 0 and variance 1.</text>`;
+  out.push(frame({ bg: K.lime, fg: K.ink, sub: K.ink, no: '02', kind: 'COMPARISON OF MAGNITUDES', title: 'Same variance.|Different risk.', tag: 'ANALYTIC', method: 'P(|X| > k) from closed-form CDFs · t rescaled to unit variance', note: DEMO, body: b }));
+}
+
+// 03 · DISTRIBUTION · seeded sample vs exact density
+{
+  const smp = M.mixtureSample(); const bw = 0.1, n0 = -3, nb = 70, bins = new Array(nb).fill(0);
+  for (const v of smp) { const k = Math.floor((v - n0) / bw); if (k >= 0 && k < nb) bins[k]++; }
+  const x0 = PAD, x1 = W - PAD, yT = 620, yB = 1460; const X = sc(-3, 4, x0, x1), Y = sc(0, 0.55, yB, yT);
+  let b = '';
+  bins.forEach((c, k) => { const d = c / smp.length / bw, xa = X(n0 + k * bw), xb = X(n0 + (k + 1) * bw); b += `<rect x="${f1(xa + 2)}" y="${f1(Y(d))}" width="${f1(xb - xa - 4)}" height="${f1(yB - Y(d))}" fill="${K.lime}"/>`; });
+  const dens = M.linspace(-3, 4, 700).map(x => [x, M.mixturePdf(x)]);
+  b += `<path d="${P(dens, X, Y)}" fill="none" stroke="${K.ink}" stroke-width="10" stroke-linejoin="round"/>`;
+  b += `<line x1="${x0}" y1="${yB}" x2="${x1}" y2="${yB}" stroke="${K.ink}" stroke-width="4"/>`;
+  for (const t of [-3, -2, -1, 0, 1, 2, 3, 4]) b += `<text x="${f1(X(t))}" y="${yB + 52}" font-size="30" font-weight="700" fill="${K.ink}" text-anchor="middle">${String(t).replace('-', '−')}</text>`;
+  const lab = (x, y, a, b2) => `<text x="${f1(X(x))}" y="${f1(Y(y))}" font-size="84" font-weight="700" letter-spacing="-3" fill="${K.ink}" text-anchor="middle">${a}</text><text class="mono" x="${f1(X(x))}" y="${f1(Y(y) + 40)}" font-size="22" fill="${K.ink}" text-anchor="middle">${b2}</text>`;
+  b += lab(-1, 0.535, '60 %', 'CENTRED AT −1 · SD 0.5') + lab(2.55, 0.30, '40 %', 'CENTRED AT 1.5 · SD 0.8');
+  b += `<rect x="${x0}" y="${1560}" width="44" height="28" fill="${K.lime}"/><text x="${x0 + 60}" y="${1584}" font-size="30" font-weight="700" fill="${K.ink}">20,000 random draws</text>
+  <rect x="${x0 + 520}" y="${1568}" width="44" height="10" fill="${K.ink}"/><text x="${x0 + 580}" y="${1584}" font-size="30" font-weight="700" fill="${K.ink}">the density they were drawn from</text>`;
+  out.push(frame({ bg: K.violet, fg: K.ink, sub: K.ink, no: '03', kind: 'DISTRIBUTION', title: 'A sample finds|its shape.', tag: 'SIMULATED', method: 'seed 20261212 · mulberry32 + Box–Muller · bin 0.1 · line: exact mixture density', note: DEMO, body: b }));
+}
+
+// 04 · FIELD · analytic potential, numerical field lines
+{
+  const d = M.dipole({ nx: 1392, ny: 950, x0: -2.2, x1: 2.2, y0: -1.5, y1: 1.5 });
+  const x0 = PAD, x1 = W - PAD, yT = 570, w = x1 - x0, h = w * (d.y1 - d.y0) / (d.x1 - d.x0), yB = yT + h; const X = sc(d.x0, d.x1, x0, x1), Y = sc(d.y0, d.y1, yB, yT);
+  const lv = [-1.6, -1, -0.55, -0.2, 0.2, 0.55, 1, 1.6];
+  const warm = [K.paper, '#FFD3BC', '#FFA97F', K.orange, '#E2580F'], cool = [K.paper, '#BFF6F9', '#5BEEF4', K.cyan, '#00A9B4'];
+  const cv = document.createElement('canvas'); cv.width = d.nx; cv.height = d.ny; const c = cv.getContext('2d'); const img = c.createImageData(d.nx, d.ny);
+  const hex = h2 => [1, 3, 5].map(i => parseInt(h2.slice(i, i + 2), 16));
+  for (let k = 0; k < d.nx * d.ny; k++) { const v = d.grid[k]; let band = 0; for (const L of lv) if (Math.abs(v) > Math.abs(L) && Math.sign(v) === Math.sign(L)) band++; band = Math.min(4, band); const rgb = hex((v >= 0 ? warm : cool)[band]); img.data.set([...rgb, 255], k * 4); }
+  c.putImageData(img, 0, 0); const big = document.createElement('canvas'); big.width = d.nx; big.height = d.ny; const bc = big.getContext('2d'); bc.imageSmoothingEnabled = false; bc.drawImage(cv, 0, 0, big.width, big.height);
+  let b = `<image href="${big.toDataURL()}" x="${x0}" y="${yT}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="none"/>`;
+  for (const l of d.lines) b += `<path d="${P(l.filter(p => p[1] >= d.y0 && p[1] <= d.y1), X, Y)}" fill="none" stroke="${K.ink}" stroke-width="5" stroke-linecap="round"/>`;
+  for (const [x, s, cc] of [[-d.a, '+', K.orange], [d.a, '−', K.cyan]]) b += `<circle cx="${f1(X(x))}" cy="${f1(Y(0))}" r="52" fill="${K.ink}"/><text x="${f1(X(x))}" y="${f1(Y(0) + 26)}" font-size="76" font-weight="700" fill="${cc}" text-anchor="middle">${s}</text>`;
+  b += `<rect x="${x0}" y="${yT}" width="${f1(w)}" height="${f1(h)}" fill="none" stroke="${K.ink}" stroke-width="4"/>`;
+  const yl = yB + 86; b += `<text x="${x0}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">Potential</text>`;
+  [...cool.slice(1).reverse(), ...warm.slice(1)].forEach((cc, i) => b += `<rect x="${x0 + 170 + i * 62}" y="${yl - 28}" width="58" height="34" fill="${cc}"/>`);
+  b += `<text class="mono" x="${x0 + 170}" y="${yl + 40}" font-size="20" fill="${K.ink}">LOW</text><text class="mono" x="${x0 + 170 + 8 * 62 - 4}" y="${yl + 40}" font-size="20" fill="${K.ink}" text-anchor="end">HIGH</text>
+  <line x1="${x0 + 760}" y1="${yl - 11}" x2="${x0 + 840}" y2="${yl - 11}" stroke="${K.ink}" stroke-width="5"/><text x="${x0 + 860}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">Field line</text>`;
+  out.push(frame({ bg: K.paper, fg: K.ink, sub: K.ink, no: '04', kind: 'SPATIAL FIELD', title: 'Lines leave +|and land on −.', tag: 'ANALYTIC + NUMERICAL', method: 'potential φ = ln r₋ − ln r₊ analytic · field lines RK4, h = 0.01', note: DEMO, body: b }));
+}
+
+// 05 · NETWORK · Watts–Strogatz, seeded rewiring
+{
+  const N = 24, kk = 2, p = 0.15, r = M.rng(M.SEED); const E = new Set(); const key = (a, b) => a < b ? a + '-' + b : b + '-' + a;
+  for (let i = 0; i < N; i++) for (let j = 1; j <= kk; j++) E.add(key(i, (i + j) % N));
+  const ring = new Set(E); const short = new Set();
+  for (let j = 1; j <= kk; j++) for (let i = 0; i < N; i++) { const kz = key(i, (i + j) % N); if (r() < p && E.has(kz)) { let t; do { t = Math.floor(r() * N); } while (t === i || E.has(key(i, t))); E.delete(kz); E.add(key(i, t)); short.add(key(i, t)); } }
+  const adj = (S) => { const A = Array.from({ length: N }, () => []); for (const e of S) { const [a, b] = e.split('-').map(Number); A[a].push(b); A[b].push(a); } return A; };
+  const Lavg = S => { const A = adj(S); let s = 0, n = 0; for (let i = 0; i < N; i++) { const dd = new Array(N).fill(-1); dd[i] = 0; const q = [i]; while (q.length) { const u = q.shift(); for (const v of A[u]) if (dd[v] < 0) { dd[v] = dd[u] + 1; q.push(v); } } for (let j = 0; j < N; j++) if (j !== i) { s += dd[j]; n++; } } return s / n; };
+  const Cavg = S => { const A = adj(S); let s = 0; for (let i = 0; i < N; i++) { const nb = A[i], k = nb.length; if (k < 2) continue; let t = 0; for (let a = 0; a < k; a++) for (let b2 = a + 1; b2 < k; b2++) if (S.has(key(nb[a], nb[b2]))) t++; s += 2 * t / (k * (k - 1)); } return s / N; };
+  const L0 = Lavg(ring), L1 = Lavg(E), C0 = Cavg(ring), C1 = Cavg(E);
+  const cx = 560, cy = 1060, R = 400; const pos = i => [cx + R * Math.sin(2 * Math.PI * i / N), cy - R * Math.cos(2 * Math.PI * i / N)];
+  let b = '';
+  for (const e of E) if (!short.has(e)) { const [a, c2] = e.split('-').map(Number); const [xa, ya] = pos(a), [xb, yb] = pos(c2); b += `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${K.paper}" stroke-opacity=".55" stroke-width="4"/>`; }
+  for (const e of short) { const [a, c2] = e.split('-').map(Number); const [xa, ya] = pos(a), [xb, yb] = pos(c2); b += `<path d="M${f1(xa)} ${f1(ya)}Q${cx} ${cy} ${f1(xb)} ${f1(yb)}" fill="none" stroke="${K.lime}" stroke-width="12" stroke-linecap="round"/>`; }
+  const A = adj(E); for (let i = 0; i < N; i++) { const [x, y] = pos(i); const hasS = [...short].some(e => e.split('-').map(Number).includes(i)); b += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${hasS ? 30 : 20}" fill="${hasS ? K.pink : K.paper}" stroke="${K.ink}" stroke-width="6"/>`; }
+  // interaction matrix
+  const mx = 1100, my = 700, cs = 16;
+  b += `<text x="${mx}" y="${my - 24}" font-size="30" font-weight="700" fill="${K.paper}">Who links to whom</text>`;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const e = key(i, j); const on = i !== j && E.has(e); b += `<rect x="${mx + j * cs}" y="${my + i * cs}" width="${cs - 2}" height="${cs - 2}" fill="${!on ? '#222222' : short.has(e) ? K.lime : K.paper}"/>`; }
+  const ny = my + N * cs + 110;
+  b += `<text x="${mx}" y="${ny}" font-size="104" font-weight="700" letter-spacing="-3" fill="${K.lime}">${L1.toFixed(2)}</text><text class="mono" x="${mx}" y="${ny + 38}" font-size="20" fill="${K.paper}">MEAN STEPS BETWEEN NODES</text><text class="mono" x="${mx}" y="${ny + 66}" font-size="20" fill="${K.paper}" fill-opacity=".7">RING ALONE: ${L0.toFixed(2)}</text>`;
+  b += `<text x="${mx}" y="${ny + 190}" font-size="104" font-weight="700" letter-spacing="-3" fill="${K.paper}">${C1.toFixed(2)}</text><text class="mono" x="${mx}" y="${ny + 228}" font-size="20" fill="${K.paper}">CLUSTERING KEPT</text><text class="mono" x="${mx}" y="${ny + 256}" font-size="20" fill="${K.paper}" fill-opacity=".7">RING ALONE: ${C0.toFixed(2)}</text>`;
+  b += `<line x1="${PAD}" y1="1610" x2="${PAD + 70}" y2="1610" stroke="${K.lime}" stroke-width="12" stroke-linecap="round"/><text x="${PAD + 92}" y="1620" font-size="30" font-weight="700" fill="${K.paper}">${short.size} rewired shortcuts</text><line x1="${PAD + 520}" y1="1610" x2="${PAD + 590}" y2="1610" stroke="${K.paper}" stroke-opacity=".55" stroke-width="4"/><text x="${PAD + 612}" y="1620" font-size="30" font-weight="700" fill="${K.paper}">neighbour links</text>`;
+  out.push(frame({ bg: K.ink, fg: K.paper, sub: K.blue, markR: K.blue, no: '05', kind: 'NETWORK OF INTERACTIONS', title: `${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][short.size] || short.size} shortcuts|shrink the world.`, tag: 'SIMULATED', method: `Watts–Strogatz · N = ${N}, k = 4, p = ${p} · seed 20261212 · paths by BFS`, note: DEMO, body: b }));
+}
+
+// 06 · DYNAMIC TRANSFORMATION · Gray–Scott
+{
+  const G = M.grayScott({ snaps: [300, 1200, 3500, 9000] });
+  const x0 = PAD, gap = 24, cw = 560, yT = 500, UP = 5, n = G.n, m = n * UP;
+  let b = '';
+  G.out.forEach((s, i) => { const cv = document.createElement('canvas'); cv.width = m; cv.height = m; const c = cv.getContext('2d'); const img = c.createImageData(m, m);
+    // bilinear interpolation of the computed field (periodic grid), then the same three thresholds — smooth edges, same data
+    for (let y = 0; y < m; y++) { const fy = y / UP - .5, j0 = Math.floor(fy), ty = fy - j0; const ja = (j0 + n) % n, jb = (j0 + 1 + n) % n;
+      for (let x = 0; x < m; x++) { const fx = x / UP - .5, i0 = Math.floor(fx), tx = fx - i0; const ia = (i0 + n) % n, ib = (i0 + 1 + n) % n;
+        const v = (s.v[ja * n + ia] * (1 - tx) + s.v[ja * n + ib] * tx) * (1 - ty) + (s.v[jb * n + ia] * (1 - tx) + s.v[jb * n + ib] * tx) * ty;
+        const rgb = v > 0.26 ? [17, 17, 17] : v > 0.12 ? [167, 139, 250] : [0, 229, 239]; img.data.set([...rgb, 255], (y * m + x) * 4); } }
+    c.putImageData(img, 0, 0);
+    const x = x0 + (i % 2) * (cw + gap), y = yT + Math.floor(i / 2) * (cw + gap);
+    b += `<image href="${cv.toDataURL()}" x="${f1(x)}" y="${y}" width="${cw}" height="${cw}"/>
+    <rect x="${f1(x)}" y="${y + cw - 64}" width="${s.t >= 1000 ? 210 : 180}" height="64" fill="${K.ink}"/><text x="${f1(x + 18)}" y="${y + cw - 18}" font-size="40" font-weight="700" fill="${K.paper}">t ${s.t.toLocaleString('en')}</text>`; });
+  const lx = x0 + 2 * cw + gap + 56, ly = yT + 2 * cw + gap - 250;
+  b += `<text x="${lx}" y="${ly}" font-size="30" font-weight="700" fill="${K.ink}">Inhibitor v</text>`;
+  [[K.cyan, 'below 0.12'], [K.violet, '0.12–0.26'], [K.ink, 'above 0.26']].forEach(([cc, t], k) => b += `<rect x="${lx}" y="${ly + 40 + k * 64}" width="44" height="44" fill="${cc}" stroke="${K.ink}" stroke-width="2"/><text x="${lx + 60}" y="${ly + 73 + k * 64}" font-size="26" font-weight="700" fill="${K.ink}">${t}</text>`);
+  b += `<text x="${lx}" y="${yT + 30}" font-size="96" font-weight="700" letter-spacing="-3" fill="${K.ink}">→</text><text class="mono" x="${lx}" y="${yT + 80}" font-size="20" fill="${K.ink}">TIME STEPS</text>`;
+  out.push(frame({ bg: K.orange, fg: K.ink, sub: K.ink, no: '06', kind: 'DYNAMIC TRANSFORMATION', title: 'Six seeds|become a pattern.', tag: 'NUMERICAL', method: `Gray–Scott · F = ${G.F}, k = ${G.k}, Du = ${G.Du}, Dv = ${G.Dv} · Euler Δt = 1 · ${G.n}² grid`, note: 'Seed 20261212 · ' + DEMO, body: b }));
+}
+
+document.getElementById('out').innerHTML = out.join('');
+await document.fonts.ready; document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
