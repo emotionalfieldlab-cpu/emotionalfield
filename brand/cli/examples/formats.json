@@ -1,0 +1,12 @@
+[
+ {"name":"F-portrait","headline":"Notice more.","label":"Perceptio","ground":"pink","format":"portrait","auto":true},
+ {"name":"F-pinterest","headline":"Too much.","label":"Densitas","ground":"paper","format":"pinterest","auto":true},
+ {"name":"F-vertical","headline":"Keep moving.","label":"Velocitas","ground":"cyan","format":"vertical","auto":true},
+ {"name":"F-gumroad-cover","headline":"Find your fit.","label":"Concordantia","ground":"ink","format":"gumroad-cover","auto":true,"eyebrow":"EF Products · Toolkit","sub":"A one-page method for checking fit before you build.","signature":"mark","mode":"products"},
+ {"name":"F-og","headline":"Change the game.","label":"Generatio","ground":"ink","format":"og","auto":true,"signature":"url"},
+ {"name":"F-video","headline":"Better together.","label":"Interactio","ground":"cyan","format":"video-cover","auto":true},
+ {"name":"F-gumroad-thumb","headline":"Find a way.","label":"Via minima","ground":"ink","format":"gumroad-thumb","auto":true,"mode":"products"},
+ {"name":"F-product-cover","headline":"Stay intact.","label":"Stabilitas","ground":"cyan","format":"product-cover","auto":true,"eyebrow":"EF Products","sub":"Working notes on keeping form under pressure.","signature":"mark","mode":"products"},
+ {"name":"F-ebook","headline":"Become|different.","label":"Transformatio","ground":"pink","format":"ebook-cover","auto":true,"eyebrow":"EF Editions · 02","byline":"Elena Pavlova","mode":"editions"},
+ {"name":"F-long","headline":"When everything arrives at once, choose the next small step.","label":"Via minima","ground":"lime","format":"square","character":"EF-CHR-S01-05"}
+]

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EF Card Editor · Brand System 2.0</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../dist/ef-tokens.css">
+<link rel="stylesheet" href="../components/ef-components.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh}
+.app{display:grid;grid-template-columns:360px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.panel{border-right:1px solid var(--line);padding:24px;display:grid;gap:18px;align-content:start;overflow:auto;max-height:calc(100vh - 64px)}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;padding:28px;gap:18px;min-width:0}
+.view{display:grid;place-items:center;min-height:0;background:#070707;border:1px solid var(--line)}
+.view svg{max-width:100%;max-height:calc(100vh - 220px);width:auto;height:auto;display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grounds{display:flex;gap:8px;flex-wrap:wrap}
+.grounds button{width:40px;height:40px;border-radius:2px;border:1px solid var(--line);cursor:pointer;position:relative}
+.grounds button[aria-pressed=true]{outline:2px solid var(--fg);outline-offset:2px}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.chars button{aspect-ratio:1;background:#1a1a1a;border:1px solid var(--line);border-radius:2px;cursor:pointer;padding:4px;display:grid;place-items:center;position:relative}
+.chars button img{max-width:100%;max-height:100%}
+.chars button[aria-pressed=true]{outline:2px solid var(--ef-color-core-ef-blue);outline-offset:1px}
+.chars button:disabled{opacity:.18;cursor:not-allowed}
+.chars .none{font:400 11px var(--ef-font-family-mono);color:var(--fg3)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar .ef-btn{min-height:40px;padding:0 16px;font-size:13px}
+.issues{display:grid;gap:6px;font-size:13px}
+.issues div{padding:8px 10px;border-left:2px solid var(--fg3);color:var(--fg2);background:#0f0f0f}
+.issues .error{border-color:#FF80B5;color:#F0EDE8}
+.issues .warn{border-color:#E8D9B5}
+.why{font:400 12px/1.5 var(--ef-font-family-mono);color:var(--fg3)}
+details.json summary{cursor:pointer;font:400 12px var(--ef-font-family-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--fg3)}
+details.json pre{white-space:pre-wrap;font:400 12px/1.5 var(--ef-font-family-mono);color:var(--fg2);padding:12px;background:#0f0f0f;margin-top:8px;max-height:260px;overflow:auto}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--fg2)}
+input[type=range]{width:100%;accent-color:#B8D4F0}
+@media (max-width:860px){.app{grid-template-columns:1fr}.panel{max-height:none;border-right:0;border-bottom:1px solid var(--line)}.view svg{max-height:70vh}}
+</style>
+</head>
+<body class="ef">
+<header class="ef-nav"><a class="ef-brand" href="../book/index.html" id="brand"></a><span class="ef-eyebrow">Card editor · <span id="ver"></span></span></header>
+<main class="app">
+  <form class="panel" id="f" autocomplete="off">
+    <label class="ef-field"><span>Headline · use | for a manual break</span><textarea class="ef-textarea" name="headline" rows="2">Find a way.</textarea></label>
+    <div class="row2">
+      <label class="ef-field"><span>Concept label</span><select class="ef-select" name="label" id="label"></select></label>
+      <label class="ef-field"><span>Language</span><select class="ef-select" name="lang"><option value="en">English</option><option value="ru">Русский</option></select></label>
+    </div>
+    <label class="ef-field"><span>Eyebrow (optional)</span><input class="ef-input" name="eyebrow" placeholder="EF Products · Toolkit"></label>
+    <label class="ef-field"><span>Sub line (optional)</span><input class="ef-input" name="sub" placeholder=""></label>
+    <div class="row2">
+      <label class="ef-field"><span>Format</span><select class="ef-select" name="format" id="format"></select></label>
+      <label class="ef-field"><span>Mode</span><select class="ef-select" name="mode"><option value="communication">Communication</option><option value="products">Products</option><option value="editions">Editions</option><option value="research">Research</option></select></label>
+    </div>
+    <div class="ef-field"><span>Ground</span><div class="grounds" id="grounds"></div></div>
+    <div class="ef-field"><span>Character</span>
+      <label class="chk"><input type="checkbox" name="auto" checked> Choose by meaning (headline + label)</label>
+      <div class="chars" id="chars"></div>
+      <div class="why" id="why"></div>
+    </div>
+    <div class="row2">
+      <label class="ef-field"><span>Character size</span><input type="range" name="characterScale" min="0.6" max="1.25" step="0.05" value="1"></label>
+      <label class="ef-field"><span>Headline size</span><input type="range" name="headlineScale" min="0.7" max="1.15" step="0.05" value="1"></label>
+    </div>
+    <div class="row2">
+      <label class="chk"><input type="checkbox" name="flip"> Mirror character</label>
+      <label class="ef-field"><span>Signature</span><select class="ef-select" name="signature"><option value="none">None</option><option value="mark">∂ρ mark</option><option value="url">emotionalfield.org</option></select></label>
+    </div>
+  </form>
+  <section class="stage">
+    <div class="view" id="view" aria-live="polite"></div>
+    <div style="display:grid;gap:12px">
+      <div class="bar">
+        <button class="ef-btn" data-x="png">PNG</button><button class="ef-btn ef-btn-ghost" data-x="png2">PNG @2x</button><button class="ef-btn ef-btn-ghost" data-x="webp">WebP</button><button class="ef-btn ef-btn-ghost" data-x="svg">SVG</button><button class="ef-btn ef-btn-ghost" data-x="pdf">PDF</button><button class="ef-btn ef-btn-ghost" data-x="html">HTML</button><button class="ef-btn ef-btn-ghost" data-x="spec">Spec JSON</button>
+        <span class="ef-caption" id="dim"></span>
+      </div>
+      <div class="issues" id="issues"></div>
+      <details class="json" id="reqbox" hidden><summary>Asset request for ChatGPT</summary><pre id="req"></pre></details>
+    </div>
+  </section>
+</main>
+<script type="module">
+import * as E from '../lib/ef-card.js';
+import { selectCharacter } from '../lib/ef-select.js';
+const { EF, CATALOG } = await E.init({ base: '..' });
+const $ = (s) => document.querySelector(s); const f = $('#f');
+$('#ver').textContent = EF.version;
+$('#brand').innerHTML = `<svg viewBox="${EF.mark.viewBox}" aria-label="EF"><path d="${EF.mark.partial}" fill="#F5F2EE"/><path d="${EF.mark.rho}" fill="#B8D4F0"/></svg><span style="padding-left:14px;border-left:1px solid rgba(255,255,255,.15)">Brand System</span>`;
+const LABELS = ['', ...EF.glossary];
+$('#label').innerHTML = LABELS.map(l => `<option value="${l}">${l || '— none —'}</option>`).join('') + '<option value="Alternativa">Alternativa (not canonical)</option>';
+$('#format').innerHTML = Object.entries(EF.formats).map(([k, v]) => `<option value="${k}">${k} · ${v.w}×${v.h}</option>`).join('');
+const GROUNDS = Object.keys(EF.grounds);
+let ground = 'ink', manualChar = 'EF-CHR-S01-01';
+$('#grounds').innerHTML = GROUNDS.map(g => `<button type="button" data-g="${g}" title="${g}" aria-label="${g} ground" style="background:${EF.grounds[g].bg}"></button>`).join('');
+// URL state
+const qs = new URLSearchParams(location.search);
+for (const [k, v] of qs) { const el = f.elements[k]; if (!el) { if (k === 'ground') ground = v; if (k === 'character') manualChar = v; continue; } if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v; }
+if (qs.has('character') && !qs.has('auto')) f.elements.auto.checked = false;
+if (!qs.has('label')) f.elements.label.value = 'Via minima';
+function spec() {
+  const d = Object.fromEntries(new FormData(f));
+  return { headline: d.headline, label: d.label, eyebrow: d.eyebrow || undefined, sub: d.sub || undefined, format: d.format, mode: d.mode, ground,
+    characterScale: +d.characterScale, headlineScale: +d.headlineScale, flip: !!d.flip, signature: d.signature, lang: d.lang, auto: !!d.auto };
+}
+let last = null, seq = 0;
+async function draw() {
+  const my = ++seq; const s = spec();
+  document.querySelectorAll('#grounds button').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === ground));
+  let pick = null, sel = null;
+  if (s.mode !== 'research') {
+    if (s.auto) { sel = selectCharacter(CATALOG, { text: s.headline.replace(/\|/g, ' '), concept: s.label, ground }); pick = sel.pick?.id || null; }
+    else pick = manualChar;
+  }
+  s.character = pick;
+  $('#chars').innerHTML = `<button type="button" data-c="" aria-pressed="${!pick}"><span class="none">none</span></button>` + CATALOG.items.map(it => {
+    const ok = it.compatible_grounds.includes(ground) && s.mode !== 'research';
+    return `<button type="button" data-c="${it.id}" aria-pressed="${pick === it.id}" ${ok ? '' : 'disabled'} title="${it.id} · ${it.action}${ok ? '' : ' · not for this ground'}"><img src="../characters/${it.file}" alt=""></button>`;
+  }).join('');
+  $('#why').textContent = sel ? (sel.pick ? `Auto: ${sel.pick.id} (score ${sel.ranked[0].score}: ${sel.ranked[0].why.join(', ')})` : `Auto: no approved character fits this meaning on this ground — request below.`) : '';
+  $('#reqbox').hidden = !(sel && !sel.pick); if (sel && !sel.pick) $('#req').textContent = JSON.stringify(sel.request, null, 2);
+  const { svg, issues, layout } = await E.renderSVG(s);
+  if (my !== seq) return;
+  $('#view').innerHTML = svg; last = { s, layout };
+  $('#dim').textContent = `${layout.W}×${layout.H} px · headline ${Math.round(layout.head.size)} px, ${layout.head.lines.length} line(s)`;
+  $('#issues').innerHTML = issues.map(i => `<div class="${i.level}">${i.level === 'error' ? 'Fix: ' : 'Note: '}${i.msg}</div>`).join('');
+  const p = new URLSearchParams(); for (const [k, v] of Object.entries(s)) if (v !== undefined && v !== '' && k !== 'auto') p.set(k, typeof v === 'boolean' ? (v ? 1 : 0) : v); p.set('auto', s.auto ? 1 : 0);
+  history.replaceState(null, '', '?' + p);
+}
+f.addEventListener('input', draw);
+$('#grounds').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ground = b.dataset.g; draw(); } });
+$('#chars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; manualChar = b.dataset.c || null; f.elements.auto.checked = false; draw(); });
+const TR = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya' };
+const slug = () => [...(last.s.headline || 'card').toLowerCase()].map(c => TR[c] ?? c).join('').replace(/[|\n]/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + `_${last.s.format}_${last.s.ground}`;
+const save = (blob, ext) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `EF_${slug()}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+document.querySelector('.bar').addEventListener('click', async e => {
+  const x = e.target.dataset?.x; if (!x || !last) return;
+  const { svg } = await E.renderSVG(last.s, { embedFonts: true }); const { W, H } = last.layout;
+  if (x === 'svg') save(new Blob([svg], { type: 'image/svg+xml' }), 'svg');
+  if (x === 'png') save(await E.rasterize(svg, W, H), 'png');
+  if (x === 'png2') save(await E.rasterize(svg, W, H, { scale: 2 }), '@2x.png');
+  if (x === 'webp') save(await E.rasterize(svg, W, H, { type: 'image/webp', quality: 0.92 }), 'webp');
+  if (x === 'html') save(new Blob([E.htmlDoc(svg, last.s.headline)], { type: 'text/html' }), 'html');
+  if (x === 'pdf') save(await E.pdfFromJpeg(await E.rasterize(svg, W, H, { scale: 2, type: 'image/jpeg', quality: 0.95 }), W, H), 'pdf');
+  if (x === 'spec') save(new Blob([JSON.stringify(last.s, null, 2)], { type: 'application/json' }), 'json');
+});
+await draw(); document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+[
+ {
+  "name": "S01-01-en",
+  "headline": "Find a way.",
+  "label": "Via minima",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-01"
+ },
+ {
+  "name": "S01-01-ru",
+  "headline": "Найди путь.",
+  "label": "Via minima",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-01"
+ },
+ {
+  "name": "S01-02-en",
+  "headline": "Notice more.",
+  "label": "Perceptio",
+  "ground": "pink",
+  "format": "square",
+  "character": "EF-CHR-S01-02"
+ },
+ {
+  "name": "S01-02-ru",
+  "headline": "Замечай больше.",
+  "label": "Perceptio",
+  "ground": "pink",
+  "format": "square",
+  "character": "EF-CHR-S01-02"
+ },
+ {
+  "name": "S01-03-en",
+  "headline": "Too much.",
+  "label": "Densitas",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-03"
+ },
+ {
+  "name": "S01-03-ru",
+  "headline": "Слишком много.",
+  "label": "Densitas",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-03"
+ },
+ {
+  "name": "S01-04-en",
+  "headline": "Change the game.",
+  "label": "Generatio",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-04"
+ },
+ {
+  "name": "S01-04-ru",
+  "headline": "Измени правила.",
+  "label": "Generatio",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-04"
+ },
+ {
+  "name": "S01-05-en",
+  "headline": "Let it through.",
+  "label": "Permeabilitas",
+  "ground": "lime",
+  "format": "square",
+  "character": "EF-CHR-S01-05"
+ },
+ {
+  "name": "S01-05-ru",
+  "headline": "Пропусти.",
+  "label": "Permeabilitas",
+  "ground": "lime",
+  "format": "square",
+  "character": "EF-CHR-S01-05"
+ },
+ {
+  "name": "S01-06-en",
+  "headline": "Find your fit.",
+  "label": "Concordantia",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-06"
+ },
+ {
+  "name": "S01-06-ru",
+  "headline": "Найди своё место.",
+  "label": "Concordantia",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-06"
+ },
+ {
+  "name": "S01-07-en",
+  "headline": "Better together.",
+  "label": "Interactio",
+  "ground": "cyan",
+  "format": "square",
+  "character": "EF-CHR-S01-07"
+ },
+ {
+  "name": "S01-07-ru",
+  "headline": "Вместе лучше.",
+  "label": "Interactio",
+  "ground": "cyan",
+  "format": "square",
+  "character": "EF-CHR-S01-07"
+ },
+ {
+  "name": "S01-08-en",
+  "headline": "Keep moving.",
+  "label": "Velocitas",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-08"
+ },
+ {
+  "name": "S01-08-ru",
+  "headline": "Продолжай движение.",
+  "label": "Velocitas",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-08"
+ },
+ {
+  "name": "S01-09-en",
+  "headline": "Find your balance.",
+  "label": "Aequilibrium",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-09"
+ },
+ {
+  "name": "S01-09-ru",
+  "headline": "Найди баланс.",
+  "label": "Aequilibrium",
+  "ground": "ink",
+  "format": "square",
+  "character": "EF-CHR-S01-09"
+ },
+ {
+  "name": "S01-10-en",
+  "headline": "Become different.",
+  "label": "Transformatio",
+  "ground": "pink",
+  "format": "square",
+  "character": "EF-CHR-S01-10"
+ },
+ {
+  "name": "S01-10-ru",
+  "headline": "Стань другим.",
+  "label": "Transformatio",
+  "ground": "pink",
+  "format": "square",
+  "character": "EF-CHR-S01-10"
+ },
+ {
+  "name": "S01-11-en",
+  "headline": "What else?",
+  "label": "Alternativa",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-11"
+ },
+ {
+  "name": "S01-11-ru",
+  "headline": "Что ещё?",
+  "label": "Alternativa",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-11"
+ },
+ {
+  "name": "S01-12-en",
+  "headline": "Stay intact.",
+  "label": "Stabilitas",
+  "ground": "cyan",
+  "format": "square",
+  "character": "EF-CHR-S01-12"
+ },
+ {
+  "name": "S01-12-ru",
+  "headline": "Сохрани форму.",
+  "label": "Stabilitas",
+  "ground": "cyan",
+  "format": "square",
+  "character": "EF-CHR-S01-12"
+ }
+]

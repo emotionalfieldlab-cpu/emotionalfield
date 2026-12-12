@@ -1,0 +1,15 @@
+{
+  "$description": "Output formats. Verified 2026-12-12: Gumroad help center (cover 1280×720 recommended, thumbnail min 600×600 square, covers PNG/JPEG/GIF, <50 MB, >4096 px resized); Hootsuite 2026 guide (Instagram 1080×1350 / 1080×1080 / 1080×1920, Pinterest 1000×1500, LinkedIn link 1200×627, YouTube 1280×720). Telegram has no fixed ratio; 4:5 and 16:9 display without crop in channels.",
+  "formats": {
+    "square":         { "w": 1080, "h": 1080, "layout": "square",    "use": ["Instagram square", "LinkedIn image", "Telegram square"], "export": ["png","webp","svg"] },
+    "gumroad-thumb":  { "w": 1200, "h": 1200, "layout": "square",    "use": ["Gumroad thumbnail (min 600×600)"], "export": ["png"], "notes": "Must read at 120–240 px: headline ≤ 2 lines, ≤ 14 characters per line." },
+    "portrait":       { "w": 1080, "h": 1350, "layout": "portrait",  "use": ["Instagram 4:5", "Telegram post", "LinkedIn portrait"], "export": ["png","webp","svg"] },
+    "pinterest":      { "w": 1000, "h": 1500, "layout": "portrait",  "use": ["Pinterest pin 2:3"], "export": ["png","webp"] },
+    "vertical":       { "w": 1080, "h": 1920, "layout": "vertical",  "use": ["Stories", "Reels / Shorts / TikTok cover"], "export": ["png","webp"], "safe": { "top": 250, "bottom": 340 } },
+    "gumroad-cover":  { "w": 1280, "h": 720,  "layout": "landscape", "use": ["Gumroad cover 16:9"], "export": ["png"] },
+    "video-cover":    { "w": 1280, "h": 720,  "layout": "landscape", "use": ["YouTube thumbnail", "video cover 16:9"], "export": ["png"] },
+    "og":             { "w": 1200, "h": 630,  "layout": "landscape", "use": ["Open Graph", "LinkedIn link preview (1200×627 crops safely)", "Telegram link preview"], "export": ["png"] },
+    "product-cover":  { "w": 1600, "h": 2000, "layout": "portrait",  "use": ["Digital product cover 4:5"], "export": ["png","pdf"] },
+    "ebook-cover":    { "w": 1600, "h": 2560, "layout": "book",      "use": ["EPUB / ebook cover 1:1.6"], "export": ["png","pdf"] }
+  }
+}

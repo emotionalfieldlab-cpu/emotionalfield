@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EF Character Library catalog",
+  "type": "object",
+  "required": ["catalog", "version", "items"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "revision", "file", "sha256", "approval", "action", "emotion", "semantic_tags", "concept", "related_concepts", "composition", "compatible_grounds", "usage_restrictions"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^EF-CHR-S\\d{2}-\\d{2}$" },
+          "revision": { "type": "string" },
+          "file": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "approval": { "type": "object", "required": ["subject", "file"], "properties": { "subject": { "enum": ["approved", "proposed", "rejected", "retired"] }, "file": { "enum": ["approved", "prototype", "proposed", "rejected", "retired"] } } },
+          "action": { "type": "string" }, "emotion": { "type": "string" },
+          "semantic_tags": { "type": "array", "items": { "type": "string" }, "minItems": 3 },
+          "concept": { "type": ["object", "null"], "properties": { "latin": { "type": "string" }, "section": { "type": "string", "pattern": "^§" } } },
+          "related_concepts": { "type": "array", "items": { "type": "string" } },
+          "composition": { "type": "object", "required": ["anchor"], "properties": { "anchor": { "enum": ["floor", "bleed-bottom", "free"] } } },
+          "compatible_grounds": { "type": "array", "items": { "enum": ["ink", "deep", "paper", "lime", "pink", "cyan"] }, "minItems": 1 },
+          "usage_restrictions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

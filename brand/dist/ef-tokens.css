@@ -1,0 +1,84 @@
+/* EF Brand System 2.0.0-rc.1 — generated from tokens/ef.tokens.json. Do not edit. */
+:root{
+  --ef-color-core-deep-black: #0A0A0A;
+  --ef-color-core-graphite: #111111;
+  --ef-color-core-off-white: #F5F2EE;
+  --ef-color-core-ef-blue: #B8D4F0;
+  --ef-color-commercial-acid-lime: #CCFF00;
+  --ef-color-commercial-hot-pink: #FF80B5;
+  --ef-color-commercial-electric-cyan: #00DDE8;
+  --ef-color-neutral-text-dark-1: #F0EDE8;
+  --ef-color-neutral-text-dark-2: #B1AEA6;
+  --ef-color-neutral-text-dark-3: #8B8880;
+  --ef-color-neutral-text-light-2: #5E5B55;
+  --ef-color-neutral-text-light-3: #6B6862;
+  --ef-color-neutral-line-dark: rgba(255,255,255,0.09);
+  --ef-color-neutral-line-light: rgba(17,17,17,0.12);
+  --ef-color-neutral-paper-2: #EBE7E1;
+  --ef-color-functional-ef-blue-deep: #2E5E8E;
+  --ef-color-functional-focus: #B8D4F0;
+  --ef-color-functional-focus-light: #2E5E8E;
+  --ef-color-status-ont: #B8D4F0;
+  --ef-color-status-theorem: #CFE3C8;
+  --ef-color-status-hypothesis: #E8D9B5;
+  --ef-font-family-sans: 'DM Sans', 'EF Cyrillic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ef-font-family-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ef-font-weight-thin: 200;
+  --ef-font-weight-light: 300;
+  --ef-font-weight-regular: 400;
+  --ef-font-weight-medium: 500;
+  --ef-font-weight-bold: 700;
+  --ef-font-size-2xs: 11px;
+  --ef-font-size-xs: 12px;
+  --ef-font-size-sm: 14px;
+  --ef-font-size-md: 17px;
+  --ef-font-size-lg: 20px;
+  --ef-font-size-xl: 24px;
+  --ef-font-size-2xl: 30px;
+  --ef-font-size-3xl: 38px;
+  --ef-font-size-4xl: 48px;
+  --ef-font-size-5xl: 60px;
+  --ef-font-size-6xl: 76px;
+  --ef-font-size-7xl: 96px;
+  --ef-space-1: 4px;
+  --ef-space-2: 8px;
+  --ef-space-3: 12px;
+  --ef-space-4: 16px;
+  --ef-space-5: 24px;
+  --ef-space-6: 32px;
+  --ef-space-7: 48px;
+  --ef-space-8: 64px;
+  --ef-space-9: 96px;
+  --ef-space-10: 128px;
+  --ef-space-page-pad: clamp(20px,5vw,72px);
+  --ef-space-max-width: 1160px;
+  --ef-radius-none: 0px;
+  --ef-radius-control: 2px;
+  --ef-radius-icon: 22%;
+  --ef-motion-duration: 200ms;
+  --ef-motion-easing: 0.2, 0, 0, 1;
+  --ef-motion-rule: Calm, rare, functional. Respect prefers-reduced-motion. No looping decoration.;
+  --ef-logo-clearspace: 0.5 × mark height on every side;
+  --ef-logo-min-height-screen: 16px;
+  --ef-logo-min-height-print: 6mm;
+  --ef-logo-ratio: 1.0725;
+  --ef-ground-ink-bg: #111111; --ef-ground-ink-headline: #F5F2EE; --ef-ground-ink-label: #B8D4F0;
+  --ef-ground-deep-bg: #0A0A0A; --ef-ground-deep-headline: #F5F2EE; --ef-ground-deep-label: #B8D4F0;
+  --ef-ground-paper-bg: #F5F2EE; --ef-ground-paper-headline: #111111; --ef-ground-paper-label: #111111;
+  --ef-ground-lime-bg: #CCFF00; --ef-ground-lime-headline: #111111; --ef-ground-lime-label: #111111;
+  --ef-ground-pink-bg: #FF80B5; --ef-ground-pink-headline: #111111; --ef-ground-pink-label: #111111;
+  --ef-ground-cyan-bg: #00DDE8; --ef-ground-cyan-headline: #111111; --ef-ground-cyan-label: #111111;
+}
+.ef-t-display-light{font-family:var(--ef-font-family-sans);font-weight:200;font-size:clamp(44px,6.6vw,96px);line-height:1.02;letter-spacing:-0.035em;}
+.ef-t-heading-light{font-family:var(--ef-font-family-sans);font-weight:200;font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-0.03em;}
+.ef-t-display-bold{font-family:var(--ef-font-family-sans);font-weight:700;line-height:0.9;letter-spacing:-0.03em;}
+.ef-t-title{font-family:var(--ef-font-family-sans);font-weight:400;font-size:24px;line-height:1.25;letter-spacing:-0.01em;}
+.ef-t-lead{font-family:var(--ef-font-family-sans);font-weight:300;font-size:20px;line-height:1.55;letter-spacing:0em;}
+.ef-t-body{font-family:var(--ef-font-family-sans);font-weight:300;font-size:17px;line-height:1.65;letter-spacing:0em;}
+.ef-t-body-ui{font-family:var(--ef-font-family-sans);font-weight:400;font-size:15px;line-height:1.5;letter-spacing:0em;}
+.ef-t-caption{font-family:var(--ef-font-family-sans);font-weight:400;font-size:13px;line-height:1.45;letter-spacing:0.005em;}
+.ef-t-label{font-family:var(--ef-font-family-sans);font-weight:400;line-height:1.2;letter-spacing:-0.005em;}
+.ef-t-eyebrow{font-family:var(--ef-font-family-mono);font-weight:400;font-size:12px;line-height:1.4;letter-spacing:0.14em;text-transform:uppercase;}
+.ef-t-mono{font-family:var(--ef-font-family-mono);font-weight:400;font-size:14px;line-height:1.5;letter-spacing:0.02em;}
+.ef-t-book-body{font-family:var(--ef-font-family-sans);font-weight:300;font-size:10.5pt;line-height:1.5;letter-spacing:0.005em;}
+.ef-t-paper-body{font-family:var(--ef-font-family-sans);font-weight:400;font-size:10pt;line-height:1.45;letter-spacing:0em;}

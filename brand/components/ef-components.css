@@ -1,0 +1,63 @@
+/* EF Brand System 2.0 — interface components. Requires dist/ef-tokens.css and fonts/fonts.css.
+   Dark is the default surface (emotionalfield.org). Add .ef-light to any container for the light surface. */
+.ef{--bg:var(--ef-color-core-deep-black);--bg2:var(--ef-color-core-graphite);--fg:var(--ef-color-neutral-text-dark-1);--fg2:var(--ef-color-neutral-text-dark-2);--fg3:var(--ef-color-neutral-text-dark-3);--line:var(--ef-color-neutral-line-dark);--accent:var(--ef-color-core-ef-blue);--accent-ink:var(--ef-color-core-ef-blue);--focus:var(--ef-color-core-ef-blue);
+  background:var(--bg);color:var(--fg);font:300 17px/1.65 var(--ef-font-family-sans);-webkit-font-smoothing:antialiased}
+.ef-light{--bg:var(--ef-color-core-off-white);--bg2:var(--ef-color-neutral-paper-2);--fg:var(--ef-color-core-graphite);--fg2:var(--ef-color-neutral-text-light-2);--fg3:var(--ef-color-neutral-text-light-3);--line:var(--ef-color-neutral-line-light);--accent:var(--ef-color-core-ef-blue);--accent-ink:var(--ef-color-functional-ef-blue-deep);--focus:var(--ef-color-functional-ef-blue-deep);background:var(--bg);color:var(--fg)}
+.ef :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.ef a{color:inherit}
+/* type */
+.ef-display{font-weight:200;font-size:clamp(44px,6.6vw,96px);line-height:1.02;letter-spacing:-.035em}
+.ef-display-bold{font-weight:700;line-height:.9;letter-spacing:-.03em}
+.ef-h2{font-weight:200;font-size:clamp(30px,4vw,54px);line-height:1.08;letter-spacing:-.03em}
+.ef-h3{font-weight:400;font-size:24px;line-height:1.25;letter-spacing:-.01em}
+.ef-lead{font-size:20px;line-height:1.55;color:var(--fg2);font-weight:300}
+.ef-body{font-size:17px;line-height:1.65;color:var(--fg2);max-width:34rem}
+.ef-caption{font:400 13px/1.45 var(--ef-font-family-sans);color:var(--fg3)}
+.ef-eyebrow{font:400 12px/1.4 var(--ef-font-family-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--fg3)}
+.ef-mono{font:400 14px/1.5 var(--ef-font-family-mono);letter-spacing:.02em}
+.ef-num{font-variant-numeric:tabular-nums lining-nums}
+.ef-accent{color:var(--accent-ink)}
+/* rule + label: the signature of the card grammar */
+.ef-rule{display:block;width:44px;height:4px;background:var(--accent);border:0;margin:18px 0 12px}
+.ef-light .ef-rule{background:var(--fg)}
+/* buttons */
+.ef-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:2px;background:var(--fg);color:var(--bg);font:400 14px var(--ef-font-family-mono);letter-spacing:.02em;cursor:pointer;transition:background .2s cubic-bezier(.2,0,0,1);text-decoration:none}
+.ef-btn:hover{background:var(--accent)}
+.ef-light .ef-btn:hover{background:var(--accent-ink);color:var(--ef-color-core-off-white)}
+.ef-btn-ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.ef-btn-ghost:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--fg2)}
+.ef-link{color:var(--fg2);border-bottom:1px solid var(--line);padding-bottom:2px;text-decoration:none}
+.ef-link:hover{color:var(--fg);border-color:var(--fg2)}
+/* chips (EF status) */
+.ef-chip{display:inline-block;font:400 11px/1 var(--ef-font-family-mono);letter-spacing:.04em;padding:4px 6px 3px;border-radius:2px;border:1px solid var(--line);color:var(--fg2);white-space:nowrap}
+.ef-chip-ont{color:var(--ef-color-status-ont);border-color:rgba(184,212,240,.35)}
+.ef-chip-t{color:var(--ef-color-status-theorem);border-color:rgba(207,227,200,.3)}
+.ef-chip-h{color:var(--ef-color-status-hypothesis);border-color:rgba(232,217,181,.3)}
+.ef-light .ef-chip-ont{color:var(--ef-color-functional-ef-blue-deep);border-color:rgba(46,94,142,.35)}
+.ef-light .ef-chip-t{color:#3F6B33;border-color:rgba(63,107,51,.3)}
+.ef-light .ef-chip-h{color:#7A5A12;border-color:rgba(122,90,18,.3)}
+/* inputs */
+.ef-field{display:grid;gap:6px}
+.ef-field>span{font:400 11px var(--ef-font-family-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.ef-input,.ef-select,.ef-textarea{width:100%;min-height:44px;padding:10px 12px;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:2px;font:400 15px/1.4 var(--ef-font-family-sans)}
+.ef-input:hover,.ef-select:hover,.ef-textarea:hover{border-color:var(--fg3)}
+.ef-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--fg2) 50%),linear-gradient(135deg,var(--fg2) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.ef-select option{background:var(--bg2);color:var(--fg)}
+.ef-textarea{resize:vertical;min-height:72px}
+/* lists and tables */
+.ef-rows{display:grid;border-bottom:1px solid var(--line)}
+.ef-rows>*{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.ef-table{width:100%;border-collapse:collapse;font-size:14px}
+.ef-table th{font:400 11px var(--ef-font-family-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--fg3);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.ef-table td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg2)}
+/* navigation */
+.ef-nav{height:64px;display:flex;align-items:center;gap:28px;border-bottom:1px solid var(--line);padding:0 var(--ef-space-page-pad)}
+.ef-nav .ef-brand{display:inline-flex;gap:14px;align-items:center;margin-right:auto;font:400 15px var(--ef-font-family-mono);color:var(--fg2)}
+.ef-nav .ef-brand svg{height:24px;width:auto}
+.ef-nav a{color:var(--fg2);text-decoration:none;font-size:15px}
+.ef-nav a[aria-current]{color:var(--fg);border-bottom:1px solid var(--accent);padding-bottom:2px}
+/* concept entry (glossary) */
+.ef-term{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) auto;gap:20px;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.ef-term b{font:400 15px var(--ef-font-family-mono);color:var(--fg);font-weight:400}
+.ef-term p{color:var(--fg2);font-size:15px}
+@media (prefers-reduced-motion:reduce){.ef *{transition:none!important;animation:none!important}}

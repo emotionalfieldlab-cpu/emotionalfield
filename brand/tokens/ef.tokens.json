@@ -1,0 +1,146 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$description": "EF Brand System 2.0 — single source of visual parameters. Edit here only; run `node brand/tokens/build.mjs` to regenerate dist/. Values marked status=proposed need author approval (APPROVALS.md).",
+  "meta": {
+    "system": { "$type": "string", "$value": "EF Brand System" },
+    "version": { "$type": "string", "$value": "2.0.0-rc.1" },
+    "date": { "$type": "string", "$value": "2026-12-12" },
+    "source": { "$type": "string", "$value": "emotionalfield.org 1.0.0 (site-v3-source 896bb96) + approved card collection S01" }
+  },
+  "color": {
+    "core": {
+      "deep-black":   { "$type": "color", "$value": "#0A0A0A", "$description": "Deep Black. Website and digital ground.", "status": "approved", "source": "site.css --bg" },
+      "graphite":     { "$type": "color", "$value": "#111111", "$description": "Graphite Black. Cards, surfaces, ink on light grounds.", "status": "approved", "source": "site.css --bg2; card refs" },
+      "off-white":    { "$type": "color", "$value": "#F5F2EE", "$description": "Off White. Paper, light grounds, text on dark.", "status": "approved", "source": "brief; card refs measured #F6F1EE" },
+      "ef-blue":      { "$type": "color", "$value": "#B8D4F0", "$description": "EF Blue. The author's accent. ρ of the mark. Only on dark grounds as text.", "status": "approved", "source": "site.css --formula; mark ρ" }
+    },
+    "commercial": {
+      "acid-lime":      { "$type": "color", "$value": "#CCFF00", "$description": "Acid Lime. Character fill and accent ground (Products, Communication).", "status": "approved", "source": "brief; card ground measured ~#CCF400" },
+      "hot-pink":       { "$type": "color", "$value": "#FF80B5", "$description": "Hot Pink. Character fill and accent ground.", "status": "approved", "source": "brief; card ground measured ~#F67EAE" },
+      "electric-cyan":  { "$type": "color", "$value": "#00DDE8", "$description": "Electric Cyan. Character fill and accent ground.", "status": "approved", "source": "brief; card ground measured ~#00DEE6" }
+    },
+    "neutral": {
+      "text-dark-1":  { "$type": "color", "$value": "#F0EDE8", "$description": "Primary text on dark (site --text).", "status": "approved" },
+      "text-dark-2":  { "$type": "color", "$value": "#B1AEA6", "$description": "Secondary text on dark (site --text2). 8.5:1 on graphite.", "status": "approved" },
+      "text-dark-3":  { "$type": "color", "$value": "#8B8880", "$description": "Tertiary text on dark (site --text3). 5.3:1 on graphite.", "status": "approved" },
+      "text-light-2": { "$type": "color", "$value": "#5E5B55", "$description": "Secondary text on Off White. 6.1:1.", "status": "proposed" },
+      "text-light-3": { "$type": "color", "$value": "#6B6862", "$description": "Captions on Off White, ≥ 4.5:1 at 14 px+.", "status": "proposed" },
+      "line-dark":    { "$type": "color", "$value": "rgba(255,255,255,0.09)", "$description": "Hairline on dark (site --line).", "status": "approved" },
+      "line-light":   { "$type": "color", "$value": "rgba(17,17,17,0.12)", "$description": "Hairline on light.", "status": "proposed" },
+      "paper-2":      { "$type": "color", "$value": "#EBE7E1", "$description": "Second paper tone for panels on light.", "status": "proposed" }
+    },
+    "functional": {
+      "ef-blue-deep": { "$type": "color", "$value": "#2E5E8E", "$description": "EF Blue for text and links on light grounds (EF Blue fails contrast there: 1.4:1). 6.0:1 on Off White.", "status": "proposed" },
+      "focus":        { "$type": "color", "$value": "{color.core.ef-blue}", "$description": "Focus ring on dark." },
+      "focus-light":  { "$type": "color", "$value": "{color.functional.ef-blue-deep}", "$description": "Focus ring on light." }
+    },
+    "status": {
+      "$description": "EF status chips (site). Never decorative.",
+      "ont": { "$type": "color", "$value": "#B8D4F0" },
+      "theorem": { "$type": "color", "$value": "#CFE3C8" },
+      "hypothesis": { "$type": "color", "$value": "#E8D9B5" }
+    }
+  },
+  "ground": {
+    "$description": "Allowed card/cover grounds and the ink that goes on each. Any other pairing is invalid.",
+    "ink":   { "bg": "{color.core.graphite}",  "headline": "{color.core.off-white}", "rule": "{color.core.ef-blue}", "label": "{color.core.ef-blue}", "mark": "full", "modes": ["products","communication","editions","digital"] },
+    "deep":  { "bg": "{color.core.deep-black}", "headline": "{color.core.off-white}", "rule": "{color.core.ef-blue}", "label": "{color.core.ef-blue}", "mark": "full", "modes": ["digital","research","products"] },
+    "paper": { "bg": "{color.core.off-white}", "headline": "{color.core.graphite}", "rule": "{color.core.graphite}", "label": "{color.core.graphite}", "mark": "mono-graphite", "modes": ["research","editions","products","communication"] },
+    "lime":  { "bg": "{color.commercial.acid-lime}", "headline": "{color.core.graphite}", "rule": "{color.core.graphite}", "label": "{color.core.graphite}", "mark": "mono-graphite", "modes": ["products","communication"] },
+    "pink":  { "bg": "{color.commercial.hot-pink}", "headline": "{color.core.graphite}", "rule": "{color.core.graphite}", "label": "{color.core.graphite}", "mark": "mono-graphite", "modes": ["products","communication"] },
+    "cyan":  { "bg": "{color.commercial.electric-cyan}", "headline": "{color.core.graphite}", "rule": "{color.core.graphite}", "label": "{color.core.graphite}", "mark": "mono-graphite", "modes": ["products","communication"] }
+  },
+  "font": {
+    "family": {
+      "sans": { "$type": "fontFamily", "$value": ["DM Sans", "EF Cyrillic", "system-ui", "-apple-system", "Segoe UI", "sans-serif"], "$description": "One family. DM Sans has no Cyrillic; Cyrillic code points fall through to 'EF Cyrillic' (Onest, proposed) by unicode-range." },
+      "mono": { "$type": "fontFamily", "$value": ["DM Mono", "ui-monospace", "SF Mono", "Menlo", "monospace"], "$description": "Technical labels, identifiers, DOIs, figures in tables only." }
+    },
+    "weight": {
+      "thin": { "$type": "fontWeight", "$value": 200 },
+      "light": { "$type": "fontWeight", "$value": 300 },
+      "regular": { "$type": "fontWeight", "$value": 400 },
+      "medium": { "$type": "fontWeight", "$value": 500 },
+      "bold": { "$type": "fontWeight", "$value": 700 }
+    },
+    "size": {
+      "$description": "Fixed scale, ratio ≈1.25 from 16. px.",
+      "2xs": { "$type": "dimension", "$value": "11px" },
+      "xs":  { "$type": "dimension", "$value": "12px" },
+      "sm":  { "$type": "dimension", "$value": "14px" },
+      "md":  { "$type": "dimension", "$value": "17px" },
+      "lg":  { "$type": "dimension", "$value": "20px" },
+      "xl":  { "$type": "dimension", "$value": "24px" },
+      "2xl": { "$type": "dimension", "$value": "30px" },
+      "3xl": { "$type": "dimension", "$value": "38px" },
+      "4xl": { "$type": "dimension", "$value": "48px" },
+      "5xl": { "$type": "dimension", "$value": "60px" },
+      "6xl": { "$type": "dimension", "$value": "76px" },
+      "7xl": { "$type": "dimension", "$value": "96px" }
+    }
+  },
+  "type": {
+    "$description": "Typographic roles. letterSpacing in em. size may be fluid (clamp).",
+    "display-light": { "family": "sans", "weight": 200, "size": "clamp(44px,6.6vw,96px)", "lineHeight": 1.02, "letterSpacing": -0.035, "use": "Digital and Research display (site h1)." },
+    "heading-light": { "family": "sans", "weight": 200, "size": "clamp(30px,4vw,54px)", "lineHeight": 1.08, "letterSpacing": -0.03, "use": "Section headings (site h2)." },
+    "display-bold":  { "family": "sans", "weight": 700, "size": "card: 0.145 × card width", "lineHeight": 0.9, "letterSpacing": -0.03, "use": "Products and Communication headlines. Serious typography." },
+    "title":         { "family": "sans", "weight": 400, "size": "24px", "lineHeight": 1.25, "letterSpacing": -0.01 },
+    "lead":          { "family": "sans", "weight": 300, "size": "20px", "lineHeight": 1.55, "letterSpacing": 0 },
+    "body":          { "family": "sans", "weight": 300, "size": "17px", "lineHeight": 1.65, "letterSpacing": 0, "use": "Long reading on screen (site body)." },
+    "body-ui":       { "family": "sans", "weight": 400, "size": "15px", "lineHeight": 1.5, "letterSpacing": 0 },
+    "caption":       { "family": "sans", "weight": 400, "size": "13px", "lineHeight": 1.45, "letterSpacing": 0.005 },
+    "label":         { "family": "sans", "weight": 400, "size": "card: 0.052 × card width", "lineHeight": 1.2, "letterSpacing": -0.005, "use": "Latin concept label under the rule on cards." },
+    "eyebrow":       { "family": "mono", "weight": 400, "size": "12px", "lineHeight": 1.4, "letterSpacing": 0.14, "transform": "uppercase" },
+    "mono":          { "family": "mono", "weight": 400, "size": "14px", "lineHeight": 1.5, "letterSpacing": 0.02 },
+    "book-body":     { "family": "sans", "weight": 300, "size": "10.5pt", "lineHeight": 1.5, "letterSpacing": 0.005, "use": "Book interior text (EF Editions)." },
+    "paper-body":    { "family": "sans", "weight": 400, "size": "10pt", "lineHeight": 1.45, "letterSpacing": 0, "use": "Research PDFs. Math set in LaTeX/KaTeX default math font." }
+  },
+  "space": {
+    "$description": "4-px base. Use only these steps.",
+    "1": { "$type": "dimension", "$value": "4px" },
+    "2": { "$type": "dimension", "$value": "8px" },
+    "3": { "$type": "dimension", "$value": "12px" },
+    "4": { "$type": "dimension", "$value": "16px" },
+    "5": { "$type": "dimension", "$value": "24px" },
+    "6": { "$type": "dimension", "$value": "32px" },
+    "7": { "$type": "dimension", "$value": "48px" },
+    "8": { "$type": "dimension", "$value": "64px" },
+    "9": { "$type": "dimension", "$value": "96px" },
+    "10": { "$type": "dimension", "$value": "128px" },
+    "page-pad": { "$type": "dimension", "$value": "clamp(20px,5vw,72px)" },
+    "max-width": { "$type": "dimension", "$value": "1160px" }
+  },
+  "radius": {
+    "none": { "$type": "dimension", "$value": "0px", "$description": "Cards, covers, images." },
+    "control": { "$type": "dimension", "$value": "2px", "$description": "Buttons, chips, inputs (site)." },
+    "icon": { "$type": "dimension", "$value": "22%", "$description": "App/avatar tile only." }
+  },
+  "motion": {
+    "duration": { "$type": "duration", "$value": "200ms" },
+    "easing": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] },
+    "rule": { "$type": "string", "$value": "Calm, rare, functional. Respect prefers-reduced-motion. No looping decoration." }
+  },
+  "grid": {
+    "card": {
+      "$description": "Card grammar, as fractions of card width (w) or height (h). Measured from approved collection S01.",
+      "margin": 0.09,
+      "headlineTop": 0.095,
+      "headlineSize": 0.145,
+      "headlineMin": 0.085,
+      "headlineMaxLines": 3,
+      "ruleWidth": 0.085,
+      "ruleHeight": 0.012,
+      "ruleGap": 0.05,
+      "labelSize": 0.052,
+      "labelGap": 0.04,
+      "characterZone": "lower 55% of h; right-aligned with margin, or bleeding off the bottom edge"
+    },
+    "page": { "columns": 12, "gutter": "24px", "margin": "clamp(20px,5vw,72px)", "max": "1160px" },
+    "book": { "trim": "140×216 mm (Editions); 170×240 mm (Research)", "margins": "inner 20 mm, outer 16 mm, top 18 mm, bottom 24 mm", "columns": 1 }
+  },
+  "logo": {
+    "clearspace": { "$type": "string", "$value": "0.5 × mark height on every side" },
+    "min-height-screen": { "$type": "dimension", "$value": "16px" },
+    "min-height-print": { "$type": "dimension", "$value": "6mm" },
+    "ratio": { "$type": "number", "$value": 1.0725, "$description": "width/height of viewBox 976×910" }
+  }
+}
