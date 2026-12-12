@@ -32,7 +32,7 @@ export function scoreItem(item, q) {
 export function eligible(item, q) {
   if (q.ground && !item.compatible_grounds.includes(q.ground)) return 'ground';
   if (q.mode === 'research') return 'research mode has no characters';
-  if (q.production && item.approval.file !== 'approved') return 'file not approved for production';
+  if (q.production && item.approval.file !== 'approved' && item.masters?.digital?.status !== 'approved') return 'file not approved for production';
   if (item.approval.subject !== 'approved') return 'subject not approved';
   if ((q.exclude || []).includes(item.id)) return 'excluded';
   return null;

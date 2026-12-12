@@ -38,7 +38,8 @@ test('catalog integrity', async () => {
 test('every concept label exists in the canonical glossary', () => {
   const g = JSON.parse(fs.readFileSync(new URL('../data/glossary-latin.json', import.meta.url)));
   for (const it of cat.items) if (it.concept) assert.ok(g.includes(it.concept.latin), it.concept.latin);
-  // RC3: the one card without a canonical concept (11, "What else?") carries no Latin label at all
+  // Cards without a canonical concept (11 "What else?" and the reaction subjects of library rc2) carry no Latin label at all
   const noConcept = cat.items.filter(i => !i.concept);
-  assert.deepEqual(noConcept.map(i => [i.id, i.reference_card.label]), [['EF-CHR-S01-11', '']]);
+  for (const i of noConcept) assert.equal(i.reference_card.label, '', i.id);
+  assert.deepEqual(noConcept.map(i => i.id.slice(-2)), ['11', '16', '17', '18', '19', '20', '22', '23', '24']);
 });

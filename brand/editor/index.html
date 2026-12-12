@@ -123,7 +123,7 @@ async function draw() {
   s.character = pick;
   $('#chars').innerHTML = `<button type="button" data-c="" aria-pressed="${!pick}"><span class="none">none</span></button>` + CATALOG.items.map(it => {
     const ok = it.compatible_grounds.includes(ground) && s.mode !== 'research';
-    return `<button type="button" data-c="${it.id}" aria-pressed="${pick === it.id}" ${ok ? '' : 'disabled'} title="${it.id} · ${it.action}${ok ? '' : ' · not for this ground'}"><img src="../characters/${it.file}" alt=""></button>`;
+    return `<button type="button" data-c="${it.id}" aria-pressed="${pick === it.id}" ${ok ? '' : 'disabled'} title="${it.id} · ${it.action}${ok ? '' : ' · not for this ground'}"><img src="../characters/${(it.masters?.digital?.file) || it.file}" alt=""></button>`;
   }).join('');
   $('#why').textContent = sel ? (sel.pick ? `Auto: ${sel.pick.id} (score ${sel.ranked[0].score}: ${sel.ranked[0].why.join(', ')})` : `Auto: no approved character fits this meaning on this ground — request below.`) : '';
   $('#reqbox').hidden = !(sel && !sel.pick); if (sel && !sel.pick) $('#req').textContent = JSON.stringify(sel.request, null, 2);

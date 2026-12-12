@@ -1,0 +1,38 @@
+{#- Explore EF route cards (RC3). Used on the home page and, minus the current route, at the end of every inner page.
+    Expects: lang, skip ('' | 'research' | 'tools'). -#}
+{%- set h = ef.s.home[lang] -%}{%- set cn = ef.homeQA.results.counts -%}
+{%- set edh = '#editions' if key == 'home' else (('home' | url(lang)) + '#editions') -%}
+  <div class="route-grid{% if skip %} n2{% endif %}">
+    {%- if skip != 'research' %}
+    <article class="route r-research">
+      <p class="who">{{ h.r1_who }}</p>
+      <h3><a href="{{ 'research' | url(lang) }}">{{ h.r1_t }}</a></h3>
+      <p class="rp">{{ h.r1_p }}</p>
+      <div class="counts" aria-label="{{ h.counts_label }}">
+        <div><b>{{ cn['T'] }}</b>{{ 'T' | chip(lang) | safe }}<span>conditional theorems</span></div>
+        <div><b>{{ cn['CE✓'] }}</b>{{ 'CE✓' | chip(lang) | safe }}<span>computational experiments</span></div>
+        <div><b>{{ cn['HYP'] }}</b>{{ 'HYP' | chip(lang) | safe }}<span>hypotheses</span></div>
+        <div><b>{{ cn['OQ'] }}</b>{{ 'OQ' | chip(lang) | safe }}<span>open questions</span></div>
+      </div>
+      <p class="cl">{{ h.counts_label }} · DOI {{ ef.doi }}</p>
+      <ul class="rl"><li><a href="/publications/foundations-v3/">{{ h.r1_l1 }} →</a></li><li><a href="{{ 'foundations' | url(lang) }}#statuses">{{ h.r1_l2 }} →</a></li><li><a href="{{ 'publications' | url(lang) }}">{{ h.r1_l3 }} →</a></li></ul>
+    </article>
+    {%- endif %}
+    <article class="route r-editions">
+      <p class="who">{{ h.r2_who }}</p>
+      <h3><a href="{{ edh }}">{{ h.r2_t }}</a></h3>
+      <p class="rp">{{ h.r2_p }}</p>
+      <a class="fan" href="{{ edh }}" aria-label="{{ h.r2_l1 }}">{% for n in [1,2,3] %}<img src="/assets/editions/ed-0{{ n }}-400.webp" width="400" height="640" alt="" loading="lazy">{% endfor %}</a>
+      <ul class="rl"><li><a href="{{ edh }}">{{ h.r2_l1 }} →</a></li></ul>
+    </article>
+    {%- if skip != 'tools' %}
+    <article class="route r-tools">
+      <p class="who">{{ h.r3_who }}</p>
+      <h3><a href="{{ 'tools' | url(lang) }}">{{ h.r3_t }}</a></h3>
+      <p class="rp">{{ h.r3_p }}</p>
+      <div class="vm" aria-hidden="true"><span>Actions</span><span>Costs</span><span>Evidence</span><b>Via minima</b></div>
+      <p class="cl">{{ h.r3_status }}</p>
+      <ul class="rl"><li><a href="{{ 'tools' | url(lang) }}">{{ h.r3_l1 }} →</a></li></ul>
+    </article>
+    {%- endif %}
+  </div>

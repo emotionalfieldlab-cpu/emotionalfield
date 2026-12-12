@@ -1,5 +1,9 @@
 <section class="ph"><div class="wrap">
 <p class="eyebrow">{{ eyebrow or 'EF Foundations v3.0' }}</p>
 <h1>{{ ef.s.pages[key][lang].h1 | safe }}</h1>
+<span class="ef-rule" aria-hidden="true"></span>
 <p class="lead">{{ ef.s.pages[key][lang].lead | safe }}</p>
+{%- if key == 'foundations' %}
+<div class="acts"><a class="btn" href="/publications/foundations-v3/">{{ ef.s.home[lang].r1_l1 }}</a><a class="more" href="{{ ef.pdf.en }}" hreflang="en">PDF ↗</a><span class="uid">DOI {{ ef.doi }}</span></div>
+{%- endif %}
 </div></section>

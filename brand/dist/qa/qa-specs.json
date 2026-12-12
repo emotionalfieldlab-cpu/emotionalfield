@@ -540,6 +540,546 @@
   "group": "thumb"
  },
  {
+  "name": "sq_13_en_ink",
+  "headline": "Wrong direction.",
+  "label": "Resistentia",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-13",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_13_en_paper",
+  "headline": "Wrong direction.",
+  "label": "Resistentia",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-13",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_13_en_violet",
+  "headline": "Wrong direction.",
+  "label": "Resistentia",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-13",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_13_ru_ink",
+  "headline": "Не туда.",
+  "label": "Resistentia",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-13",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_13_ru_paper",
+  "headline": "Не туда.",
+  "label": "Resistentia",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-13",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_14_en_cyan",
+  "headline": "Make it connect.",
+  "label": "Integratio",
+  "ground": "cyan",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-14",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_14_en_ink",
+  "headline": "Make it connect.",
+  "label": "Integratio",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-14",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_14_en_orange",
+  "headline": "Make it connect.",
+  "label": "Integratio",
+  "ground": "orange",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-14",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_14_ru_cyan",
+  "headline": "Соедини.",
+  "label": "Integratio",
+  "ground": "cyan",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-14",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_14_ru_ink",
+  "headline": "Соедини.",
+  "label": "Integratio",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-14",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_15_en_paper",
+  "headline": "Send a signal.",
+  "label": "Propagatio",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-15",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_15_en_lime",
+  "headline": "Send a signal.",
+  "label": "Propagatio",
+  "ground": "lime",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-15",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_15_en_violet",
+  "headline": "Send a signal.",
+  "label": "Propagatio",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-15",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_15_ru_paper",
+  "headline": "Подай сигнал.",
+  "label": "Propagatio",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-15",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_15_ru_lime",
+  "headline": "Подай сигнал.",
+  "label": "Propagatio",
+  "ground": "lime",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-15",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_16_en_cyan",
+  "headline": "Give a hand.",
+  "label": "",
+  "ground": "cyan",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-16",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_16_en_ink",
+  "headline": "Give a hand.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-16",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_16_en_orange",
+  "headline": "Give a hand.",
+  "label": "",
+  "ground": "orange",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-16",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_16_ru_cyan",
+  "headline": "Протяни руку.",
+  "label": "",
+  "ground": "cyan",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-16",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_16_ru_ink",
+  "headline": "Протяни руку.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-16",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_17_en_pink",
+  "headline": "Wait. What?",
+  "label": "",
+  "ground": "pink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-17",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_17_en_ink",
+  "headline": "Wait. What?",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-17",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_17_en_violet",
+  "headline": "Wait. What?",
+  "label": "",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-17",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_17_ru_pink",
+  "headline": "Стоп. Что?",
+  "label": "",
+  "ground": "pink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-17",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_17_ru_ink",
+  "headline": "Стоп. Что?",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-17",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_18_en_paper",
+  "headline": "Not amused.",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-18",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_18_en_ink",
+  "headline": "Not amused.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-18",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_18_en_orange",
+  "headline": "Not amused.",
+  "label": "",
+  "ground": "orange",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-18",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_18_ru_paper",
+  "headline": "Не смешно.",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-18",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_18_ru_ink",
+  "headline": "Не смешно.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-18",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_19_en_ink",
+  "headline": "Really?",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-19",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_19_en_paper",
+  "headline": "Really?",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-19",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_19_en_violet",
+  "headline": "Really?",
+  "label": "",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-19",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_19_ru_ink",
+  "headline": "Серьёзно?",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-19",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_19_ru_paper",
+  "headline": "Серьёзно?",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-19",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_20_en_lime",
+  "headline": "Yes!",
+  "label": "",
+  "ground": "lime",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-20",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_20_en_paper",
+  "headline": "Yes!",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-20",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_20_en_violet",
+  "headline": "Yes!",
+  "label": "",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-20",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_20_ru_lime",
+  "headline": "Да!",
+  "label": "",
+  "ground": "lime",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-20",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_20_ru_paper",
+  "headline": "Да!",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-20",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_21_en_paper",
+  "headline": "Look closer.",
+  "label": "Perceptio",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-21",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_21_en_ink",
+  "headline": "Look closer.",
+  "label": "Perceptio",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-21",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_21_en_violet",
+  "headline": "Look closer.",
+  "label": "Perceptio",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-21",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_21_ru_paper",
+  "headline": "Присмотрись.",
+  "label": "Perceptio",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-21",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_21_ru_ink",
+  "headline": "Присмотрись.",
+  "label": "Perceptio",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-21",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_22_en_ink",
+  "headline": "No.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-22",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_22_en_paper",
+  "headline": "No.",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-22",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_22_en_orange",
+  "headline": "No.",
+  "label": "",
+  "ground": "orange",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-22",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_22_ru_ink",
+  "headline": "Нет.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-22",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_22_ru_paper",
+  "headline": "Нет.",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-22",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_23_en_pink",
+  "headline": "Recharge.",
+  "label": "",
+  "ground": "pink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-23",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_23_en_paper",
+  "headline": "Recharge.",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-23",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_23_en_violet",
+  "headline": "Recharge.",
+  "label": "",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-23",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_23_ru_pink",
+  "headline": "Перезарядись.",
+  "label": "",
+  "ground": "pink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-23",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_23_ru_paper",
+  "headline": "Перезарядись.",
+  "label": "",
+  "ground": "paper",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-23",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_24_en_cyan",
+  "headline": "Sounds good.",
+  "label": "",
+  "ground": "cyan",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-24",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_24_en_ink",
+  "headline": "Sounds good.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-24",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_24_en_violet",
+  "headline": "Sounds good.",
+  "label": "",
+  "ground": "violet",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-24",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_24_ru_cyan",
+  "headline": "Звучит хорошо.",
+  "label": "",
+  "ground": "cyan",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-24",
+  "group": "thumb"
+ },
+ {
+  "name": "sq_24_ru_ink",
+  "headline": "Звучит хорошо.",
+  "label": "",
+  "ground": "ink",
+  "format": "gumroad-thumb",
+  "character": "EF-CHR-S01-24",
+  "group": "thumb"
+ },
+ {
   "name": "len_square_short",
   "headline": "Too much.",
   "label": "Via minima",

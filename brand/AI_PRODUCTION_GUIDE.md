@@ -78,3 +78,10 @@ The design is closed. Apply it; do not redesign.
 5. **Spines.** Width comes from the printer's specification; `pages × 0.0572 mm` is for mock-ups only. The 4.2 mm spine mark is a documented exception to the 6 mm print minimum and needs a printed proof.
 6. **Figures.** Scientific Figures use the validated EF data palette (`#6F4FE6 #E8590C #00939F #6B8F00 #D6337A #1F6FD1` on paper). Time on the oscillator is in periods of the undamped system (t / T₀).
 7. **Checks before delivery.** `node --test tests/*.test.mjs` · `node cli/qa.mjs` · `node tests/editor-gate.browser.mjs` · `node graphics/tests/verify.mjs` · site: `npm run build && npm run check`.
+
+## Production originals (2.0.1)
+1. ChatGPT delivers originals per character, in any order (first: EF-CHR-S01-01 Lime Cat): model sheet, vector SVG, digital PNG ≥ 2048 px with alpha, animation components.
+2. Claude registers each file: `python3 cli/char_master.py <ID> <slot> <file> --status review` (or `--url` for a Drive link).
+3. The author approves: `--status approved --by "Elena Pavlova"` (digital also `--formats`). An approved vector also approves print.
+4. Run the tests. Nothing else changes: every card, book page and generator refers to the ID and draws `masters.digital`.
+Never upscale a prototype to fill a slot; the CLI refuses approval of a prototype or of a file under 2048 px.

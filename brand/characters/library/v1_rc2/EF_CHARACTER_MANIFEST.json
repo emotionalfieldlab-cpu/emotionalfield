@@ -1,0 +1,461 @@
+{
+  "version": "1.0-rc2",
+  "task": "T08",
+  "status": "production candidate",
+  "assets": [
+    {
+      "id": "C01",
+      "asset": "characters/C01_find_a_way.png",
+      "headline": "Find a way.",
+      "concept": "Via minima",
+      "tags": [
+        "alternative route",
+        "obstacle",
+        "workaround"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 311,
+      "height": 315,
+      "sha256": "d6f89d24c80b8a35fe6609c2616d3963e9a475f98393820b152a4ff532361c48",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C02",
+      "asset": "characters/C02_notice_more.png",
+      "headline": "Notice more.",
+      "concept": "Perceptio",
+      "tags": [
+        "observe",
+        "discover",
+        "notice"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 348,
+      "height": 207,
+      "sha256": "fb8ea9dd5fe4b97e00ddff0a1b0b631a2a74e75aa32645586396fb43141e7db0",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C03",
+      "asset": "characters/C03_too_much.png",
+      "headline": "Too much.",
+      "concept": "Density",
+      "tags": [
+        "overload",
+        "pressure",
+        "burden"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 369,
+      "height": 227,
+      "sha256": "dfec99b718bae29c9b3de0b9bcda1d831f1b6e29a115c86ae6be5a1bd535b92d",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C04",
+      "asset": "characters/C04_change_the_game.png",
+      "headline": "Change the game.",
+      "concept": "Generatio",
+      "tags": [
+        "reshape environment",
+        "create possibility"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 349,
+      "height": 238,
+      "sha256": "2caa381e70b77a14b5f8581744f6a1a640cd121c1f77bd67c572eaf9a28ae5c0",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C05",
+      "asset": "characters/C05_let_it_through.png",
+      "headline": "Let it through.",
+      "concept": "Permeabilitas",
+      "tags": [
+        "passage",
+        "access",
+        "barrier"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 288,
+      "height": 271,
+      "sha256": "7c1904accfe920d51438395d06a9d7407b43f5032eac56413a4dc14fd7fe7335",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C06",
+      "asset": "characters/C06_find_your_fit.png",
+      "headline": "Find your fit.",
+      "concept": "Concordantia",
+      "tags": [
+        "fit",
+        "compatibility",
+        "adaptation"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 334,
+      "height": 274,
+      "sha256": "8401110749ede82be6b3d093fc714b36c3943c1bcb758194c49b4cbc442e9191",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C07",
+      "asset": "characters/C07_better_together.png",
+      "headline": "Better together.",
+      "concept": "Interactio",
+      "tags": [
+        "connection",
+        "together",
+        "relationship"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 346,
+      "height": 254,
+      "sha256": "c575a66c6ba3bff22dbbbad99ae95f37e60a3671e2744b036c33aff9568f5ae9",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C08",
+      "asset": "characters/C08_keep_moving.png",
+      "headline": "Keep moving.",
+      "concept": "Speed",
+      "tags": [
+        "motion",
+        "speed",
+        "progress"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 333,
+      "height": 218,
+      "sha256": "016482058007e0c35b764582e302d6ecab067b1de6f40ac18b8a3c6f676edddb",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C09",
+      "asset": "characters/C09_find_your_balance.png",
+      "headline": "Find your balance.",
+      "concept": null,
+      "tags": [
+        "balance",
+        "instability",
+        "adjustment"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 273,
+      "height": 291,
+      "sha256": "e919577d1d21ab8cbdbac182843463c5927ae3b7733c31ae4889e69ef3221b0b",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C10",
+      "asset": "characters/C10_become_different.png",
+      "headline": "Become different.",
+      "concept": null,
+      "tags": [
+        "transformation",
+        "change"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 343,
+      "height": 260,
+      "sha256": "de1053ae5832db0313c21dd87aba7943b9302279ec2cc33a6e72892b8e862b51",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C11",
+      "asset": "characters/C11_what_else.png",
+      "headline": "What else?",
+      "concept": null,
+      "tags": [
+        "alternatives",
+        "choice",
+        "uncertainty"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 311,
+      "height": 270,
+      "sha256": "8c455eee2aec5f77459508129549c1e949ac09583f2d0259bf46933c571d4e24",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C12",
+      "asset": "characters/C12_stay_intact.png",
+      "headline": "Stay intact.",
+      "concept": "Stabilitas",
+      "tags": [
+        "calm",
+        "preservation",
+        "stability"
+      ],
+      "status": "candidate_asset",
+      "source": "author-approved visual direction; generated sheet 01",
+      "note": "Illustrative communication, not scientific definition.",
+      "width": 306,
+      "height": 235,
+      "sha256": "b713b37bbd7d3f7054ce579c699ff424dc763e24084b205a28964b63bf0b4100",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C13",
+      "asset": "characters/C13_resistance.png",
+      "headline": "Wrong direction.",
+      "concept": "Resistentia",
+      "tags": [
+        "obstacle",
+        "resistance",
+        "blocked effort"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "e6d2dae66963ebb6d12975b500371eaac4ff02b3e3a2e9bfe6579382f24ba4f9",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C14",
+      "asset": "characters/C14_connect.png",
+      "headline": "Make it connect.",
+      "concept": "Integratio",
+      "tags": [
+        "connection",
+        "integration",
+        "joining"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "cb5c45379fdb6c3379f818b1a9bae61b4a63e7a48382854d586a7775362a977e",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C15",
+      "asset": "characters/C15_signal.png",
+      "headline": "Send a signal.",
+      "concept": "Propagatio",
+      "tags": [
+        "signal",
+        "transmission",
+        "communication"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "44166dc565522c9738f65c44c46f7a8b4539becd9b6cd6e1221b67adc8b4a6c5",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C16",
+      "asset": "characters/C16_help.png",
+      "headline": "Give a hand.",
+      "concept": null,
+      "tags": [
+        "support",
+        "help",
+        "cooperation"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "1b72ef5e658c9ad90d0fb4d9eeb9a1051020e88f945f899727ade876e72abec9",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C17",
+      "asset": "characters/C17_surprise.png",
+      "headline": "Wait. What?",
+      "concept": null,
+      "tags": [
+        "surprise",
+        "unexpected",
+        "discovery"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "b197e9ef88c3b7cb001d62fcc8b2bcac5fe579dd9a647b44272d3f8a86d13055",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C18",
+      "asset": "characters/C18_anger.png",
+      "headline": "Not amused.",
+      "concept": null,
+      "tags": [
+        "anger",
+        "frustration",
+        "conflict"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "fe5a7a5bd66cc7a392fe3223d0b20e41a8735347b704061e38c63bfee18d7ed9",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C19",
+      "asset": "characters/C19_skepticism.png",
+      "headline": "Really?",
+      "concept": null,
+      "tags": [
+        "skepticism",
+        "doubt",
+        "evaluation"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "015fcd915a678ca38a86c7ba3fc575e22b5062e5fdf8fa05619301ecc35e5486",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C20",
+      "asset": "characters/C20_joy.png",
+      "headline": "Yes!",
+      "concept": null,
+      "tags": [
+        "joy",
+        "success",
+        "celebration"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "fd3c85bec3f2f34b40421543a5acdfcadd01fb835431664ab3ef3bcfb30aecff",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C21",
+      "asset": "characters/C21_curiosity.png",
+      "headline": "Look closer.",
+      "concept": "Perceptio",
+      "tags": [
+        "curiosity",
+        "investigation",
+        "attention"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "8be697ee59ff845105c5c45132b1efa964ceb933c7593879054eab508e6ae938",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C22",
+      "asset": "characters/C22_refusal.png",
+      "headline": "No.",
+      "concept": null,
+      "tags": [
+        "refusal",
+        "boundary",
+        "rejection"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "6b97207407c6dec01a3f38a5e7daeaf9a1b90d2ac9df38535c5a02b3bc1c9f5d",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C23",
+      "asset": "characters/C23_rest.png",
+      "headline": "Recharge.",
+      "concept": null,
+      "tags": [
+        "rest",
+        "recovery",
+        "sleep"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "77ef6cdf8f1b6b2a02b86bdb09c04549a712f2a07b191e1ed2d37332f169853b",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    },
+    {
+      "id": "C24",
+      "asset": "characters/C24_approval.png",
+      "headline": "Sounds good.",
+      "concept": null,
+      "tags": [
+        "approval",
+        "agreement",
+        "acceptance"
+      ],
+      "status": "candidate_asset",
+      "source": "generated sheet 02; author accepted series",
+      "note": "Communication metaphor, not a scientific definition.",
+      "width": 512,
+      "height": 512,
+      "sha256": "5c36a2f6187038bc17a0793897fd1b9b9d678a2f59ed49c06c0f105d21c9f4e8",
+      "revision": "1.0",
+      "approval_scope": "series visual direction; individual production asset not separately approved"
+    }
+  ]
+}

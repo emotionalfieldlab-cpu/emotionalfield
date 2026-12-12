@@ -18,7 +18,7 @@ eleventyComputed:
 {%- for g in ef.pubs.groups %}
 {%- set rows %}
 {%- if g.id == 'canon' %}{% set it = g.items[0] %}
-<div class="pub main"><a class="t" href="/publications/foundations-v3/">{{ it.title }}</a>
+<div class="pub main card"><a class="t" href="/publications/foundations-v3/">{{ it.title }}</a>
 <span class="d">v3.0 · 2026-12-12 · DOI {{ it.doi }}</span>
 <span class="d">{{ ui.concept_doi }}: <a href="https://doi.org/{{ it.concept_doi }}">{{ it.concept_doi }}</a></span>
 <span class="eds"><a href="/publications/foundations-v3/#abstract">{{ ui.abstract }} →</a><a href="https://doi.org/{{ it.doi }}">DOI ↗</a><a href="{{ ef.pdf.en }}">{{ ui.pdf_en }} ↗</a><a href="{{ ef.pdf.ru }}">{{ ui.pdf_ru }} ↗</a></span></div>

@@ -28,8 +28,8 @@ for (const [i, s0] of specs.entries()) {
   if (s.auto && !s.character && s.mode !== 'research') { const sel = selectCharacter(catalog, { text: (s.headline || '').replace(/\|/g, ' '), concept: s.label, ground: s.ground, production: !!s.production }); s.character = sel.pick?.id; if (!sel.pick) { const rp = path.join(outDir, `${s.name || i}.asset-request.json`); fs.writeFileSync(rp, JSON.stringify(sel.request, null, 2)); } }
   const name = (draft ? 'DRAFT_' : '') + (s.name || `${String(i + 1).padStart(2, '0')}_${s.format}_${s.ground}`);
   const res = await page.evaluate(async (spec) => { const r = await window.E.prepareExport(spec, { production: spec.production }); return { svg: r.svg, issues: r.issues, W: r.layout.W, H: r.layout.H, lines: r.layout.head.lines, size: r.layout.head.size, spec: r.spec }; }, s);
-  if (s.character) { const it = catalog.items.find(x => x.id === s.character); const fp = it && path.join(root, 'characters', it.file);
-    if (it && (!fs.existsSync(fp) || crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') !== it.sha256)) res.issues.push({ level: 'error', code: 'asset-integrity', msg: `${it.id}: file missing or SHA-256 differs from the catalog.` }); }
+  if (s.character) { const it = catalog.items.find(x => x.id === s.character); const act = it && (it.masters?.digital?.file ? it.masters.digital : it); const fp = act && path.join(root, 'characters', act.file);
+    if (it && (!fs.existsSync(fp) || crypto.createHash('sha256').update(fs.readFileSync(fp)).digest('hex') !== act.sha256)) res.issues.push({ level: 'error', code: 'asset-integrity', msg: `${it.id}: file missing or SHA-256 differs from the catalog.` }); }
   const errs = res.issues.filter(x => x.level === 'error'); errors += errs.length;
   report.push({ name, production: !draft, exported: !(errs.length && strict), character: s.character || null, W: res.W, H: res.H, headline_lines: res.lines, headline_px: Math.round(res.size), issues: res.issues });
   if (errs.length && strict) continue;

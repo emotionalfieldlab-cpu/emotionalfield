@@ -58,14 +58,15 @@ Source: independent audit of RC3 (ChatGPT) and its Final Production Lock, forwar
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
-| A1 | Visual identity RC3 (Bold Editorial, mark, palette, DM Sans) | Approved by the audit; author's verdict: identity can be approved | book |
+| A1 | Visual standard EF Brand System 2.0 FINAL (art direction, type, palette, book series, scientific graphics, site design) | **Approved by the author 12.12.2026. Not to be revised.** | book |
 | A2 | Onest for Cyrillic | Accepted per Final Production Lock, keep display check | fonts/fonts.css |
 | A3 | Functional colours EF Blue Deep and greys | Accepted | tokens |
 | A4 | Two-tone light mark | Closed: monochrome on light grounds | logo/ |
 | A5 | Alternativa | Resolved | catalogue, gate |
 | A6 | Character fills and resolution | Split into digital and print masters | catalog.json `masters` |
-| A8 | Website RC3 design | Accepted; production build ready; **publication needs a separate author decision** | EF_Site_production_build.zip |
+| A8 | Website RC3 design | Approved; all tabs brought to the home grammar (desktop and mobile); **published by author decision 12.12.2026** | emotionalfield.org |
 | A10 | Book covers and spines | Approved; spine width from printer spec; 4.2 mm mark exception | editions/spines.html |
 | A12 | Graphic Language RC3b | Approved art standard; Scientific Figures restyled inside it | graphics/ |
-| A13 | Character Library v1 rc2 (24) | **BLOCKED**: archive not readable from the production workspace | catalog.json `library_v1_rc2` |
-| A15 | Print masters for characters | Open: vector or print-size files from ChatGPT | — |
+| A13 | Character Library v1 rc2 (24) | Integrated 12.12.2026: Cnn ↔ EF-CHR-S01-nn, meaning kept, archive kept byte-for-byte | catalog.json `library`, characters/library/v1_rc2 |
+| A15 | Production originals for characters (model sheet, vector, digital, animation) | Open: ChatGPT, one by one, starting with EF-CHR-S01-01 Lime Cat; each registered with `cli/char_master.py` | catalog.json `masters`, `readiness` |
+| A16 | Concept of S01-09 and S01-10 | Open: manifest rc2 has no concept, catalogue keeps Aequilibrium / Transformatio (approved in 2.0 FINAL); author or ChatGPT to confirm | catalog.json `library.discrepancy` |

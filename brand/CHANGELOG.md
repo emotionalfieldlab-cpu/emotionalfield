@@ -35,3 +35,11 @@ First release candidate of EF Brand System 2.0, for the author's strategic appro
 - Website: full production build, 87 pages in one system; links, canonical, sitemap, robots checked; no `noindex` in production; 0 overflow and 0 JS errors at 1440 and 390 px.
 - Brand book: `dist/EF_Brand_Book_2.0_FINAL.pdf`.
 - Character Library v1 rc2 (24): still BLOCKED, archive not readable from the production workspace.
+
+## 2.0.1 · 12.12.2026 · Character library and site publication
+- Author approved the 2.0 FINAL visual standard; no further redesign.
+- EF Character Library v1.0-rc2 integrated: 24 characters, library ID Cnn ↔ EF-CHR-S01-nn, headlines, concepts and tags from the manifest kept; archive stored byte-for-byte (`characters/library/v1_rc2/`, SHA-256 verified); C13–C24 working files are lossless crops of the 512 px canvas (no resampling, no upscaling). Reproducible: `characters/library/integrate_v1_rc2.py`.
+- Five production slots per character (model_sheet, vector, digital, print, animation) with link, file, revision and status, plus `readiness`. S01-01 Lime Cat: model sheet, vector and animation in progress at ChatGPT.
+- Staged replacement: the engine draws `masters.digital` (`activeAsset()`); `cli/char_master.py` registers an original (checks: PNG with alpha, never smaller, ≥ 2048 px and `--by` to approve, SVG without raster or text; approved vector approves print). Book, templates, editor and generators need no change. Tests `tests/characters.test.mjs`.
+- Brand book §12: 24 characters with readiness; compatibility table for 24.
+- Website: every tab follows the home grammar (rule under the headline, Explore EF route cards at the end of each page, Tools and the canon record as colour cards). 87 pages checked at 1440 and 390 px. Published by author decision.

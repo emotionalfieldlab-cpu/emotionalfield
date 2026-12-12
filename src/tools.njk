@@ -11,5 +11,6 @@ eleventyComputed:
 {%- set t = ef.s.tools_page[lang] -%}
 {% include "header.njk" %}
 <section class="doc"><div class="wrap"><div class="prose">
-<div class="tool"><h2>{{ t.name }}</h2><p class="eyebrow">{{ t.kind }}</p><p>{{ t.text }}</p><p class="src">{{ t.basis | safe }}</p></div>
+<article class="route r-tools tool-card"><p class="who">{{ t.kind }}</p><h2>{{ t.name }}</h2><p class="rp">{{ t.text }}</p><div class="vm" aria-hidden="true"><span>Actions</span><span>Costs</span><span>Evidence</span></div></article>
+<p class="src">{{ t.basis | safe }}</p>
 </div></div></section>

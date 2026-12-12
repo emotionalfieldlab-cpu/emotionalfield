@@ -13,7 +13,7 @@ T21 · 12.12.2026 · input: RC3 audit (ChatGPT) and the Final Production Lock
 | 7 | 6 mm vs 4.2 mm mark | Spine exception; stroke measured 0.36–0.42 mm; one ink unless registration holds; printed proof | book pp.9, 31–32 |
 | 8 | Site archive: 6 pages, links to live site | Full production build, 87 pages; links, canonical, sitemap, robots; no noindex | `npm run check` OK; audit 0 issues at 1440 / 390 |
 | 9 | Digital vs print standards for characters | `masters.digital` / `masters.print` in catalogue, schema and gate | catalog.json, book p.27 |
-| 10 | 24 characters | BLOCKED: archive not readable here | — |
+| 10 | 24 characters | Integrated 12.12 (2.0.1): IDs and meaning kept, five production slots, staged replacement via cli/char_master.py | tests/characters.test.mjs 8/8 |
 
 ## Test results
 

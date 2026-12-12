@@ -1,0 +1,4067 @@
+[
+  {
+    "name": "DRAFT_sq_01_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 663 px from a 315 px source (×2.10). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_01_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 663 px from a 315 px source (×2.10). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_01_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 663 px from a 315 px source (×2.10). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_01_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Найди",
+      "путь."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 663 px from a 315 px source (×2.10). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_01_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Найди",
+      "путь."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 663 px from a 315 px source (×2.10). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_02_en_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-02",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Notice",
+      "more."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-02: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-02: drawn at 936 px from a 348 px source (×2.69). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_02_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-02",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Notice",
+      "more."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-02: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-02: drawn at 936 px from a 348 px source (×2.69). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_02_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-02",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Notice",
+      "more."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-02: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-02: drawn at 936 px from a 348 px source (×2.69). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_02_ru_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-02",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Замечай",
+      "больше."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-02: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-02: drawn at 936 px from a 348 px source (×2.69). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_02_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-02",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Замечай",
+      "больше."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-02: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-02: drawn at 936 px from a 348 px source (×2.69). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_03_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 844 px from a 369 px source (×2.29). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_03_en_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 844 px from a 369 px source (×2.29). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_03_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 844 px from a 369 px source (×2.29). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_03_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Слишком",
+      "много."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 844 px from a 369 px source (×2.29). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_03_ru_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Слишком",
+      "много."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 844 px from a 369 px source (×2.29). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_04_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-04",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Change",
+      "the game."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-04: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-04: drawn at 761 px from a 349 px source (×2.18). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_04_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-04",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Change",
+      "the game."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-04: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-04: drawn at 761 px from a 349 px source (×2.18). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_04_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-04",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Change",
+      "the game."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-04: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-04: drawn at 761 px from a 349 px source (×2.18). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_04_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-04",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Измени",
+      "правила."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-04: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-04: drawn at 761 px from a 349 px source (×2.18). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_04_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-04",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Измени",
+      "правила."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-04: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-04: drawn at 761 px from a 349 px source (×2.18). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_05_en_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-05",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Let",
+      "it through."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-05: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-05: drawn at 552 px from a 288 px source (×1.92). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_05_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-05",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Let",
+      "it through."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-05: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-05: drawn at 552 px from a 288 px source (×1.92). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_05_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-05",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Let",
+      "it through."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-05: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-05: drawn at 552 px from a 288 px source (×1.92). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_05_ru_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-05",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Пропусти."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-05: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-05: drawn at 718 px from a 288 px source (×2.49). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_05_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-05",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Пропусти."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-05: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-05: drawn at 718 px from a 288 px source (×2.49). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_06_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-06",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find",
+      "your fit."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-06: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-06: drawn at 633 px from a 334 px source (×1.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_06_en_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-06",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find",
+      "your fit."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-06: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-06: drawn at 633 px from a 334 px source (×1.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_06_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-06",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find",
+      "your fit."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-06: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-06: drawn at 633 px from a 334 px source (×1.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_06_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-06",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Найди своё",
+      "место."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-06: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-06: drawn at 633 px from a 334 px source (×1.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_06_ru_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-06",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Найди своё",
+      "место."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-06: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-06: drawn at 633 px from a 334 px source (×1.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_07_en_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-07",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Better",
+      "together."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-07: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-07: drawn at 707 px from a 346 px source (×2.04). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_07_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-07",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Better",
+      "together."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-07: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-07: drawn at 707 px from a 346 px source (×2.04). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_07_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-07",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Better",
+      "together."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-07: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-07: drawn at 707 px from a 346 px source (×2.04). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_07_ru_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-07",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Вместе",
+      "лучше."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-07: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-07: drawn at 707 px from a 346 px source (×2.04). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_07_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-07",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Вместе",
+      "лучше."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-07: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-07: drawn at 707 px from a 346 px source (×2.04). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_08_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-08",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Keep",
+      "moving."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-08: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-08: drawn at 793 px from a 333 px source (×2.38). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_08_en_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-08",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Keep",
+      "moving."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-08: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-08: drawn at 793 px from a 333 px source (×2.38). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_08_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-08",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Keep",
+      "moving."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-08: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-08: drawn at 793 px from a 333 px source (×2.38). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_08_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-08",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Продолжай",
+      "движение."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-08: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-08: drawn at 793 px from a 333 px source (×2.38). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_08_ru_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-08",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Продолжай",
+      "движение."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-08: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-08: drawn at 793 px from a 333 px source (×2.38). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_09_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-09",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find your",
+      "balance."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-09: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-09: drawn at 663 px from a 291 px source (×2.28). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_09_en_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-09",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find your",
+      "balance."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-09: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-09: drawn at 663 px from a 291 px source (×2.28). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_09_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-09",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Find your",
+      "balance."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-09: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-09: drawn at 663 px from a 291 px source (×2.28). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_09_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-09",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Найди",
+      "баланс."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-09: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-09: drawn at 663 px from a 291 px source (×2.28). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_09_ru_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-09",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Найди",
+      "баланс."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-09: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-09: drawn at 663 px from a 291 px source (×2.28). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_10_en_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-10",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Become",
+      "different."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-10: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-10: drawn at 685 px from a 343 px source (×2.00). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_10_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-10",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Become",
+      "different."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-10: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-10: drawn at 685 px from a 343 px source (×2.00). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_10_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-10",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Become",
+      "different."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-10: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-10: drawn at 685 px from a 343 px source (×2.00). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_10_ru_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-10",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Стань",
+      "другим."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-10: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-10: drawn at 685 px from a 343 px source (×2.00). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_10_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-10",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Стань",
+      "другим."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-10: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-10: drawn at 685 px from a 343 px source (×2.00). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_11_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "What",
+      "else?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 823 px from a 311 px source (×2.65). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_11_en_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "What",
+      "else?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 823 px from a 311 px source (×2.65). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_11_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "What",
+      "else?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 823 px from a 311 px source (×2.65). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_11_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Что",
+      "ещё?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 823 px from a 311 px source (×2.65). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_11_ru_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Что",
+      "ещё?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 823 px from a 311 px source (×2.65). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_12_en_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-12",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Stay",
+      "intact."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-12: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-12: drawn at 676 px from a 306 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_12_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-12",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Stay",
+      "intact."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-12: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-12: drawn at 676 px from a 306 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_12_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-12",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Stay",
+      "intact."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-12: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-12: drawn at 676 px from a 306 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_12_ru_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-12",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Сохрани",
+      "форму."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-12: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-12: drawn at 676 px from a 306 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_12_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-12",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Сохрани",
+      "форму."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-12: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-12: drawn at 676 px from a 306 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_13_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-13",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Wrong",
+      "direction."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-13: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-13: drawn at 547 px from a 298 px source (×1.83). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_13_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-13",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Wrong",
+      "direction."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-13: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-13: drawn at 547 px from a 298 px source (×1.83). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_13_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-13",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Wrong",
+      "direction."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-13: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-13: drawn at 547 px from a 298 px source (×1.83). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_13_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-13",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Не",
+      "туда."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-13: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-13: drawn at 547 px from a 298 px source (×1.83). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_13_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-13",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Не",
+      "туда."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-13: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-13: drawn at 547 px from a 298 px source (×1.83). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_14_en_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-14",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Make",
+      "it connect."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-14: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-14: drawn at 720 px from a 377 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_14_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-14",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Make",
+      "it connect."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-14: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-14: drawn at 720 px from a 377 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_14_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-14",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Make",
+      "it connect."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-14: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-14: drawn at 720 px from a 377 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_14_ru_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-14",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Соедини."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-14: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-14: drawn at 936 px from a 377 px source (×2.48). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_14_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-14",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Соедини."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-14: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-14: drawn at 936 px from a 377 px source (×2.48). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_15_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-15",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Send",
+      "a signal."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-15: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-15: drawn at 667 px from a 320 px source (×2.09). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_15_en_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-15",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Send",
+      "a signal."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-15: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-15: drawn at 667 px from a 320 px source (×2.09). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_15_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-15",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Send",
+      "a signal."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-15: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-15: drawn at 667 px from a 320 px source (×2.09). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_15_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-15",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Подай",
+      "сигнал."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-15: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-15: drawn at 667 px from a 320 px source (×2.09). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_15_ru_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-15",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Подай",
+      "сигнал."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-15: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-15: drawn at 667 px from a 320 px source (×2.09). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_16_en_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-16",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Give",
+      "a hand."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-16: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-16: drawn at 756 px from a 348 px source (×2.17). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_16_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-16",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Give",
+      "a hand."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-16: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-16: drawn at 756 px from a 348 px source (×2.17). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_16_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-16",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Give",
+      "a hand."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-16: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-16: drawn at 756 px from a 348 px source (×2.17). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_16_ru_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-16",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Протяни",
+      "руку."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-16: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-16: drawn at 756 px from a 348 px source (×2.17). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_16_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-16",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Протяни",
+      "руку."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-16: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-16: drawn at 756 px from a 348 px source (×2.17). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_17_en_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-17",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Wait.",
+      "What?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-17: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-17: drawn at 663 px from a 310 px source (×2.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_17_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-17",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Wait.",
+      "What?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-17: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-17: drawn at 663 px from a 310 px source (×2.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_17_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-17",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Wait.",
+      "What?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-17: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-17: drawn at 663 px from a 310 px source (×2.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_17_ru_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-17",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Стоп.",
+      "Что?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-17: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-17: drawn at 663 px from a 310 px source (×2.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_17_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-17",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Стоп.",
+      "Что?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-17: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-17: drawn at 663 px from a 310 px source (×2.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_18_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-18",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Not",
+      "amused."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-18: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-18: drawn at 747 px from a 338 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_18_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-18",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Not",
+      "amused."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-18: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-18: drawn at 747 px from a 338 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_18_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-18",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Not",
+      "amused."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-18: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-18: drawn at 747 px from a 338 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_18_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-18",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Не",
+      "смешно."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-18: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-18: drawn at 747 px from a 338 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_18_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-18",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Не",
+      "смешно."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-18: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-18: drawn at 747 px from a 338 px source (×2.21). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_19_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-19",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Really?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-19: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-19: drawn at 932 px from a 273 px source (×3.42). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_19_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-19",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Really?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-19: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-19: drawn at 932 px from a 273 px source (×3.42). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_19_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-19",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Really?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-19: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-19: drawn at 932 px from a 273 px source (×3.42). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_19_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-19",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Серьёзно?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-19: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-19: drawn at 932 px from a 273 px source (×3.42). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_19_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-19",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Серьёзно?"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-19: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-19: drawn at 932 px from a 273 px source (×3.42). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_20_en_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-20",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Yes!"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-20: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-20: drawn at 865 px from a 301 px source (×2.88). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_20_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-20",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Yes!"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-20: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-20: drawn at 865 px from a 301 px source (×2.88). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_20_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-20",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Yes!"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-20: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-20: drawn at 865 px from a 301 px source (×2.88). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_20_ru_lime",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-20",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Да!"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-20: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-20: drawn at 865 px from a 301 px source (×2.88). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_20_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-20",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Да!"
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-20: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-20: drawn at 865 px from a 301 px source (×2.88). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_21_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-21",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Look",
+      "closer."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-21: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-21: drawn at 676 px from a 354 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_21_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-21",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Look",
+      "closer."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-21: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-21: drawn at 676 px from a 354 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_21_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-21",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Look",
+      "closer."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-21: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-21: drawn at 676 px from a 354 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_21_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-21",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Присмотрись."
+    ],
+    "headline_px": 145,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-21: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-21: drawn at 916 px from a 354 px source (×2.59). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_21_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-21",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Присмотрись."
+    ],
+    "headline_px": 145,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-21: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-21: drawn at 916 px from a 354 px source (×2.59). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_22_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-22",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "No."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-22: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-22: drawn at 917 px from a 292 px source (×3.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_22_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-22",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "No."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-22: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-22: drawn at 917 px from a 292 px source (×3.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_22_en_orange",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-22",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "No."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-22: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-22: drawn at 917 px from a 292 px source (×3.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_22_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-22",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Нет."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-22: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-22: drawn at 917 px from a 292 px source (×3.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_22_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-22",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Нет."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-22: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-22: drawn at 917 px from a 292 px source (×3.14). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_23_en_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-23",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Recharge."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-23: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-23: drawn at 936 px from a 330 px source (×2.84). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_23_en_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-23",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Recharge."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-23: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-23: drawn at 936 px from a 330 px source (×2.84). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_23_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-23",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Recharge."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-23: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-23: drawn at 936 px from a 330 px source (×2.84). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_23_ru_pink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-23",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Перезарядись."
+    ],
+    "headline_px": 136,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-23: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-23: drawn at 936 px from a 330 px source (×2.84). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_23_ru_paper",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-23",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Перезарядись."
+    ],
+    "headline_px": 136,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-23: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-23: drawn at 936 px from a 330 px source (×2.84). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_24_en_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-24",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Sounds",
+      "good."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-24: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-24: drawn at 788 px from a 314 px source (×2.51). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_24_en_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-24",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Sounds",
+      "good."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-24: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-24: drawn at 788 px from a 314 px source (×2.51). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_24_en_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-24",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Sounds",
+      "good."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-24: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-24: drawn at 788 px from a 314 px source (×2.51). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_24_ru_cyan",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-24",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Звучит",
+      "хорошо."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-24: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-24: drawn at 788 px from a 314 px source (×2.51). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_sq_24_ru_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-24",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Звучит",
+      "хорошо."
+    ],
+    "headline_px": 174,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-24: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-24: drawn at 788 px from a 314 px source (×2.51). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_square_short",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 597 px from a 315 px source (×1.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_square_medium",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Notice what",
+      "you already",
+      "know."
+    ],
+    "headline_px": 147,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 481 px from a 315 px source (×1.53). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_square_long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "When everything",
+      "arrives at once, choose",
+      "the next small step."
+    ],
+    "headline_px": 92,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 505 px from a 315 px source (×1.60). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_square_ru-long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Когда всё приходит сразу,",
+      "выбери следующий",
+      "маленький шаг."
+    ],
+    "headline_px": 92,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 505 px from a 315 px source (×1.60). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_portrait_short",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1350,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 737 px from a 315 px source (×2.34). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_portrait_medium",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1350,
+    "headline_lines": [
+      "Notice",
+      "what you",
+      "already",
+      "know."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 585 px from a 315 px source (×1.86). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_portrait_long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1350,
+    "headline_lines": [
+      "When everything",
+      "arrives at once,",
+      "choose the next",
+      "small step."
+    ],
+    "headline_px": 102,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 654 px from a 315 px source (×2.08). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_portrait_ru-long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1350,
+    "headline_lines": [
+      "Когда всё приходит",
+      "сразу, выбери",
+      "следующий",
+      "маленький шаг."
+    ],
+    "headline_px": 92,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 693 px from a 315 px source (×2.20). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_vertical_short",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1920,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 164,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 974 px from a 315 px source (×3.09). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_vertical_medium",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1920,
+    "headline_lines": [
+      "Notice",
+      "what you",
+      "already",
+      "know."
+    ],
+    "headline_px": 164,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 679 px from a 315 px source (×2.15). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_vertical_long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1920,
+    "headline_lines": [
+      "When everything",
+      "arrives at once,",
+      "choose the next",
+      "small step."
+    ],
+    "headline_px": 101,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 911 px from a 315 px source (×2.89). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_vertical_ru-long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1920,
+    "headline_lines": [
+      "Когда всё приходит",
+      "сразу, выбери",
+      "следующий",
+      "маленький шаг."
+    ],
+    "headline_px": 92,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 944 px from a 315 px source (×3.00). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_og_short",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 630,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 91,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 479 px from a 315 px source (×1.52). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_og_medium",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 630,
+    "headline_lines": [
+      "Notice what",
+      "you already",
+      "know."
+    ],
+    "headline_px": 91,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 479 px from a 315 px source (×1.52). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_og_long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 630,
+    "headline_lines": [
+      "When everything",
+      "arrives at once, choose",
+      "the next small step."
+    ],
+    "headline_px": 58,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 479 px from a 315 px source (×1.52). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_og_ru-long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 630,
+    "headline_lines": [
+      "Когда всё приходит сразу,",
+      "выбери следующий",
+      "маленький шаг."
+    ],
+    "headline_px": 54,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 431 px from a 315 px source (×1.37). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_gumroad-cover_short",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1280,
+    "H": 720,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 104,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 548 px from a 315 px source (×1.74). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_gumroad-cover_medium",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1280,
+    "H": 720,
+    "headline_lines": [
+      "Notice what",
+      "you already",
+      "know."
+    ],
+    "headline_px": 104,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 548 px from a 315 px source (×1.74). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_gumroad-cover_long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1280,
+    "H": 720,
+    "headline_lines": [
+      "When everything",
+      "arrives at once, choose",
+      "the next small step."
+    ],
+    "headline_px": 62,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 548 px from a 315 px source (×1.74). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_gumroad-cover_ru-long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1280,
+    "H": 720,
+    "headline_lines": [
+      "Когда всё приходит сразу,",
+      "выбери следующий",
+      "маленький шаг."
+    ],
+    "headline_px": 61,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 400 px from a 315 px source (×1.27). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_ebook-cover_short",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1600,
+    "H": 2560,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 232,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 1491 px from a 315 px source (×4.73). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_ebook-cover_medium",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1600,
+    "H": 2560,
+    "headline_lines": [
+      "Notice",
+      "what you",
+      "already",
+      "know."
+    ],
+    "headline_px": 232,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 1235 px from a 315 px source (×3.92). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_ebook-cover_long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1600,
+    "H": 2560,
+    "headline_lines": [
+      "When everything",
+      "arrives at once,",
+      "choose the next",
+      "small step."
+    ],
+    "headline_px": 151,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 1491 px from a 315 px source (×4.73). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_len_ebook-cover_ru-long",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1600,
+    "H": 2560,
+    "headline_lines": [
+      "Когда всё приходит",
+      "сразу, выбери",
+      "следующий",
+      "маленький шаг."
+    ],
+    "headline_px": 136,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 1491 px from a 315 px source (×4.73). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_same_fill",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Let it",
+      "through."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "forbidden-combination",
+        "msg": "EF-CHR-S01-01 is not compatible with the lime ground (lime fill or black details)."
+      },
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "semantic-mismatch",
+        "msg": "EF-CHR-S01-01 (Via minima) does not match this copy (score 5 < 6). Pick by meaning, or record spec.semanticOverride.reason."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 467 px from a 315 px source (×1.48). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_black_props_on_ink",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "forbidden-combination",
+        "msg": "EF-CHR-S01-03 is not compatible with the ink ground (pink fill or black details)."
+      },
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 760 px from a 369 px source (×2.06). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_research_cat",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-12",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "EF",
+      "Foundations",
+      "v3.0"
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "research-character",
+        "msg": "Research mode never uses characters."
+      },
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-12: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-12: drawn at 593 px from a 306 px source (×1.94). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_overflow",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1200,
+    "H": 1200,
+    "headline_lines": [
+      "Antidisestablishmentarianism-and-other-very-long-unbreakable-words"
+    ],
+    "headline_px": 102,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "thumb-length",
+        "msg": "Thumbnail headline over 28 characters will not read at 120–240 px."
+      },
+      {
+        "level": "error",
+        "code": "headline-fit",
+        "msg": "Headline does not fit: shorten it or add a manual break with \"|\"."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 745 px from a 315 px source (×2.36). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_cyan_on_mint",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-02",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Notice",
+      "more."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "forbidden-combination",
+        "msg": "EF-CHR-S01-02 is not compatible with the mint ground (cyan fill or black details)."
+      },
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-02: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-02: drawn at 842 px from a 348 px source (×2.42). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_pink_on_violet",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Too",
+      "much."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "forbidden-combination",
+        "msg": "EF-CHR-S01-03 is not compatible with the violet ground (pink fill or black details)."
+      },
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 760 px from a 369 px source (×2.06). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_byline_on_card",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-01",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "authorship",
+        "msg": "Authorship rule: the author name appears only on authored EF Editions (mode \"editions\"), never on communication or product cards."
+      },
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 496 px from a 315 px source (×1.58). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_rejected_term",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "What",
+      "else?"
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "rejected-term",
+        "msg": "\"Alternativa\" is not part of the EF canon (author decision). Use \"What else?\" as a communication headline without a Latin label."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 594 px from a 311 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_rejected_term_in_copy",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Alternativa"
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "error",
+        "code": "rejected-term",
+        "msg": "\"Alternativa\" is not part of the EF canon (author decision). Use \"What else?\" as a communication headline without a Latin label."
+      },
+      {
+        "level": "warn",
+        "code": "semantic-mismatch",
+        "msg": "EF-CHR-S01-11 (What else?) does not match this copy (score 0 < 6). Pick by meaning, or record spec.semanticOverride.reason."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 842 px from a 311 px source (×2.71). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_unknown_id",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S09-99",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "unknown-id",
+        "msg": "Unknown character ID \"EF-CHR-S09-99\" (not in characters/catalog.json)."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_unknown_mode",
+    "production": false,
+    "exported": true,
+    "character": null,
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "unknown-mode",
+        "msg": "Unknown mode \"advert\". Allowed: products, communication, editions, research, digital."
+      },
+      {
+        "level": "error",
+        "code": "ground-mode",
+        "msg": "The ink ground is not used in advert mode (allowed: products, communication, editions, digital)."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_ground_mode",
+    "production": false,
+    "exported": true,
+    "character": null,
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "EF",
+      "Foundations"
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "ground-mode",
+        "msg": "The lime ground is not used in research mode (allowed: products, communication, editions)."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_no_mark_product",
+    "production": false,
+    "exported": true,
+    "character": null,
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "your fit."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "mark-required",
+        "msg": "The ∂ρ mark is required on products cards (exempt formats: gumroad-thumb)."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_wrong_character_meaning",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-03",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "a way."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-03: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "semantic-mismatch",
+        "msg": "EF-CHR-S01-03 (Densitas) does not match this copy (score 0 < 6). Pick by meaning, or record spec.semanticOverride.reason."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-03: drawn at 760 px from a 369 px source (×2.06). Needs a larger master or a smaller placement."
+      }
+    ]
+  },
+  {
+    "name": "DRAFT_neg_noncanonical_label",
+    "production": false,
+    "exported": true,
+    "character": "EF-CHR-S01-11",
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "What",
+      "else?"
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "warn",
+        "code": "unapproved-asset",
+        "msg": "EF-CHR-S01-11: prototype file, not an approved digital or print master. Drafts only."
+      },
+      {
+        "level": "warn",
+        "code": "non-canonical-term",
+        "msg": "Label \"Fortuna\" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-11: drawn at 594 px from a 311 px source (×1.91). Needs a larger master or a smaller placement."
+      }
+    ]
+  }
+]

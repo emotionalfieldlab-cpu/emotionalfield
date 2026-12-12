@@ -1,0 +1,7 @@
+{#- RC3: every inner page ends on the same Explore EF routes as the home page, minus the route the reader is on. -#}
+{%- set skip = 'research' if key in ['research'] else ('tools' if key == 'tools' else '') -%}
+<section class="s routes more" aria-labelledby="more-h"><div class="wrap">
+  <p class="eyebrow">{{ ef.s.home[lang].more_eyebrow or 'Continue' }}</p>
+  <h2 id="more-h">{{ ef.s.home[lang].routes_h2 }}</h2>
+  {% include "routes.njk" %}
+</div></section>

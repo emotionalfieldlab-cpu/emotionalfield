@@ -57,6 +57,9 @@
 </div></header>
 <main id="main">
 {{ content | safe }}
+{%- if key not in ['home', '404', 'privacy'] %}
+{% include "more.njk" %}
+{%- endif %}
 </main>
 {%- set m = ef.s.more_nav[lang] %}
 <footer><div class="wrap">

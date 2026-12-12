@@ -83,15 +83,24 @@ export function setHeadline(text, maxW, sizeMax, sizeMin, maxLines, weight = 700
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function character(id) { return CATALOG.items.find(i => i.id === id) || null; }
 
+// The file the engine draws. A character is referenced by ID everywhere (book, templates, generators); the file behind
+// the ID is masters.digital, so an approved production master replaces the prototype without touching anything else.
+export function activeAsset(item) {
+  const d = item?.masters?.digital;
+  if (d?.file && d.sha256 && d.px) return { file: d.file, px: d.px, sha256: d.sha256, status: d.status };
+  return item ? { file: item.file, px: item.px, sha256: item.sha256, status: item.approval?.file } : null;
+}
+
 export async function imageData(item) {
   if (!item) return null;
   if (imgCache.has(item.id)) return imgCache.get(item.id);
   const p = (async () => {
-    const blob = await (await fetch(`${BASE}/characters/${item.file}`)).blob();
+    const a = activeAsset(item);
+    const blob = await (await fetch(`${BASE}/characters/${a.file}`)).blob();
     let sha = null;
     try { const buf = await blob.arrayBuffer(); const h = await crypto.subtle.digest('SHA-256', buf); sha = [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); } catch { /* no SubtleCrypto (insecure context): integrity stays unverified */ }
     const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-    return { url, w: item.px[0], h: item.px[1], sha };
+    return { url, w: a.px[0], h: a.px[1], sha };
   })();
   imgCache.set(item.id, p); return p;
 }
@@ -173,7 +182,7 @@ export function assetIssues(spec, item, L) {
     if (m.print?.status !== 'approved') out.push({ level: lvl, code: 'print-master-missing', msg: `${item.id}: no approved print master (vector or raster at print size). Print export ${prod ? 'blocked' : 'is draft only'}.` });
     return out;
   }
-  const src = item.px ? Math.max(...item.px) : 0; const drawn = Math.max(L.char.w, L.char.h);
+  const ap = activeAsset(item).px; const src = ap ? Math.max(...ap) : 0; const drawn = Math.max(L.char.w, L.char.h);
   const d = m.digital || {};
   if (d.status === 'approved' && !(d.formats || []).includes(spec.format)) out.push({ level: lvl, code: 'digital-format-unchecked', msg: `${item.id}: digital master not yet checked for the ${spec.format} format.` });
   if (src && drawn > src * (d.max_upscale || 1)) out.push({ level: d.status === 'approved' ? lvl : 'warn', code: 'asset-resolution', msg: `${item.id}: drawn at ${Math.round(drawn)} px from a ${src} px source (×${(drawn / src).toFixed(2)}). Needs a larger master or a smaller placement.` });
@@ -338,7 +347,7 @@ export async function prepareExport(spec, { production = true, embedFonts = true
   if (item) {
     const im = await imageData(item);
     if (im && im.sha === null) issues.push({ level: production ? 'error' : 'warn', code: 'asset-integrity-unverified', msg: `${item.id}: SHA-256 could not be computed in this context.` });
-    else if (im && im.sha !== item.sha256) issues.push({ level: 'error', code: 'asset-integrity', msg: `${item.id}: file differs from the catalogue (SHA-256).` });
+    else if (im && im.sha !== activeAsset(item).sha256) issues.push({ level: 'error', code: 'asset-integrity', msg: `${item.id}: file differs from the catalogue (SHA-256).` });
   }
   const errors = issues.filter(i => i.level === 'error');
   const blocked = production && errors.length > 0;
