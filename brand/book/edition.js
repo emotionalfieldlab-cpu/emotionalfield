@@ -7,10 +7,10 @@ import * as E from '../lib/ef-card.js';
 const { EF, CATALOG } = await A.boot('..');
 const T = EF.tokens;
 const C = { ink: '#111111', paper: '#F5F3EF', blue: '#B8D4F0', deep: '#0A0A0A', blueD: '#2E5E8E' };
-const VERSION = '2.0.0-rc.3';
+const VERSION = '2.0.0';
 const DATE = '12.12.2026';
 const mk = (d, r, h, s = '') => A.mark(d, r, h, s);
-const card = async (s) => A.card(s);
+const card = async (s) => { const r = await E.renderSVG(s); const sm = r.issues.find(i => i.code === 'semantic-mismatch'); if (sm) console.warn('SEMANTIC', sm.msg); return `<div class="cardwrap">${r.svg}</div>`; };
 
 // ---------- colour helpers
 const lum = (h) => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
@@ -40,7 +40,7 @@ P(null, `<div style="display:grid;grid-template-rows:auto 1fr auto;height:100%">
   <div style="align-self:end"><div class="h1" style="font-size:96pt">EF Brand<br>System</div>
   <span class="rule" style="margin:8mm 0 6mm"></span>
   <p class="lead" style="max-width:150mm">Visual identity and production standard. One identity, four modes, one graphic language, and one set of rules that people and AI can produce from without asking each time.</p></div>
-  <div style="display:flex;justify-content:space-between;gap:8mm;margin-top:12mm" class="cap"><span>Creative Director · Elena Pavlova</span><span>Design System &amp; Production · Claude</span><span>Intelligence &amp; Creative Assets · ChatGPT</span><span>${DATE} · RC3 · for approval</span></div>
+  <div style="display:flex;justify-content:space-between;gap:8mm;margin-top:12mm" class="cap"><span>Creative Director · Elena Pavlova</span><span>Design System &amp; Production · Claude</span><span>Intelligence &amp; Creative Assets · ChatGPT</span><span>${DATE} · 2.0 Final · production lock</span></div>
 </div>`, 'deep cover');
 
 // CONTENTS (filled after numbering)
@@ -115,7 +115,7 @@ P('04', `<div class="body"><div class="c5 stack sb"><span class="eye b">04 · Lo
   <div class="body" style="grid-template-rows:auto 1fr;row-gap:12mm">
   <div class="c12 row" style="grid-template-columns:repeat(9,minmax(0,1fr))">${gk.map(([k, g]) => `<figure><div class="tile${g.bg === C.paper ? ' shadow' : ''}" style="background:${g.bg};aspect-ratio:3/4">${mk(g.headline, g.mark === 'full' ? C.blue : g.headline, 40)}</div><span class="cap">${k}</span></figure>`).join('')}</div>
   <div class="c5 stack end"><h3>Clear space</h3><div style="display:flex;align-items:center;gap:8mm"><div style="position:relative;padding:${mh / 2}px;outline:.25mm dashed #8B8880;width:max-content">${mk(C.ink, C.ink, mh)}<span class="cap" style="position:absolute;top:2px;left:50%;transform:translateX(-50%)">½ h</span></div><p class="note" style="max-width:52mm">No type, image or edge inside the clear space. Height h is measured on the ∂.</p></div></div>
-  <div class="c3 stack end"><h3>Minimum size</h3><div style="display:flex;align-items:flex-end;gap:6mm">${mk(C.ink, C.ink, 16 * 1.0)}${mk(C.ink, C.ink, 23)}</div><p class="note" style="margin-top:3mm">16 px screen · 6 mm print. Favicon tile excepted.</p></div>
+  <div class="c3 stack end"><h3>Minimum size</h3><div style="display:flex;align-items:flex-end;gap:6mm">${mk(C.ink, C.ink, 16 * 1.0)}${mk(C.ink, C.ink, 23)}</div><p class="note" style="margin-top:3mm">16 px screen · 6 mm print. Exceptions: favicon tile; book spine 4.2 mm after a printed proof (§13).</p></div>
   <div class="c4 stack end"><h3>Placement</h3><p class="note">Covers: top corner at the margin, 3–5 % of cover height. Interfaces: header left, 24 px high in a 64 px bar. Never centred as a hero image; never in a lock-up with a character.</p></div></div>`);
 }
 {
@@ -191,7 +191,7 @@ P('08', `<div class="body"><div class="c5 fit"><img src="ed/gl00.jpg" class="sha
   <table class="dense"><colgroup><col style="width:6%"><col style="width:24%"><col></colgroup><tr><th>#</th><th>Element</th><th>Rule · size as share of the format</th></tr>
   ${[['Micro label', 'DM Mono caps, 1.4 % of height. Sheet number and kind.'], ['Headline', 'The finding, not the topic. DM Sans 700, 8.4 %; lead line 7.6 %.'], ['Subline', 'One sentence with the number that matters. 2.25 %.'], ['Visual', 'One graphic, full width inside a 6.5 % margin. Real data only.'], ['Explanatory note', 'How to read it, settling criteria, scales. 1.9 %.'], ['Footer', 'Method line and provenance pill (1.1 %) above a hairline at 91.6 %.'], ['Mark', '∂ρ at 3.75 % of height, bottom right; two-colour only on dark.']].map((r, i) => `<tr><td class="mono">${i + 1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
   <div style="display:flex;gap:2mm;flex-wrap:wrap"><span class="pill">Analytic</span><span class="pill">Numerical</span><span class="pill">Simulated</span><span class="pill">Analytic + numerical</span><span class="pill f">Visual standard</span></div></div></div>`);
-const GL = [['01', 'Mathematical dependence', 'Damped oscillator: settling = stays within ±2 % of rest. Times 6.11 / 0.93 / 2.37 s verified.'], ['02', 'Comparison', 'Two-sided tails on a log scale of 1 / probability. Beyond 5 SD the normal curve calls an event ≈1,500× rarer than Laplace.'], ['03', 'Distribution', '20,000 draws against the exact mixture density; χ²/dof 0.96.'], ['04', 'Spatial field', 'Dipole potential in equal steps; field lines cross iso-lines at 90° (max error 0.03°).'], ['05', 'Network', 'Small-world rewiring of 7 of 48 links cuts mean distance by 22 %.'], ['06', 'Transformation', 'Gray–Scott reaction–diffusion to t = 9,000; class shares 42.6 / 27.9 / 29.5 %.']];
+const GL = [['01', 'Mathematical dependence', 'Damped oscillator: settling = stays within ±2 % of rest. Settles in 6.11 / 0.93 / 2.37 periods of the undamped system (t / T₀), verified.'], ['02', 'Comparison', 'Two-sided tails on a log scale of 1 / probability. Beyond 5 SD the normal curve calls an event ≈1,500× rarer than Laplace.'], ['03', 'Distribution', '20,000 draws against the exact mixture density; χ²/dof 0.96.'], ['04', 'Spatial field', 'Dipole potential in equal steps; field lines cross iso-lines at 90° (max error 0.03°).'], ['05', 'Network', 'Small-world rewiring of 7 of 48 links cuts mean distance by 22 %.'], ['06', 'Transformation', 'Gray–Scott reaction–diffusion to t = 9,000; class shares 42.6 / 27.9 / 29.5 %.']];
 for (let i = 0; i < 6; i += 2) {
   P('08', `<div class="body" style="display:flex;gap:var(--g);justify-content:space-between">${[GL[i], GL[i + 1]].map(([n, t, d]) => `<figure style="width:calc(50% - 3mm);grid-template-rows:1fr auto;height:100%"><div class="fit"><img src="ed/gl${n}.jpg" class="shadow" alt="${t}"></div><div style="display:grid;grid-template-columns:auto 1fr;gap:4mm;align-items:baseline;padding:0 2mm"><span class="eye" style="margin:0">Sheet ${n} · ${t}</span><span class="note">${d}</span></div></figure>`).join('')}</div>`);
 }
@@ -206,7 +206,7 @@ P('10', `<div class="body"><div class="c8 fit"><div class="browser" style="width
 <div class="c4 stack sb"><div><span class="eye b">10 · Interactive figures</span><h2>Read the value,<br>take the data.</h2></div>
 <div><p class="note">Every mark carries a read-out on hover; every figure links its JSON. Print CSS sets one figure per A4 page.</p>
 <table class="dense" style="margin-top:4mm"><colgroup><col style="width:60%"><col></colgroup><tr><th>Independent verification</th><th class="n">Result</th></tr>
-<tr><td>Checks read from page data</td><td class="n">37 / 37 pass</td></tr><tr><td>Settling times (s)</td><td class="n">6.11 · 0.93 · 2.37</td></tr><tr><td>Normal vs Laplace, 5 SD</td><td class="n">1,481×</td></tr><tr><td>Mixture χ²/dof</td><td class="n">0.96</td></tr><tr><td>Field-line angle error</td><td class="n">0.03°</td></tr><tr><td>Matrix cells = 2 × edges</td><td class="n">96 = 2 × 48</td></tr></table></div></div></div>`);
+<tr><td>Checks read from page data</td><td class="n">37 / 37 pass</td></tr><tr><td>Settling, periods t / T₀</td><td class="n">6.11 · 0.93 · 2.37</td></tr><tr><td>Normal vs Laplace, 5 SD</td><td class="n">1,481×</td></tr><tr><td>Mixture χ²/dof</td><td class="n">0.96</td></tr><tr><td>Field-line angle error</td><td class="n">0.03°</td></tr><tr><td>Matrix cells = 2 × edges</td><td class="n">96 = 2 × 48</td></tr></table></div></div></div>`);
 
 // =====================================================================================
 // 11 Illustration system (p.22 corrected)
@@ -219,7 +219,7 @@ P('10', `<div class="body"><div class="c8 fit"><div class="browser" style="width
   <tr><td>Expression</td><td>The full range drawn in the approved library: deadpan, sceptical, surprised, tired, irritated, angry. The tone comes from the drawing, not from a list of allowed emotions.</td></tr>
   <tr><td>Props</td><td>Off White, Graphite or EF Blue; simple shapes.</td></tr>
   <tr><td>Never</td><td>Text inside the art, gradients, shading, realism, logos.</td></tr>
-  <tr><td>Files</td><td>Transparent PNG ≥ 2048 px. Raster prototypes are for composition and are not print masters.</td></tr></table>
+  <tr><td>Digital master</td><td>Approved per format after a quality check at the size it renders. Upscaling is never treated as restoring detail.</td></tr><tr><td>Print master</td><td>Vector, or raster at the printed size. Needed only for print; its absence does not block digital use.</td></tr></table>
   <p class="note" style="margin-top:3mm;max-width:none">Supersedes RC2 page 22, which limited fills to three colours and excluded angry faces.</p></div>
   <div class="c6 row r3" style="align-items:end">${anc.map((x, i) => `<figure>${x}<span class="cap">${['Floor · stands on the margin', 'Bleed · cut by the bottom edge', 'Free · in motion'][i]}</span></figure>`).join('')}</div></div>`);
 }
@@ -250,17 +250,17 @@ P('10', `<div class="body"><div class="c8 fit"><div class="browser" style="width
 P('13', `<div class="body"><div class="c5 stack sb"><div><span class="eye b">13 · Editions · spines</span><h2>Built to<br>be collected.</h2></div>
 <div><p class="t2">On the shelf the spine is the cover. The series reads as one object: the number at the top, the EF rule, the title and its label, the author, the mark, always in the same positions.</p><span class="rule"></span>
 <table class="dense"><colgroup><col style="width:42%"><col></colgroup><tr><th>Spine grammar</th><th>Value</th></tr>
-<tr><td>Number</td><td>Horizontal, top, DM Sans 700, 7 mm</td></tr><tr><td>Rule</td><td>4.4 × 0.9 mm at 22 mm</td></tr><tr><td>Title · label</td><td>Rotated, read top to bottom, 5.6 / 4.2 mm</td></tr><tr><td>Author</td><td>DM Mono caps, 2.5 mm, 30 mm from the foot</td></tr><tr><td>Mark</td><td>4.2 mm, 9 mm from the foot</td></tr><tr><td>Width</td><td>pages × 0.0572 mm, minimum 9 mm</td></tr></table></div></div>
+<tr><td>Number</td><td>Horizontal, top, DM Sans 700, 7 mm</td></tr><tr><td>Rule</td><td>4.4 × 0.9 mm at 22 mm</td></tr><tr><td>Title · label</td><td>Rotated, read top to bottom, 5.6 / 4.2 mm</td></tr><tr><td>Author</td><td>DM Mono caps, 2.5 mm, 30 mm from the foot</td></tr><tr><td>Mark</td><td>4.2 mm, 9 mm from the foot</td></tr><tr><td>Width</td><td>From the printer's specification (stock, pages, binding); pages × 0.0572 mm for mock-ups only</td></tr><tr><td>Mark exception</td><td>4.2 mm on spines (print minimum 6 mm); stroke ≈ 0.36–0.42 mm, one ink unless registration holds; printed proof</td></tr></table></div></div>
 <div class="c7" style="margin:calc(-1 * var(--mt)) calc(-1 * var(--m)) calc(-1 * var(--mb)) 0;background:#E8E6E1;overflow:hidden;position:relative"><img src="ed/shelfc.jpg" style="position:absolute;top:5%;height:90%;width:auto;left:50%;transform:translateX(-50%)" alt="EF Editions 01–06 on the shelf"></div></div>`);
 P('13', `${head('13', 'Spine specification', 'Trim 216 mm. Every value is fixed in millimetres so any printer reproduces the shelf line exactly.')}
 <div class="body"><div class="c8 fit"><img src="ed/spinespec.jpg" alt=""></div>
 <div class="c4 stack end"><table class="dense"><colgroup><col style="width:44%"><col></colgroup><tr><th>Surface</th><th>Author name</th></tr>
 <tr><td>Books, digital editions</td><td>Yes: front cover bottom left, and spine</td></tr><tr><td>Research publications</td><td>Scientific form: name, affiliation, ORCID</td></tr><tr><td>Cards, posts, thumbnails</td><td>Never; the engine blocks a byline</td></tr><tr><td>Product pages</td><td>In the description only</td></tr></table>
-<p class="note" style="margin-top:4mm">Print wrap: back + spine + front, 3 mm bleed, CMYK per §05. The spine width comes from the printer's calculator for the chosen stock.</p></div></div>`);
+<p class="note" style="margin-top:4mm">Print wrap: back + spine + front, 3 mm bleed, CMYK per §05. Spine width is taken from the printer's specification for the chosen stock, page count and binding; the fixed factor is for mock-ups only.</p></div></div>`);
 
 // 14 Digital
 P('14', `<div class="body"><div class="c4 stack sb"><div><span class="eye b">14 · Digital</span><h2>The site follows<br>the cover.</h2></div>
-<div><p class="t2">One display line per screen, the EF Blue rule, calm space. The first screen says what EF is and offers two routes: read the foundations, or explore.</p><p class="note" style="margin-top:3mm">RC3 private preview. Not published.</p></div></div>
+<div><p class="t2">One display line per screen, the EF Blue rule, calm space. The first screen says what EF is and offers two routes: read the foundations, or explore.</p><p class="note" style="margin-top:3mm">Production build: 87 pages in one system, checked for links, canonical, sitemap, robots and mobile. Not published.</p></div></div>
 <div class="c8 fit"><div class="browser" style="width:100%"><div class="bar"><i></i><i></i><i></i><span>emotionalfield.org · preview</span></div><img src="ed/d1.jpg" alt="Home, first screen"></div></div></div>`);
 P('14', `${head('14', 'Explore EF', 'Three routes with real materials only: research with its status counts and DOI, the editions in preparation, and the tools as experimental prototypes.')}
 <div class="body" style="grid-template-columns:3fr 2fr;align-items:end"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>/#explore</span></div><img src="ed/d2.jpg" alt=""></div><div class="browser" style="align-self:end"><div class="bar"><i></i><i></i><i></i><span>/tools/</span></div><img src="ed/d3.jpg" alt=""></div></div>`);
@@ -270,7 +270,7 @@ P('14', `<div class="body"><div class="c3 stack sb"><div><span class="eye b">14 
 // 15 Products
 {
   const pc = await card({ headline: 'Find|your fit.', label: 'Concordantia', ground: 'ink', character: 'EF-CHR-S01-06', format: 'gumroad-cover', eyebrow: 'EF Products · Method', sub: 'A one-page method for checking fit before you build.', signature: 'mark', mode: 'products' });
-  const th = await Promise.all([['Find|a way.', 'lime', 'EF-CHR-S01-03'], ['Keep|moving.', 'cyan', 'EF-CHR-S01-08'], ['Too|much.', 'paper', 'EF-CHR-S01-03']].map(([h, g, c]) => card({ headline: h, ground: g, character: c, format: 'gumroad-thumb', mode: 'products' })));
+  const th = await Promise.all([['Find|a way.', 'cyan', 'EF-CHR-S01-01'], ['Keep|moving.', 'violet', 'EF-CHR-S01-08'], ['Too|much.', 'paper', 'EF-CHR-S01-03']].map(([h, g, c]) => card({ headline: h, ground: g, character: c, format: 'gumroad-thumb', mode: 'products' })));
   P('15', `${head('15', 'Products', 'Strict typography with an acid cat where it fits. Built for marketplaces, where a thumbnail has about 200 px to earn a click.')}
   <div class="body"><div class="c8"><figure><div class="shadow">${pc}</div><span class="cap">Product cover · 1280 × 720</span></figure></div>
   <div class="c4 stack sb"><div class="row r2">${th.map(x => `<div class="shadow">${x}</div>`).join('')}</div><div><h3>Thumbnail rule</h3><p class="note">Two lines, about 14 characters per line, no sub line, no eyebrow. Checked at 240, 180 and 120 px. No product is approved for sale by this book.</p></div></div></div>`);
@@ -310,7 +310,7 @@ P('19', `${head('19', 'Production standards', 'Text, character, ground and forma
 // 20 Production gate
 P('20', `${head('20', 'Production gate', 'Validation is a gate, not a report. In production any error stops export; drafts may carry warnings and are always marked DRAFT_.')}
 <div class="body"><div class="c7"><table class="airy"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:14%"><col></colgroup><tr><th>Check</th><th>Draft</th><th>Production</th><th>Blocks</th></tr>
-${[['unknown-ground · format · mode', 'error', 'error', 'Anything outside the tokens'], ['ground-mode', 'error', 'error', 'A ground not allowed in the requested mode'], ['research-character', 'error', 'error', 'Any character on Research material'], ['authorship', 'error', 'error', 'A byline outside Editions'], ['forbidden-combination', 'error', 'error', 'Character fill equal to the ground'], ['rejected-term', 'error', 'error', 'Terms the author rejected, e.g. Alternativa, in any field'], ['unapproved-asset', 'warn', 'error', 'Prototype rasters, files failing SHA-256'], ['non-canonical-term', 'warn', 'error', 'A Latin label missing from the glossary']].map(r => `<tr><td class="mono" style="font-weight:400;font-size:6.4pt">${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td></tr>`).join('')}</table></div>
+${[['mark-required', 'warn', 'error', 'Product or communication card without ∂ρ (thumbnails exempt)'], ['semantic-mismatch', 'warn', 'error', 'Character that does not match the copy; a recorded reason turns it into a warning'], ['unknown-ground · format · mode', 'error', 'error', 'Anything outside the tokens'], ['ground-mode', 'error', 'error', 'A ground not allowed in the requested mode'], ['research-character', 'error', 'error', 'Any character on Research material'], ['authorship', 'error', 'error', 'A byline outside Editions'], ['forbidden-combination', 'error', 'error', 'Character fill equal to the ground'], ['rejected-term', 'error', 'error', 'Terms the author rejected, e.g. Alternativa, in any field'], ['unapproved-asset', 'warn', 'error', 'Prototype rasters, files failing SHA-256'], ['non-canonical-term', 'warn', 'error', 'A Latin label missing from the glossary'], ['print-master-missing', 'warn', 'error', 'Print output without an approved print master']].map(r => `<tr><td class="mono" style="font-weight:400;font-size:6.4pt">${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td></tr>`).join('')}</table></div>
 <div class="c5 stack sb"><pre>node cli/render.mjs spec.json out/
   # production: errors stop export, exit 1
 
@@ -318,14 +318,17 @@ node cli/render.mjs spec.json out/ --draft
   # drafts: DRAFT_ prefix, warnings kept
 
 node cli/qa.mjs
-  # 97 scenarios, includes the gate</pre>
-<p class="note">Tested: a prototype character and a non-canonical label are refused in production; a clean typographic card exports.</p></div></div>`);
+  # 99 scenarios, includes the gate
+
+node tests/editor-gate.browser.mjs
+  # the editor obeys the same gate: 14/14</pre>
+<p class="note">One policy for every path: lib/ef-card.js prepareExport() is used by the editor, the CLI and the generators. Drafts are named DRAFT_ and carry EF-DRAFT metadata.</p></div></div>`);
 // 21 Governance & approvals
 P('21', `${head('21', 'Governance and approvals', 'Who decides what, and how the system changes without breaking what is approved. Approved files are never overwritten: a new revision gets a new name and a catalogue entry.')}
 <div class="body"><div class="c4"><table class="dense"><colgroup><col style="width:36%"><col></colgroup><tr><th>Role</th><th>Owns</th></tr><tr><td>Elena Pavlova</td><td>The system, mark, palette, new Latin terms, every public release</td></tr><tr><td>ChatGPT</td><td>Character library, subjects, commercial copy, independent audit</td></tr><tr><td>Claude</td><td>Tokens, engine, templates, brand book, exports, technical QA</td></tr></table>
 <table class="dense" style="margin-top:5mm"><colgroup><col style="width:36%"><col></colgroup><tr><th>State</th><th>Meaning</th></tr><tr><td>proposed</td><td>Made, not reviewed</td></tr><tr><td>prototype</td><td>Drafts and this book only</td></tr><tr><td>approved</td><td>Usable in production</td></tr><tr><td>retired</td><td>Kept for history</td></tr></table></div>
 <div class="c8"><table class="dense"><colgroup><col style="width:34%"><col style="width:20%"><col></colgroup><tr><th>Item</th><th>Status</th><th>Note</th></tr>
-${[['Graphic Language RC3b, seven rules, three modes', 'Approved', 'Art standard. No further redesign cycle.'], ['Expressive palette (six colours)', 'Approved', 'Acid Mint, Violet, Electric Orange added by the author'], ['Editions covers direction', 'Approved', 'Spines extend it for the shelf'], ['Alternativa', 'Resolved', 'Not canonical; “What else?” stays a headline'], ['Spine system', 'For approval', '§13'], ['Site RC3 private preview', 'For approval', 'Not published; no change to the live site'], ['Cyrillic companion Onest', 'Open', 'A2'], ['Functional colours on light', 'Open', 'A3'], ['Character library v1 rc2 (24)', 'Blocked', 'Archive not in the workspace'], ['EF Brand System RC3 as a whole', 'For approval', 'This book']].map(r => `<tr><td>${r[0]}</td><td><span class="chip" style="${r[1] === 'Approved' || r[1] === 'Resolved' ? 'background:#111;color:#F5F3EF;border-color:#111' : r[1] === 'Blocked' ? 'color:#B3261E' : ''}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('')}</table></div></div>`);
+${[['Visual identity: Bold Editorial, mark, palette, DM Sans', 'Approved', 'Audit recommendation, author verdict 12.12'], ['Onest (Cyrillic) · functional colours', 'Approved', 'A2 · A3, per Final Production Lock'], ['Mark on light grounds', 'Approved', 'Monochrome; two-tone proposal closed (A4)'], ['Graphic Language RC3b, three modes', 'Approved', 'Art standard; no redesign cycle'], ['Book covers and spines', 'Approved', 'Spine width from printer spec; 4.2 mm mark exception'], ['Site RC3 design', 'Approved', 'Publication needs a separate decision'], ['Alternativa', 'Resolved', '“What else?” stays a headline'], ['Production gate in every interface', 'Done', 'Editor, CLI, generators; 14/14 browser checks'], ['Character Library v1 rc2 (24)', 'Blocked', 'Archive not in the workspace'], ['Print masters for characters', 'Open', 'Vector or print-size files from ChatGPT']].map(r => `<tr><td>${r[0]}</td><td><span class="chip" style="${r[1] === 'Approved' || r[1] === 'Resolved' || r[1] === 'Done' ? 'background:#111;color:#F5F3EF;border-color:#111' : r[1] === 'Blocked' ? 'color:#B3261E' : ''}">${r[1]}</span></td><td>${r[2]}</td></tr>`).join('')}</table></div></div>`);
 // 22 Correct / incorrect
 {
   const dd = await A.dosDonts();
@@ -359,7 +362,7 @@ pages.forEach((p, i) => { if (p.sec && p.sec !== 'toc' && !first[p.sec]) first[p
 const html = pages.map((p, i) => {
   const n = i + 1; const id = p.sec && p.sec !== 'toc' && first[p.sec] === n ? ` id="s${p.sec}"` : (p.sec === 'toc' ? ' id="contents"' : '');
   const dark = /dark|deep/.test(p.cls); const isCover = n === 1 || n === total;
-  const rh = isCover ? '' : `<div class="rh"><span class="sec">${p.sec && p.sec !== 'toc' ? `<b>${p.sec}</b>${SEC[p.sec]}` : 'Contents'}</span><span>EF Brand System · RC3</span></div>`;
+  const rh = isCover ? '' : `<div class="rh"><span class="sec">${p.sec && p.sec !== 'toc' ? `<b>${p.sec}</b>${SEC[p.sec]}` : 'Contents'}</span><span>EF Brand System 2.0</span></div>`;
   const rf = isCover ? '' : `<div class="rf">${mk(dark ? C.paper : C.ink, dark ? C.blue : C.ink, 13)}<span class="pn">${String(n).padStart(2, '0')} <span style="font-weight:400;opacity:.6">/ ${total}</span></span></div>`;
   const bm = p.sec && p.sec !== 'toc' && first[p.sec] === n ? `<h1 style="position:absolute;left:0;top:0;font-size:1px;line-height:1;color:transparent;margin:0">${p.sec} ${SEC[p.sec]}</h1>` : '';
   return `<section class="pg ${p.cls}"${id} data-n="${n}">${bm}${rh}${p.html}${rf}</section>`;

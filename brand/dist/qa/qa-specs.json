@@ -879,6 +879,27 @@
   "group": "neg"
  },
  {
+  "name": "neg_no_mark_product",
+  "headline": "Find|your fit.",
+  "label": "Concordantia",
+  "ground": "ink",
+  "format": "square",
+  "mode": "products",
+  "signature": "none",
+  "expect": "code:mark-required",
+  "group": "neg"
+ },
+ {
+  "name": "neg_wrong_character_meaning",
+  "headline": "Find|a way.",
+  "label": "Via minima",
+  "ground": "paper",
+  "format": "square",
+  "character": "EF-CHR-S01-03",
+  "expect": "code:semantic-mismatch",
+  "group": "neg"
+ },
+ {
   "name": "neg_noncanonical_label",
   "headline": "What|else?",
   "label": "Fortuna",

@@ -6,6 +6,8 @@
 export const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'by', 'for', 'and', 'or', 'is', 'it', 'its', 'your', 'my', 'we',
   'и', 'в', 'во', 'с', 'со', 'к', 'ко', 'на', 'не', 'по', 'о', 'об', 'от', 'до', 'из', 'за', 'у', 'а', 'но', 'что', 'как', 'это', 'ни', 'же']);
 
+import { scoreItem, THRESHOLD } from './ef-select.js';
+
 let EF = null, CATALOG = null, BASE = '';
 const imgCache = new Map();
 const fontCache = {};
@@ -86,8 +88,10 @@ export async function imageData(item) {
   if (imgCache.has(item.id)) return imgCache.get(item.id);
   const p = (async () => {
     const blob = await (await fetch(`${BASE}/characters/${item.file}`)).blob();
+    let sha = null;
+    try { const buf = await blob.arrayBuffer(); const h = await crypto.subtle.digest('SHA-256', buf); sha = [...new Uint8Array(h)].map(b => b.toString(16).padStart(2, '0')).join(''); } catch { /* no SubtleCrypto (insecure context): integrity stays unverified */ }
     const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-    return { url, w: item.px[0], h: item.px[1] };
+    return { url, w: item.px[0], h: item.px[1], sha };
   })();
   imgCache.set(item.id, p); return p;
 }
@@ -111,6 +115,24 @@ export const MODES = ['products', 'communication', 'editions', 'research', 'digi
 // Terms the author has ruled out of the canon. They may never appear as labels or in copy as scientific terms.
 export const REJECTED_TERMS = ['Alternativa'];
 const words = s => String(s || '').replace(/[|\n]/g, ' ');
+// Mark policy (Final Production Lock): the original ∂ρ mark is on by default on every product and communication card.
+// Only these formats may drop it, because the mark would fall under 16 px at their display size (120–240 px thumbnails).
+export const MARK_MODES = ['products', 'communication'];
+export const MARK_EXEMPT_FORMATS = ['gumroad-thumb'];
+// One normalisation for every production path (CLI, editor, generators, book): missing mode → communication,
+// missing signature → the mark where the policy requires it.
+export function normalize(spec) {
+  const s = { ...spec };
+  if (!s.mode) s.mode = 'communication';
+  if (s.signature == null && MARK_MODES.includes(s.mode) && !MARK_EXEMPT_FORMATS.includes(s.format)) s.signature = 'mark';
+  return s;
+}
+// Semantic fit of a character to the copy, with the same scoring the generator uses. A manual choice must pass it too;
+// an explicit, recorded override (spec.semanticOverride = { reason }) turns the block into a warning.
+export function semanticFit(item, spec) {
+  const r = scoreItem(item, { text: words(spec.headline) + ' ' + words(spec.sub), concept: spec.label });
+  return { ok: r.s >= THRESHOLD, score: r.s, why: r.why };
+}
 export function validate(spec) {
   const issues = []; const prod = spec.production === true; const strictLevel = prod ? 'error' : 'warn';
   const g = EF.grounds[spec.ground];
@@ -125,11 +147,37 @@ export function validate(spec) {
   if (spec.byline && spec.mode !== 'editions') issues.push({ level: 'error', code: 'authorship', msg: 'Authorship rule: the author name appears only on authored EF Editions (mode "editions"), never on communication or product cards.' });
   if (item && !item.compatible_grounds.includes(spec.ground)) issues.push({ level: 'error', code: 'forbidden-combination', msg: `${item.id} is not compatible with the ${spec.ground} ground (${item.fills.join('/')} fill or black details).` });
   if (item && item.approval.subject !== 'approved') issues.push({ level: 'error', code: 'unapproved-subject', msg: `${item.id}: subject not approved by the author.` });
-  if (item && item.approval.file !== 'approved') issues.push({ level: strictLevel, code: 'unapproved-asset', msg: `${item.id}: ${item.approval.file} file, not a production master. ${prod ? 'Production export blocked.' : 'Drafts only.'}` });
+  if (item && item.approval.file !== 'approved' && item.masters?.digital?.status !== 'approved') issues.push({ level: strictLevel, code: 'unapproved-asset', msg: `${item.id}: ${item.approval.file} file, not an approved digital or print master. ${prod ? 'Production export blocked.' : 'Drafts only.'}` });
   for (const t of REJECTED_TERMS) if (new RegExp(`\\b${t}\\b`, 'i').test(`${words(spec.label)} ${words(spec.headline)} ${words(spec.sub)} ${words(spec.eyebrow)}`)) issues.push({ level: 'error', code: 'rejected-term', msg: `"${t}" is not part of the EF canon (author decision). Use "What else?" as a communication headline without a Latin label.` });
   if (spec.label && EF.glossary && !EF.glossary.includes(spec.label) && !REJECTED_TERMS.includes(spec.label)) issues.push({ level: strictLevel, code: 'non-canonical-term', msg: `Label "${spec.label}" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision.` });
+  if (MARK_MODES.includes(spec.mode || 'communication') && !MARK_EXEMPT_FORMATS.includes(spec.format) && spec.signature !== 'mark' && !spec.markException) issues.push({ level: strictLevel, code: 'mark-required', msg: `The ∂ρ mark is required on ${spec.mode || 'communication'} cards (exempt formats: ${MARK_EXEMPT_FORMATS.join(', ')}).` });
+  if (item && spec.mode !== 'research' && (spec.headline || spec.label)) {
+    const fit = semanticFit(item, spec);
+    if (!fit.ok) {
+      const ov = spec.semanticOverride && String(spec.semanticOverride.reason || '').trim();
+      issues.push({ level: ov ? 'warn' : strictLevel, code: 'semantic-mismatch', msg: `${item.id} (${item.concept ? item.concept.latin : item.reference_card?.headline_en || item.action}) does not match this copy (score ${fit.score} < ${THRESHOLD}).${ov ? ` Override recorded: ${ov}` : ' Pick by meaning, or record spec.semanticOverride.reason.'}` });
+    }
+  }
   if (spec.format === 'gumroad-thumb' && spec.headline && words(spec.headline).length > 28) issues.push({ level: 'warn', code: 'thumb-length', msg: 'Thumbnail headline over 28 characters will not read at 120–240 px.' });
   return issues;
+}
+
+// Digital vs print masters. A digital master is approved per format after a quality check at the size it renders;
+// a print master (vector or high-resolution raster at the printed size) is needed only for print output.
+// Upscaling a raster is never treated as restoring detail.
+export function assetIssues(spec, item, L) {
+  if (!item || !L?.char) return [];
+  const prod = spec.production === true; const lvl = prod ? 'error' : 'warn'; const out = [];
+  const m = item.masters || {};
+  if (spec.output === 'print') {
+    if (m.print?.status !== 'approved') out.push({ level: lvl, code: 'print-master-missing', msg: `${item.id}: no approved print master (vector or raster at print size). Print export ${prod ? 'blocked' : 'is draft only'}.` });
+    return out;
+  }
+  const src = item.px ? Math.max(...item.px) : 0; const drawn = Math.max(L.char.w, L.char.h);
+  const d = m.digital || {};
+  if (d.status === 'approved' && !(d.formats || []).includes(spec.format)) out.push({ level: lvl, code: 'digital-format-unchecked', msg: `${item.id}: digital master not yet checked for the ${spec.format} format.` });
+  if (src && drawn > src * (d.max_upscale || 1)) out.push({ level: d.status === 'approved' ? lvl : 'warn', code: 'asset-resolution', msg: `${item.id}: drawn at ${Math.round(drawn)} px from a ${src} px source (×${(drawn / src).toFixed(2)}). Needs a larger master or a smaller placement.` });
+  return out;
 }
 
 // ---------- layout ----------
@@ -215,7 +263,8 @@ function wrap(text, maxW, size, weight) {
 const MARK = { vb: '94 -730 976 910' };
 export function setMarkPaths(p) { MARK.d = p.partial; MARK.r = p.rho; }
 
-export async function renderSVG(spec, { embedFonts = false } = {}) {
+export async function renderSVG(spec0, { embedFonts = false } = {}) {
+  const spec = normalize(spec0);
   const item = spec.character ? character(spec.character) : null;
   const im = item ? await imageData(item) : null;
   const L = layout(spec, im ? { ...im, item } : null);
@@ -242,7 +291,7 @@ export async function renderSVG(spec, { embedFonts = false } = {}) {
     t.push(`<svg x="${L.mark.x.toFixed(1)}" y="${L.mark.y.toFixed(1)}" width="${mw.toFixed(1)}" height="${L.mark.h.toFixed(1)}" viewBox="${MARK.vb}"><path d="${MARK.d}" fill="${g.headline}"/><path d="${MARK.r}" fill="${two ? EF.tokens['color.core.ef-blue'] : g.headline}"/></svg>`);
   }
   t.push('</svg>');
-  return { svg: t.join(''), layout: L, issues: validate(spec).concat(L.head.ok ? [] : [{ level: 'error', msg: 'Headline does not fit: shorten it or add a manual break with "|".' }]) };
+  return { svg: t.join(''), spec, layout: L, issues: validate(spec).concat(L.head.ok ? [] : [{ level: 'error', code: 'headline-fit', msg: 'Headline does not fit: shorten it or add a manual break with "|".' }], assetIssues(spec, item, L)) };
 }
 
 // ---------- exports (browser) ----------
@@ -276,4 +325,23 @@ export async function pdfFromJpeg(jpegBlob, W, H) {
   obj(5, () => push(`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`));
   const xref = len; push(`xref\n0 6\n0000000000 65535 f \n${[1, 2, 3, 4, 5].map(n => String(offs[n]).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(chunks, { type: 'application/pdf' });
+}
+
+// ---------- export gate ----------
+// The single export policy for every production path: editor, CLI, generators, book.
+// production (default) → any error blocks the file; draft → the file is allowed but its name starts with DRAFT_
+// and the SVG carries <metadata>EF-DRAFT</metadata>.
+export async function prepareExport(spec, { production = true, embedFonts = true } = {}) {
+  const r = await renderSVG({ ...spec, production }, { embedFonts });
+  const issues = [...r.issues];
+  const item = r.spec.character ? character(r.spec.character) : null;
+  if (item) {
+    const im = await imageData(item);
+    if (im && im.sha === null) issues.push({ level: production ? 'error' : 'warn', code: 'asset-integrity-unverified', msg: `${item.id}: SHA-256 could not be computed in this context.` });
+    else if (im && im.sha !== item.sha256) issues.push({ level: 'error', code: 'asset-integrity', msg: `${item.id}: file differs from the catalogue (SHA-256).` });
+  }
+  const errors = issues.filter(i => i.level === 'error');
+  const blocked = production && errors.length > 0;
+  const svg = production ? r.svg : r.svg.replace(/^(<svg[^>]*>)/, '$1<metadata>EF-DRAFT · not for production</metadata>');
+  return { ok: !blocked, production, prefix: production ? '' : 'DRAFT_', svg, spec: r.spec, layout: r.layout, issues, errors };
 }

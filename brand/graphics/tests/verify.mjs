@@ -17,7 +17,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
     : z === 1 ? (1 + w * t) * Math.exp(-w * t) : (() => { const q = Math.sqrt(z * z - 1), r1 = -w * (z - q), r2 = -w * (z + q); return (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1); })();
   const settle = z => { let last = 0; for (let i = 0; i <= 1200000; i++) { const t = i * 1e-5; if (Math.abs(x(z, t)) >= 0.02) last = t; } return last; };
   const st = D['01'].zeta.map(settle);
-  st.forEach((v, i) => ok('01', `settling time ζ=${D['01'].zeta[i]}: printed ${D['01'].settling_periods_shown[i]}`, near(v, D['01'].settling_periods_shown[i], 0.005), v.toFixed(4)));
+  st.forEach((v, i) => ok('01', `settling time ζ=${D["01"].zeta[i]} (periods T₀): printed ${D['01'].settling_periods_shown[i]}`, near(v, D['01'].settling_periods_shown[i], 0.005), v.toFixed(4)));
   ok('01', 'critical damping settles first', st[1] < st[0] && st[1] < st[2], st.map(v => v.toFixed(3)).join(' / '));
   ok('01', 'drawn curves match closed form (max |Δx|)', D['01'].series.every(s => s.t.every((t, j) => near(s.x[j], x(s.zeta, t), 1e-12))), 'tol 1e-12');
   ok('01', '6.11 lies beyond the drawn interval [0, 4] — must be stated on the sheet', st[0] > D['01'].interval_shown[1], `${st[0].toFixed(2)} > 4`);

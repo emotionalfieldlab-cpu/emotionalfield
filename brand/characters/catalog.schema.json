@@ -15,6 +15,7 @@
           "file": { "type": "string" },
           "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
           "approval": { "type": "object", "required": ["subject", "file"], "properties": { "subject": { "enum": ["approved", "proposed", "rejected", "retired"] }, "file": { "enum": ["approved", "prototype", "proposed", "rejected", "retired"] } } },
+          "masters": { "type": "object", "properties": { "digital": { "type": "object", "properties": { "status": { "enum": ["approved", "pending-check", "prototype", "rejected"] }, "formats": { "type": "array", "items": { "type": "string" } }, "max_upscale": { "type": "number" } } }, "print": { "type": "object", "properties": { "status": { "enum": ["approved", "pending", "missing"] } } } } },
           "action": { "type": "string" }, "emotion": { "type": "string" },
           "semantic_tags": { "type": "array", "items": { "type": "string" }, "minItems": 3 },
           "concept": { "type": ["object", "null"], "properties": { "latin": { "type": "string" }, "section": { "type": "string", "pattern": "^§" } } },

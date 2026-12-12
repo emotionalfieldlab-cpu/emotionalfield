@@ -50,3 +50,22 @@ Supersedes the RC2 table above where they differ.
 | A12 | Graphic Language RC3b, seven rules, three modes | **Approved by the author** as art standard; no further redesign cycle | graphics/ |
 | A13 | Character Library v1 rc2 (24 characters) | **BLOCKED**: archive not readable from the workspace | — |
 | A14 | Brand book p.22 restriction (three fills, no angry faces) | **Removed**: six fills, full range of expressions | book/edition.html §11 |
+
+
+## 2.0 Final Production Lock (12.12.2026)
+
+Source: independent audit of RC3 (ChatGPT) and its Final Production Lock, forwarded by the author with her note that the scientific figures were not yet stylish. Supersedes the RC3 table where they differ.
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| A1 | Visual identity RC3 (Bold Editorial, mark, palette, DM Sans) | Approved by the audit; author's verdict: identity can be approved | book |
+| A2 | Onest for Cyrillic | Accepted per Final Production Lock, keep display check | fonts/fonts.css |
+| A3 | Functional colours EF Blue Deep and greys | Accepted | tokens |
+| A4 | Two-tone light mark | Closed: monochrome on light grounds | logo/ |
+| A5 | Alternativa | Resolved | catalogue, gate |
+| A6 | Character fills and resolution | Split into digital and print masters | catalog.json `masters` |
+| A8 | Website RC3 design | Accepted; production build ready; **publication needs a separate author decision** | EF_Site_production_build.zip |
+| A10 | Book covers and spines | Approved; spine width from printer spec; 4.2 mm mark exception | editions/spines.html |
+| A12 | Graphic Language RC3b | Approved art standard; Scientific Figures restyled inside it | graphics/ |
+| A13 | Character Library v1 rc2 (24) | **BLOCKED**: archive not readable from the production workspace | catalog.json `library_v1_rc2` |
+| A15 | Print masters for characters | Open: vector or print-size files from ChatGPT | — |

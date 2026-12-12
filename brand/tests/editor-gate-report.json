@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-12T15:08:47.207Z",
+ "passed": 14,
+ "failed": 0,
+ "results": [
+  {
+   "name": "editor shows semantic mismatch as a production error",
+   "ok": true,
+   "detail": "Production export blocked: 2 error(s)."
+  },
+  {
+   "name": "editor disables export buttons while errors exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "editor refuses the PNG export even if the button is forced",
+   "ok": true,
+   "detail": "no file"
+  },
+  {
+   "name": "editor refuses the SVG export",
+   "ok": true,
+   "detail": "no file"
+  },
+  {
+   "name": "draft export is named DRAFT_",
+   "ok": true,
+   "detail": "DRAFT_EF_find-a-way_square_paper.png"
+  },
+  {
+   "name": "draft SVG is named DRAFT_",
+   "ok": true,
+   "detail": "DRAFT_EF_find-a-way_square_paper.svg"
+  },
+  {
+   "name": "editor blocks a product card without the ∂ρ mark",
+   "ok": true,
+   "detail": "Production export blocked: 1 error(s)."
+  },
+  {
+   "name": "engine adds the mark by default on communication cards",
+   "ok": true,
+   "detail": "mark"
+  },
+  {
+   "name": "thumbnail format is exempt from the mark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "production blocks a wrong character on meaning alone",
+   "ok": true,
+   "detail": "semantic-mismatch"
+  },
+  {
+   "name": "a recorded override turns the block into a warning",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "matching character with approved file exports in production",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drafts carry DRAFT_ prefix and SVG metadata",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "print output needs an approved print master",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

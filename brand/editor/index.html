@@ -67,7 +67,11 @@ input[type=range]{width:100%;accent-color:#B8D4F0}
     </div>
     <div class="row2">
       <label class="chk"><input type="checkbox" name="flip"> Mirror character</label>
-      <label class="ef-field"><span>Signature</span><select class="ef-select" name="signature"><option value="none">None</option><option value="mark">∂ρ mark</option><option value="url">emotionalfield.org</option></select></label>
+      <label class="ef-field"><span>Signature</span><select class="ef-select" name="signature"><option value="mark" selected>∂ρ mark (required)</option><option value="url">emotionalfield.org</option><option value="none">None (thumbnails only)</option></select></label>
+    </div>
+    <div class="row2">
+      <label class="chk"><input type="checkbox" name="draft"> Draft: allow export with issues, files named DRAFT_</label>
+      <label class="ef-field"><span>Override reason (manual character)</span><input class="ef-input" name="overrideReason" placeholder="Only if the character is chosen against the meaning check"></label>
     </div>
   </form>
   <section class="stage">
@@ -90,7 +94,7 @@ const $ = (s) => document.querySelector(s); const f = $('#f');
 $('#ver').textContent = EF.version;
 $('#brand').innerHTML = `<svg viewBox="${EF.mark.viewBox}" aria-label="EF"><path d="${EF.mark.partial}" fill="#F5F3EF"/><path d="${EF.mark.rho}" fill="#B8D4F0"/></svg><span style="padding-left:14px;border-left:1px solid rgba(255,255,255,.15)">Brand System</span>`;
 const LABELS = ['', ...EF.glossary];
-$('#label').innerHTML = LABELS.map(l => `<option value="${l}">${l || '— none —'}</option>`).join('') + '<option value="Alternativa">Alternativa (not canonical)</option>';
+$('#label').innerHTML = LABELS.map(l => `<option value="${l}">${l || '— none —'}</option>`).join('') ;
 $('#format').innerHTML = Object.entries(EF.formats).map(([k, v]) => `<option value="${k}">${k} · ${v.w}×${v.h}</option>`).join('');
 const GROUNDS = Object.keys(EF.grounds);
 let ground = 'ink', manualChar = 'EF-CHR-S01-01';
@@ -103,8 +107,10 @@ if (!qs.has('label')) f.elements.label.value = 'Via minima';
 function spec() {
   const d = Object.fromEntries(new FormData(f));
   return { headline: d.headline, label: d.label, eyebrow: d.eyebrow || undefined, sub: d.sub || undefined, format: d.format, mode: d.mode, ground,
-    characterScale: +d.characterScale, headlineScale: +d.headlineScale, flip: !!d.flip, signature: d.signature, lang: d.lang, auto: !!d.auto };
+    characterScale: +d.characterScale, headlineScale: +d.headlineScale, flip: !!d.flip, signature: d.signature, lang: d.lang, auto: !!d.auto,
+    semanticOverride: d.overrideReason ? { reason: d.overrideReason } : undefined };
 }
+const isDraft = () => f.elements.draft.checked;
 let last = null, seq = 0;
 async function draw() {
   const my = ++seq; const s = spec();
@@ -121,12 +127,14 @@ async function draw() {
   }).join('');
   $('#why').textContent = sel ? (sel.pick ? `Auto: ${sel.pick.id} (score ${sel.ranked[0].score}: ${sel.ranked[0].why.join(', ')})` : `Auto: no approved character fits this meaning on this ground — request below.`) : '';
   $('#reqbox').hidden = !(sel && !sel.pick); if (sel && !sel.pick) $('#req').textContent = JSON.stringify(sel.request, null, 2);
-  const { svg, issues, layout } = await E.renderSVG(s);
+  const { svg, issues, layout } = await E.renderSVG({ ...s, production: !isDraft() });
   if (my !== seq) return;
   $('#view').innerHTML = svg; last = { s, layout };
   $('#dim').textContent = `${layout.W}×${layout.H} px · headline ${Math.round(layout.head.size)} px, ${layout.head.lines.length} line(s)`;
-  $('#issues').innerHTML = issues.map(i => `<div class="${i.level}">${i.level === 'error' ? 'Fix: ' : 'Note: '}${i.msg}</div>`).join('');
-  const p = new URLSearchParams(); for (const [k, v] of Object.entries(s)) if (v !== undefined && v !== '' && k !== 'auto') p.set(k, typeof v === 'boolean' ? (v ? 1 : 0) : v); p.set('auto', s.auto ? 1 : 0);
+  const nErr = issues.filter(i => i.level === 'error').length;
+  $('#issues').innerHTML = `<div class="${nErr ? 'error' : ''}">${isDraft() ? 'Draft: files are named DRAFT_ and are not for production.' : nErr ? `Production export blocked: ${nErr} error(s).` : 'Production check passed.'}</div>` + issues.map(i => `<div class="${i.level}">${i.level === 'error' ? 'Fix: ' : 'Note: '}${i.msg}</div>`).join('');
+  document.querySelectorAll('.bar .ef-btn').forEach(b => { b.disabled = !!nErr && !isDraft() && b.dataset.x !== 'spec'; });
+  const p = new URLSearchParams(); for (const [k, v] of Object.entries(s)) if (v !== undefined && v !== '' && k !== 'auto' && typeof v !== 'object') p.set(k, typeof v === 'boolean' ? (v ? 1 : 0) : v); p.set('auto', s.auto ? 1 : 0);
   history.replaceState(null, '', '?' + p);
 }
 f.addEventListener('input', draw);
@@ -134,17 +142,20 @@ $('#grounds').addEventListener('click', e => { const b = e.target.closest('butto
 $('#chars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; manualChar = b.dataset.c || null; f.elements.auto.checked = false; draw(); });
 const TR = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya' };
 const slug = () => [...(last.s.headline || 'card').toLowerCase()].map(c => TR[c] ?? c).join('').replace(/[|\n]/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + `_${last.s.format}_${last.s.ground}`;
-const save = (blob, ext) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `EF_${slug()}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+let PREFIX = '';
+const save = (blob, ext) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${PREFIX}EF_${slug()}.${ext}`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 document.querySelector('.bar').addEventListener('click', async e => {
   const x = e.target.dataset?.x; if (!x || !last) return;
-  const { svg } = await E.renderSVG(last.s, { embedFonts: true }); const { W, H } = last.layout;
+  if (x === 'spec') { PREFIX = ''; return save(new Blob([JSON.stringify(last.s, null, 2)], { type: 'application/json' }), 'json'); }
+  const ex = await E.prepareExport(last.s, { production: !isDraft() });
+  if (!ex.ok) { $('#issues').insertAdjacentHTML('afterbegin', `<div class="error">Export refused: ${ex.errors.map(e => e.code).join(', ')}. Fix the errors or switch to Draft.</div>`); return; }
+  PREFIX = ex.prefix; const svg = ex.svg; const { W, H } = ex.layout;
   if (x === 'svg') save(new Blob([svg], { type: 'image/svg+xml' }), 'svg');
   if (x === 'png') save(await E.rasterize(svg, W, H), 'png');
   if (x === 'png2') save(await E.rasterize(svg, W, H, { scale: 2 }), '@2x.png');
   if (x === 'webp') save(await E.rasterize(svg, W, H, { type: 'image/webp', quality: 0.92 }), 'webp');
   if (x === 'html') save(new Blob([E.htmlDoc(svg, last.s.headline)], { type: 'text/html' }), 'html');
   if (x === 'pdf') save(await E.pdfFromJpeg(await E.rasterize(svg, W, H, { scale: 2, type: 'image/jpeg', quality: 0.95 }), W, H), 'pdf');
-  if (x === 'spec') save(new Blob([JSON.stringify(last.s, null, 2)], { type: 'application/json' }), 'json');
 });
 await draw(); document.body.dataset.ready = "1";
 </script>

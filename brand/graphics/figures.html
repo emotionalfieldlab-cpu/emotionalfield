@@ -33,8 +33,8 @@ svg .mono{font-family:'DM Mono',monospace}
 <div id="out"></div>
 <div id="tip"></div>
 <script type="module">
-const C = { ink: '#111111', paper: '#F5F3EF', mute: '#5C5A55', grid: '#D9D6CF', cat: ['#035590', '#883500', '#0A9298', '#911756', '#667C03', '#5A39A0'] };
-const DIV = ['#035590', '#2F6FAE', '#6E9BCC', '#A9C4E3', '#DCE7F2', '#F6DCCB', '#EDB48E', '#D9834B', '#B65A1C', '#883500']; // blue ↔ orange, 10 bands of Δφ = 0.3 around 0
+const C = { ink: '#111111', paper: '#F5F3EF', mute: '#5C5A55', grid: '#D9D6CF', cat: ['#6F4FE6', '#E8590C', '#00939F', '#6B8F00', '#D6337A', '#1F6FD1'] };
+const DIV = ['#005E66', '#008A95', '#2FB6C1', '#7FD8DF', '#C4EEF1', '#FBD5BC', '#F5A372', '#E8732F', '#C8500A', '#9A3A00']; // cyan ↔ orange (EF expressive poles), 10 bands of Δφ = 0.3 around 0
 const W = 1200, H = 760, L = 120, R = 60, T = 96, B = 108;
 const f1 = v => (+v).toFixed(1), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
@@ -42,7 +42,8 @@ const P = (pts, X, Y) => pts.map((p, i) => (i ? 'L' : 'M') + f1(X(p[0])) + ' ' +
 const get = n => fetch(`data/EF_Graphic_${n}.json`).then(r => r.json());
 const tipAttr = t => `data-tip="${esc(t)}"`;
 const pill = (x, y, t) => { const w = t.length * 9 + 24; return `<rect x="${x - w}" y="${y - 20}" width="${w}" height="28" rx="14" fill="${C.ink}"/><text class="mono" x="${x - w / 2}" y="${y - 1}" font-size="13" font-weight="500" letter-spacing="1.6" fill="${C.paper}" text-anchor="middle">${t}</text>`; };
-function head(letter, title, tag) { return `<text x="0" y="34" font-size="30" font-weight="700" letter-spacing="-.6" fill="${C.ink}">${esc(title)}</text>${pill(W, 30, tag)}`; }
+const KIND = { a: 'Mathematical dependence', b: 'Comparison', c: 'Distribution', d: 'Spatial field', e: 'Network', f: 'Transformation' };
+function head(letter, title, tag) { const n = '0' + (letter.charCodeAt(0) - 96); return `<text class="mono" x="0" y="12" font-size="12.5" letter-spacing="2" fill="${C.mute}">EF · FIGURE ${n} · ${KIND[letter].toUpperCase()}</text><text x="-1" y="52" font-size="36" font-weight="700" letter-spacing="-1.2" fill="${C.ink}">${esc(title)}</text><rect x="0" y="66" width="44" height="5" fill="${C.ink}"/>${pill(W, 48, tag)}`; }
 function axes({ X, Y, xt, yt, xl, yl, x0 = L, x1 = W - R, y0 = H - B, y1 = T, fmtx = v => v, fmty = v => v }) {
   let s = '';
   for (const v of yt) s += `<line x1="${x0}" x2="${x1}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${C.grid}" stroke-width="1"/><text x="${x0 - 12}" y="${f1(Y(v) + 5)}" font-size="16" fill="${C.ink}" text-anchor="end">${fmty(v)}</text>`;
@@ -83,12 +84,12 @@ function add(no, body, cap, data, h) { figs.push(`<figure id="f${no}">${svg(body
 { const d = await get('03-distribution'); const n = d.n, bw = d.bin; const X = sc(-3, 4, L, W - R), Y = sc(0, 0.55, H - B, T);
   const N = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
   let b = head('c', 'A sample of 20,000 converges on its density', 'SIMULATED') + axes({ X, Y, xt: [-3, -2, -1, 0, 1, 2, 3, 4], yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5], xl: 'x', yl: 'probability density', fmtx: v => String(v).replace('-', '−'), fmty: v => v.toFixed(1) });
-  d.counts.forEach((c, k) => { const a = d.bin_start + k * bw, h = c / n / bw; b += `<rect x="${f1(X(a) + 1)}" y="${f1(Y(h))}" width="${f1(X(a + bw) - X(a) - 2)}" height="${f1(Y(0) - Y(h))}" fill="${C.cat[0]}" fill-opacity=".35" ${tipAttr(`[${a.toFixed(1)}, ${(a + bw).toFixed(1)})\n${c} draws\ndensity ${h.toFixed(3)}`)}/>`; });
+  d.counts.forEach((c, k) => { const a = d.bin_start + k * bw, h = c / n / bw; b += `<rect x="${f1(X(a) + 1)}" y="${f1(Y(h))}" width="${f1(X(a + bw) - X(a) - 2)}" height="${f1(Y(0) - Y(h))}" fill="#A78BFA" ${tipAttr(`[${a.toFixed(1)}, ${(a + bw).toFixed(1)})\n${c} draws\ndensity ${h.toFixed(3)}`)}/>`; });
   const xs = Array.from({ length: 701 }, (_, i) => -3 + i * 0.01);
   b += `<path d="${P(xs.map(x => [x, 0.6 * N(x, -1, 0.5)]), X, Y)}" fill="none" stroke="${C.cat[1]}" stroke-width="2.5" stroke-dasharray="8 6"/><path d="${P(xs.map(x => [x, 0.4 * N(x, 1.5, 0.8)]), X, Y)}" fill="none" stroke="${C.cat[2]}" stroke-width="2.5" stroke-dasharray="8 6"/>`;
   b += `<path d="${P(xs.map(x => [x, 0.6 * N(x, -1, 0.5) + 0.4 * N(x, 1.5, 0.8)]), X, Y)}" fill="none" stroke="${C.ink}" stroke-width="3"/>`;
   b += `<text x="${f1(X(-1.55))}" y="${f1(Y(0.42))}" font-size="17" font-weight="700" fill="${C.cat[1]}" text-anchor="end">w₁ = 0.6 · N(−1, 0.5²)</text><text x="${f1(X(2.45))}" y="${f1(Y(0.21))}" font-size="17" font-weight="700" fill="${C.cat[2]}">w₂ = 0.4 · N(1.5, 0.8²)</text>`;
-  b += `<rect x="${W - R - 330}" y="${T}" width="22" height="14" fill="${C.cat[0]}" fill-opacity=".35"/><text x="${W - R - 300}" y="${T + 13}" font-size="16" fill="${C.ink}">histogram, bin 0.1, n = 20,000</text><line x1="${W - R - 330}" x2="${W - R - 308}" y1="${T + 36}" y2="${T + 36}" stroke="${C.ink}" stroke-width="3"/><text x="${W - R - 300}" y="${T + 42}" font-size="16" fill="${C.ink}">exact mixture density</text>`;
+  b += `<rect x="${W - R - 330}" y="${T}" width="22" height="14" fill="#A78BFA"/><text x="${W - R - 300}" y="${T + 13}" font-size="16" fill="${C.ink}">histogram, bin 0.1, n = 20,000</text><line x1="${W - R - 330}" x2="${W - R - 308}" y1="${T + 36}" y2="${T + 36}" stroke="${C.ink}" stroke-width="3"/><text x="${W - R - 300}" y="${T + 42}" font-size="16" fill="${C.ink}">exact mixture density</text>`;
   add('03', b, 'Two-component Gaussian mixture; 20,000 draws, mulberry32 + Box–Muller, seed 20261212. Dashed: weighted components; solid: their sum. Demonstration of standard mathematics, not an EF result.', '03-distribution'); }
 
 // F4 — banded potential with numeric colour scale, equal aspect
@@ -128,12 +129,12 @@ function add(no, body, cap, data, h) { figs.push(`<figure id="f${no}">${svg(body
 
 // F6 — four equal panels, same spatial scale, numeric class bounds
 { const d = await get('06-transformation'); const n = d.n, ps = 250, gap = 26, x0 = 0, y0 = 120;
-  const tile = s => { const cv = document.createElement('canvas'); cv.width = n; cv.height = n; const c = cv.getContext('2d'); const img = c.createImageData(n, n); for (let k = 0; k < n * n; k++) { const v = s.v[k]; img.data.set([...(v > 0.26 ? [17, 17, 17] : v > 0.12 ? [90, 57, 160] : [214, 236, 240]), 255], k * 4); } c.putImageData(img, 0, 0); return cv.toDataURL(); };
+  const tile = s => { const cv = document.createElement('canvas'); cv.width = n; cv.height = n; const c = cv.getContext('2d'); const img = c.createImageData(n, n); for (let k = 0; k < n * n; k++) { const v = s.v[k]; img.data.set([...(v > 0.26 ? [17, 17, 17] : v > 0.12 ? [111, 79, 230] : [196, 238, 241]), 255], k * 4); } c.putImageData(img, 0, 0); return cv.toDataURL(); };
   let b = head('f', 'Six seeds become a labyrinth', 'NUMERICAL');
   d.snaps.forEach((s, i) => { const x = x0 + i * (ps + gap); b += `<image href="${tile(s)}" x="${x}" y="${y0}" width="${ps}" height="${ps}" style="image-rendering:pixelated"/><rect x="${x}" y="${y0}" width="${ps}" height="${ps}" fill="none" stroke="${C.ink}"/><text x="${x}" y="${y0 - 14}" font-size="18" font-weight="700">t = ${s.t.toLocaleString('en')}</text>`; });
   const sb = 40 * ps / n; b += `<line x1="0" x2="${f1(sb)}" y1="${y0 + ps + 30}" y2="${y0 + ps + 30}" stroke="${C.ink}" stroke-width="4"/><text x="${f1(sb + 12)}" y="${y0 + ps + 36}" font-size="15">40 grid cells · all panels share one scale, domain 160 × 160, periodic</text>`;
   const ly = y0 + ps + 90; b += `<text x="0" y="${ly}" font-size="16" font-weight="700">inhibitor concentration v</text>`;
-  [['#D6ECF0', 'v ≤ 0.12'], ['#5A39A0', '0.12 < v ≤ 0.26'], ['#111111', 'v > 0.26']].forEach(([c2, t], k) => b += `<rect x="${k * 220}" y="${ly + 16}" width="26" height="20" fill="${c2}" stroke="${C.ink}"/><text x="${k * 220 + 36}" y="${ly + 32}" font-size="16">${t}</text>`);
+  [['#C4EEF1', 'v ≤ 0.12'], ['#6F4FE6', '0.12 < v ≤ 0.26'], ['#111111', 'v > 0.26']].forEach(([c2, t], k) => b += `<rect x="${k * 220}" y="${ly + 16}" width="26" height="20" fill="${c2}" stroke="${C.ink}"/><text x="${k * 220 + 36}" y="${ly + 32}" font-size="16">${t}</text>`);
   const tb = ly + 90; b += `<text x="0" y="${tb}" font-size="16" font-weight="700">share of the domain</text>`;
   d.snaps.forEach((s, i) => { const c = [0, 0, 0]; for (const v of s.v) c[v > 0.26 ? 2 : v > 0.12 ? 1 : 0]++; const x = i * (ps + gap); b += `<text x="${x}" y="${tb + 30}" font-size="15" fill="${C.mute}">${c.map(z => (z / (n * n) * 100).toFixed(1) + ' %').join('  ·  ')}</text>`; });
   add('06', b, `Gray–Scott reaction–diffusion, F = ${d.F}, k = ${d.k}, Du = ${d.Du}, Dv = ${d.Dv}, explicit Euler, Δt = 1, periodic 160 × 160 grid, six seeded squares (seed 20261212). Pixels are grid cells, not interpolated. Demonstration of standard mathematics, not an EF result.`, '06-transformation', 640); }

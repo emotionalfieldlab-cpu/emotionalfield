@@ -24,3 +24,14 @@ First release candidate of EF Brand System 2.0, for the author's strategic appro
 - Brand book print edition (book/edition.html, dist/EF_Brand_Book_RC3.pdf): 46 fixed A4-landscape pages, 7 parts, 23 chapters, contents with links, running heads, page numbers, PDF bookmarks. Graphic Language, figures, spines and site integrated. Character style lock corrected: six expressive fills, full range of expressions.
 - viz/ (RC2 visualization gallery) is superseded by graphics/ for every new figure.
 - Character Library v1 rc2 (24): BLOCKED, archive not readable from the workspace.
+
+## 2.0.0 · 12.12.2026 · Final Production Lock
+- One export policy for every interface: `prepareExport()` used by the editor and the CLI; the editor blocks production export on any error, drafts are `DRAFT_` with `EF-DRAFT` metadata; SHA-256 of characters checked in the browser too. Browser test `tests/editor-gate.browser.mjs` 14/14.
+- ∂ρ mark on by default on product and communication cards; `mark-required` blocks production; `gumroad-thumb` exempt.
+- Semantic check for manual character choice (`semantic-mismatch`); recorded override only. Brand book p.36 fixed (Find a way. now uses EF-CHR-S01-01).
+- Character masters: `masters.digital` / `masters.print` in the catalogue and schema; `print-master-missing`, `asset-resolution`, `digital-format-unchecked` checks.
+- Scientific Figures restyled inside RC3b: EF data palette (validated for CVD and contrast), EF micro label, title and rule. Oscillator settling labelled in periods t / T₀ (book pp. 20, 26).
+- Spines: width from printer's specification (factor for mock-ups only); 4.2 mm mark exception with measured stroke 0.36–0.42 mm.
+- Website: full production build, 87 pages in one system; links, canonical, sitemap, robots checked; no `noindex` in production; 0 overflow and 0 JS errors at 1440 and 390 px.
+- Brand book: `dist/EF_Brand_Book_2.0_FINAL.pdf`.
+- Character Library v1 rc2 (24): still BLOCKED, archive not readable from the production workspace.

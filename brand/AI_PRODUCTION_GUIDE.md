@@ -66,3 +66,15 @@ Then run `node --test brand/tests/*.test.mjs` (Claude). Only the author moves `a
 - **Characters on grounds.** Fill-to-ground ΔE ≥ 60 (catalogue `rules.fill_ground_rule`). New cats for Mint, Violet and Orange grounds are requested from ChatGPT through `characters/requests/`.
 - **Authorship.** The author name appears only on authored EF Editions (mode `editions`). The engine rejects a byline on any other mode.
 - **Charts.** Use `viz/` (grammar, palettes, renderer). Title states the finding; one-line method; provenance tag EXACT / COMPUTED / SIMULATED; seeds printed; CSV export. Chart marks use the data palette (`tokens → data`), never the neon ground values. No dual axes. Conditional or illustrative data must be labelled on the figure itself.
+
+## 2.0 Final Production Lock (12.12.2026)
+
+The design is closed. Apply it; do not redesign.
+
+1. **One export policy.** Every production path (editor, `cli/render.mjs`, generators, scripts) exports through `prepareExport()` in `lib/ef-card.js`. Production is the default: any error blocks the file. Drafts are allowed only as `DRAFT_…` files with `EF-DRAFT` metadata, never in releases.
+2. **Mark.** The ∂ρ mark is on by default on product and communication cards (`normalize()`). Only `gumroad-thumb` may drop it. Never put the author's name on these cards.
+3. **Meaning.** A manually chosen character must pass the same meaning check as automatic selection (`semanticFit`, score ≥ 6). If art direction needs an exception, record `semanticOverride.reason` in the spec; it is kept in the report.
+4. **Assets.** `masters.digital` is approved per format after a quality check at render size; `masters.print` (vector or print-size raster) is needed only when `output: "print"`. Never present an upscaled raster as restored detail.
+5. **Spines.** Width comes from the printer's specification; `pages × 0.0572 mm` is for mock-ups only. The 4.2 mm spine mark is a documented exception to the 6 mm print minimum and needs a printed proof.
+6. **Figures.** Scientific Figures use the validated EF data palette (`#6F4FE6 #E8590C #00939F #6B8F00 #D6337A #1F6FD1` on paper). Time on the oscillator is in periods of the undamped system (t / T₀).
+7. **Checks before delivery.** `node --test tests/*.test.mjs` · `node cli/qa.mjs` · `node tests/editor-gate.browser.mjs` · `node graphics/tests/verify.mjs` · site: `npm run build && npm run check`.

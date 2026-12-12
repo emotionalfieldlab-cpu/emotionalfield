@@ -15,7 +15,12 @@
       {
         "level": "error",
         "code": "unapproved-asset",
-        "msg": "EF-CHR-S01-01: prototype file, not a production master. Production export blocked."
+        "msg": "EF-CHR-S01-01: prototype file, not an approved digital or print master. Production export blocked."
+      },
+      {
+        "level": "warn",
+        "code": "asset-resolution",
+        "msg": "EF-CHR-S01-01: drawn at 597 px from a 315 px source (×1.89). Needs a larger master or a smaller placement."
       }
     ]
   },
@@ -36,6 +41,26 @@
         "level": "error",
         "code": "non-canonical-term",
         "msg": "Label \"Fortuna\" is not a canonical Latin term (EF_GLOSSARY.json). New Latin terms need the author's decision."
+      }
+    ]
+  },
+  {
+    "name": "gate_no_mark_product",
+    "production": true,
+    "exported": false,
+    "character": null,
+    "W": 1080,
+    "H": 1080,
+    "headline_lines": [
+      "Find",
+      "your fit."
+    ],
+    "headline_px": 157,
+    "issues": [
+      {
+        "level": "error",
+        "code": "mark-required",
+        "msg": "The ∂ρ mark is required on products cards (exempt formats: gumroad-thumb)."
       }
     ]
   },

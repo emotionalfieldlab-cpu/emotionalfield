@@ -1,1063 +1,1216 @@
 {
-  "$schema": "./catalog.schema.json",
-  "catalog": "EF Character Library",
-  "version": "1.1.0-rc.2",
-  "updated": "2026-12-12",
-  "owner": "ChatGPT (Creative Assets); catalog maintained by Claude (Production)",
-  "drive_folder": "https://drive.google.com/drive/folders/1x6NzT4YqlJY51tRHhfwDVbNiaTySfEfq",
-  "rules": {
-    "generation": "Claude never draws, generates or sources characters. Missing subject → asset request to ChatGPT (characters/requests/).",
-    "production_use": "Only approval.file == 'approved' in commercial releases; 'prototype' allowed in drafts and brand book.",
-    "fill_tokens": {
-      "lime": "#D4FF00",
-      "pink": "#FF80B5",
-      "cyan": "#00E5EF",
-      "outline": "#111111",
-      "paper": "#F5F3EF",
-      "mint": "#65FFBA",
-      "violet": "#A78BFA",
-      "orange": "#FF7833"
-    },
-    "measured_fills_S01": {
-      "lime": "≈#E0F800",
-      "pink": "≈#FC82B0",
-      "cyan": "≈#00F2FC",
-      "note": "Sheet S01 fills drift from tokens; production assets should use token fills."
-    },
-    "fill_ground_rule": "A character may sit on a ground only if every fill differs from the ground by CIELAB ΔE ≥ 60 (computed in RC2). Blocked: cyan on mint (42), pink on violet (51), any fill on its own colour."
+ "$schema": "./catalog.schema.json",
+ "catalog": "EF Character Library",
+ "version": "1.1.0-rc.2",
+ "updated": "2026-12-12",
+ "owner": "ChatGPT (Creative Assets); catalog maintained by Claude (Production)",
+ "drive_folder": "https://drive.google.com/drive/folders/1x6NzT4YqlJY51tRHhfwDVbNiaTySfEfq",
+ "rules": {
+  "generation": "Claude never draws, generates or sources characters. Missing subject → asset request to ChatGPT (characters/requests/).",
+  "production_use": "Production export needs approval.file == 'approved' or masters.digital.status == 'approved' for the format; print needs masters.print.status == 'approved'. Prototypes: drafts (DRAFT_) and the brand book only.",
+  "fill_tokens": {
+   "lime": "#D4FF00",
+   "pink": "#FF80B5",
+   "cyan": "#00E5EF",
+   "outline": "#111111",
+   "paper": "#F5F3EF",
+   "mint": "#65FFBA",
+   "violet": "#A78BFA",
+   "orange": "#FF7833"
   },
-  "items": [
-    {
-      "id": "EF-CHR-S01-01",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-01.png",
-      "sha256": "4ea437e3792e0934a092888d781f053b5d3c8a1d6200277adb8e7a77a88e7a4c",
-      "px": [
-        312,
-        315
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 1,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "squeezing through a narrow gap in a door",
-      "emotion": "unbothered, deadpan",
-      "semantic_tags": [
-        "path",
-        "opening",
-        "door",
-        "shortcut",
-        "least effort",
-        "ease",
-        "find a way",
-        "workaround"
-      ],
-      "concept": {
-        "latin": "Via minima",
-        "section": "§8.5",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [
-        "Permeabilitas"
-      ],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 0.99,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime"
-      ],
-      "compatible_grounds": [
-        "ink",
-        "deep",
-        "paper",
-        "pink",
-        "cyan",
-        "mint",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Find a way.",
-        "headline_ru_draft": "Найди путь.",
-        "label": "Via minima",
-        "ground": "ink"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "путь",
-        "выход",
-        "проход",
-        "лазейка",
-        "проще"
-      ]
+  "measured_fills_S01": {
+   "lime": "≈#E0F800",
+   "pink": "≈#FC82B0",
+   "cyan": "≈#00F2FC",
+   "note": "Sheet S01 fills drift from tokens; production assets should use token fills."
+  },
+  "fill_ground_rule": "A character may sit on a ground only if every fill differs from the ground by CIELAB ΔE ≥ 60 (computed in RC2). Blocked: cyan on mint (42), pink on violet (51), any fill on its own colour.",
+  "masters": "Two statuses per asset. Digital master: approved per format after a quality check at the size it renders (masters.digital.formats). Print master: vector or high-resolution raster at the printed size, needed only for print output (spec.output = 'print'). A missing print master never blocks digital use; upscaling is never presented as restored detail.",
+  "semantic_fit": "Manual and automatic choices pass the same meaning check (lib/ef-select.js scoreItem ≥ THRESHOLD). In production a mismatch blocks export unless spec.semanticOverride.reason is recorded."
+ },
+ "items": [
+  {
+   "id": "EF-CHR-S01-01",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-01.png",
+   "sha256": "4ea437e3792e0934a092888d781f053b5d3c8a1d6200277adb8e7a77a88e7a4c",
+   "px": [
+    312,
+    315
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 1,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "squeezing through a narrow gap in a door",
+   "emotion": "unbothered, deadpan",
+   "semantic_tags": [
+    "path",
+    "opening",
+    "door",
+    "shortcut",
+    "least effort",
+    "ease",
+    "find a way",
+    "workaround"
+   ],
+   "concept": {
+    "latin": "Via minima",
+    "section": "§8.5",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [
+    "Permeabilitas"
+   ],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 0.99,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime"
+   ],
+   "compatible_grounds": [
+    "ink",
+    "deep",
+    "paper",
+    "pink",
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Find a way.",
+    "headline_ru_draft": "Найди путь.",
+    "label": "Via minima",
+    "ground": "ink"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "путь",
+    "выход",
+    "проход",
+    "лазейка",
+    "проще"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
     },
-    {
-      "id": "EF-CHR-S01-02",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-02.png",
-      "sha256": "13503ad4e2e9401525c0ef0dcd880cb1cf26ca8d51c4f2a6396a846d577e8697",
-      "px": [
-        348,
-        207
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 2,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "peeking up and watching",
-      "emotion": "alert, deadpan",
-      "semantic_tags": [
-        "attention",
-        "notice",
-        "see",
-        "observe",
-        "awareness",
-        "focus",
-        "perception",
-        "look"
-      ],
-      "concept": {
-        "latin": "Perceptio",
-        "section": "§8.6",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [],
-      "composition": {
-        "anchor": "bleed-bottom",
-        "aspect": 1.681,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "cyan"
-      ],
-      "compatible_grounds": [
-        "pink",
-        "ink",
-        "deep",
-        "paper",
-        "lime",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour",
-        "The third eye is visual humour; never use it to suggest mystical or spiritual claims"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Notice more.",
-        "headline_ru_draft": "Замечай больше.",
-        "label": "Perceptio",
-        "ground": "pink"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "заметить",
-        "внимание",
-        "видеть",
-        "замечай",
-        "восприятие"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-03",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-03.png",
-      "sha256": "19571254bc342c4904eda9cac15e95f06377904e98e2bf44e91f44a53e0db5ff",
-      "px": [
-        369,
-        227
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 3,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "lying flattened under a heavy block",
-      "emotion": "overwhelmed, resigned",
-      "semantic_tags": [
-        "too much",
-        "overload",
-        "pressure",
-        "burden",
-        "density",
-        "information overload",
-        "heavy",
-        "stress"
-      ],
-      "concept": {
-        "latin": "Densitas",
-        "section": "§8.2",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.626,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "pink"
-      ],
-      "compatible_grounds": [
-        "paper",
-        "lime",
-        "cyan",
-        "mint",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour",
-        "Black block disappears on ink/deep grounds"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Too much.",
-        "headline_ru_draft": "Слишком много.",
-        "label": "Densitas",
-        "ground": "paper"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "слишком много",
-        "перегрузка",
-        "давление",
-        "тяжело",
-        "плотность"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-04",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-04.png",
-      "sha256": "a26551d3c736f22e41a895859750906f778221c21bbe993da2c460ecf16d2ee3",
-      "px": [
-        349,
-        238
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 4,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "pushing a panel over",
-      "emotion": "determined",
-      "semantic_tags": [
-        "change",
-        "create",
-        "new",
-        "initiative",
-        "start",
-        "shift",
-        "disrupt",
-        "make"
-      ],
-      "concept": {
-        "latin": "Generatio",
-        "section": "§8.3",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [
-        "Transformatio"
-      ],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.466,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime"
-      ],
-      "compatible_grounds": [
-        "ink",
-        "deep",
-        "paper",
-        "pink",
-        "cyan",
-        "mint",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Change the game.",
-        "headline_ru_draft": "Измени правила.",
-        "label": "Generatio",
-        "ground": "ink"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "изменить",
-        "создать",
-        "новое",
-        "правила",
-        "начать"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-05",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-05.png",
-      "sha256": "7b693c64d92253b61a4040480ef273ddf5cc6f5735bb7207dfe27d8d4abeadd9",
-      "px": [
-        288,
-        271
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 5,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "walking through an open door",
-      "emotion": "calm, matter-of-fact",
-      "semantic_tags": [
-        "access",
-        "entry",
-        "open",
-        "barrier",
-        "let in",
-        "onboarding",
-        "pass through",
-        "welcome"
-      ],
-      "concept": {
-        "latin": "Permeabilitas",
-        "section": "§8.5",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [
-        "Via minima"
-      ],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.063,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "cyan"
-      ],
-      "compatible_grounds": [
-        "lime",
-        "ink",
-        "deep",
-        "pink",
-        "paper",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Let it through.",
-        "headline_ru_draft": "Пропусти.",
-        "label": "Permeabilitas",
-        "ground": "lime"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "пропусти",
-        "вход",
-        "доступ",
-        "дверь",
-        "открыто"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-06",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-06.png",
-      "sha256": "0993a35781efb19de660db89977000604387c8904ad5134fb3cba7a2447e230d",
-      "px": [
-        334,
-        274
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 6,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "sitting snugly in a box",
-      "emotion": "content",
-      "semantic_tags": [
-        "fit",
-        "match",
-        "belonging",
-        "compatibility",
-        "product-market fit",
-        "correspondence",
-        "right place",
-        "comfort"
-      ],
-      "concept": {
-        "latin": "Concordantia",
-        "section": "§8.3",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.219,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "pink"
-      ],
-      "compatible_grounds": [
-        "ink",
-        "deep",
-        "lime",
-        "cyan",
-        "paper",
-        "mint",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Find your fit.",
-        "headline_ru_draft": "Найди своё место.",
-        "label": "Concordantia",
-        "ground": "ink"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "место",
-        "подходит",
-        "соответствие",
-        "своё",
-        "уютно"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-07",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-07.png",
-      "sha256": "fae80cb958d3ab1c237bb79b37143ba5ac99d7503ee71ee2f3004a2eb99ca06a",
-      "px": [
-        346,
-        254
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 7,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "two cats sitting side by side",
-      "emotion": "together, mildly annoyed",
-      "semantic_tags": [
-        "together",
-        "collaboration",
-        "relationship",
-        "partnership",
-        "team",
-        "connection",
-        "pair",
-        "community"
-      ],
-      "concept": {
-        "latin": "Interactio",
-        "section": "§8.4",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.362,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime",
-        "pink"
-      ],
-      "compatible_grounds": [
-        "cyan",
-        "ink",
-        "deep",
-        "paper",
-        "mint",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Better together.",
-        "headline_ru_draft": "Вместе лучше.",
-        "label": "Interactio",
-        "ground": "cyan"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "вместе",
-        "партнёрство",
-        "команда",
-        "связь",
-        "пара"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-08",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-08.png",
-      "sha256": "cdd6257cfad00515657991e6d64967db7703afe08351091d32ffa62a2c9d6ae8",
-      "px": [
-        333,
-        218
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 8,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "leaping forward at speed",
-      "emotion": "focused",
-      "semantic_tags": [
-        "speed",
-        "momentum",
-        "progress",
-        "keep going",
-        "fast",
-        "motion",
-        "deadline",
-        "run"
-      ],
-      "concept": {
-        "latin": "Velocitas",
-        "section": "§8.2",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [],
-      "composition": {
-        "anchor": "free",
-        "aspect": 1.528,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime"
-      ],
-      "compatible_grounds": [
-        "paper",
-        "pink",
-        "cyan",
-        "mint",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour",
-        "Black details (speed lines, shadow, signs) disappear on ink/deep grounds"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Keep moving.",
-        "headline_ru_draft": "Продолжай движение.",
-        "label": "Velocitas",
-        "ground": "paper"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "движение",
-        "скорость",
-        "вперёд",
-        "продолжай",
-        "быстро"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-09",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-09.png",
-      "sha256": "339147a582fa4ad9fd76dec40f1fb645400518c30d43425e73058a4ed981bd47",
-      "px": [
-        273,
-        291
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 9,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "balancing on a ball with arms out",
-      "emotion": "concentrated",
-      "semantic_tags": [
-        "balance",
-        "equilibrium",
-        "steady",
-        "work-life",
-        "poise",
-        "juggling",
-        "stability in motion"
-      ],
-      "concept": {
-        "latin": "Aequilibrium",
-        "section": "§8.3",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [
-        "Stabilitas"
-      ],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 0.938,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime",
-        "pink"
-      ],
-      "compatible_grounds": [
-        "ink",
-        "deep",
-        "cyan",
-        "paper",
-        "mint",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Find your balance.",
-        "headline_ru_draft": "Найди баланс.",
-        "label": "Aequilibrium",
-        "ground": "ink"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "баланс",
-        "равновесие",
-        "устойчиво",
-        "держать"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-10",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-10.png",
-      "sha256": "9df991500065176a862515d12caa7d100054498a9b988fed367853a87cf602b7",
-      "px": [
-        343,
-        260
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 10,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "melting into a liquid splash",
-      "emotion": "unfazed",
-      "semantic_tags": [
-        "transform",
-        "become",
-        "change form",
-        "fluid",
-        "adapt",
-        "metamorphosis",
-        "different"
-      ],
-      "concept": {
-        "latin": "Transformatio",
-        "section": "§8.3",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [
-        "Generatio"
-      ],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.319,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "cyan"
-      ],
-      "compatible_grounds": [
-        "pink",
-        "ink",
-        "deep",
-        "paper",
-        "lime",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Become different.",
-        "headline_ru_draft": "Стань другим.",
-        "label": "Transformatio",
-        "ground": "pink"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "стань",
-        "другим",
-        "изменение",
-        "форма",
-        "превращение"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-11",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-11.png",
-      "sha256": "ae3fc8251ad77ead6e97a30af56aa4052ba052a6781bb1d10ab2f076563e8e69",
-      "px": [
-        311,
-        270
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 11,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "standing under a two-way signpost",
-      "emotion": "undecided",
-      "semantic_tags": [
-        "choice",
-        "options",
-        "decision",
-        "alternatives",
-        "crossroads",
-        "what else",
-        "direction",
-        "either way"
-      ],
-      "concept": null,
-      "related_concepts": [
-        "Via minima"
-      ],
-      "composition": {
-        "anchor": "bleed-bottom",
-        "aspect": 1.152,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime"
-      ],
-      "compatible_grounds": [
-        "paper",
-        "pink",
-        "cyan",
-        "mint",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour",
-        "Black details (speed lines, shadow, signs) disappear on ink/deep grounds"
-      ],
-      "flip_allowed": false,
-      "reference_card": {
-        "headline_en": "What else?",
-        "headline_ru_draft": "Что ещё?",
-        "label": "",
-        "ground": "paper",
-        "label_status": "RESOLVED (author, RC3): 'Alternativa' is not part of the EF canon. 'What else?' stays a communication headline with no Latin label."
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "выбор",
-        "варианты",
-        "решение",
-        "направление",
-        "что ещё"
-      ]
-    },
-    {
-      "id": "EF-CHR-S01-12",
-      "series": "S01",
-      "revision": "r0-proto",
-      "file": "prototype/EF-CHR-S01-12.png",
-      "sha256": "fa8c9be8a06eae021f4ffb5bf748e49a19ad8c76a5a242556299bebdd8191d64",
-      "px": [
-        306,
-        235
-      ],
-      "alpha": true,
-      "source": {
-        "sheet": "EF_Character_Sheet_01.png",
-        "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
-        "cell": 12,
-        "author": "ChatGPT (Creative Assets)"
-      },
-      "approval": {
-        "subject": "approved",
-        "file": "prototype",
-        "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
-      },
-      "action": "sitting cross-legged, perfectly still",
-      "emotion": "composed",
-      "semantic_tags": [
-        "calm",
-        "stay intact",
-        "resilience",
-        "stability",
-        "keep form",
-        "composure",
-        "steady",
-        "hold"
-      ],
-      "concept": {
-        "latin": "Stabilitas",
-        "section": "§8.3",
-        "glossary": "EF_GLOSSARY.json"
-      },
-      "related_concepts": [
-        "Aequilibrium"
-      ],
-      "composition": {
-        "anchor": "floor",
-        "aspect": 1.302,
-        "preferred_side": "right",
-        "min_width_frac": 0.42,
-        "max_width_frac": 0.78
-      },
-      "fills": [
-        "lime"
-      ],
-      "compatible_grounds": [
-        "cyan",
-        "ink",
-        "deep",
-        "pink",
-        "paper",
-        "mint",
-        "violet",
-        "orange"
-      ],
-      "usage_restrictions": [
-        "Never on Research materials",
-        "Not a logo, not a scientific symbol, not an EF statement",
-        "No recolouring, distortion, cropping through the face, or added text",
-        "Do not place on a ground of the same fill colour",
-        "Do not use for therapy, meditation or health claims (EF is not therapy, Production Standard 2.5)"
-      ],
-      "flip_allowed": true,
-      "reference_card": {
-        "headline_en": "Stay intact.",
-        "headline_ru_draft": "Сохрани форму.",
-        "label": "Stabilitas",
-        "ground": "cyan"
-      },
-      "modes": [
-        "products",
-        "communication",
-        "editions"
-      ],
-      "semantic_tags_ru": [
-        "спокойно",
-        "сохрани",
-        "форму",
-        "устойчивость",
-        "целость"
-      ]
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
     }
-  ]
+   }
+  },
+  {
+   "id": "EF-CHR-S01-02",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-02.png",
+   "sha256": "13503ad4e2e9401525c0ef0dcd880cb1cf26ca8d51c4f2a6396a846d577e8697",
+   "px": [
+    348,
+    207
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 2,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "peeking up and watching",
+   "emotion": "alert, deadpan",
+   "semantic_tags": [
+    "attention",
+    "notice",
+    "see",
+    "observe",
+    "awareness",
+    "focus",
+    "perception",
+    "look"
+   ],
+   "concept": {
+    "latin": "Perceptio",
+    "section": "§8.6",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [],
+   "composition": {
+    "anchor": "bleed-bottom",
+    "aspect": 1.681,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "cyan"
+   ],
+   "compatible_grounds": [
+    "pink",
+    "ink",
+    "deep",
+    "paper",
+    "lime",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour",
+    "The third eye is visual humour; never use it to suggest mystical or spiritual claims"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Notice more.",
+    "headline_ru_draft": "Замечай больше.",
+    "label": "Perceptio",
+    "ground": "pink"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "заметить",
+    "внимание",
+    "видеть",
+    "замечай",
+    "восприятие"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-03",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-03.png",
+   "sha256": "19571254bc342c4904eda9cac15e95f06377904e98e2bf44e91f44a53e0db5ff",
+   "px": [
+    369,
+    227
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 3,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "lying flattened under a heavy block",
+   "emotion": "overwhelmed, resigned",
+   "semantic_tags": [
+    "too much",
+    "overload",
+    "pressure",
+    "burden",
+    "density",
+    "information overload",
+    "heavy",
+    "stress"
+   ],
+   "concept": {
+    "latin": "Densitas",
+    "section": "§8.2",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.626,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "pink"
+   ],
+   "compatible_grounds": [
+    "paper",
+    "lime",
+    "cyan",
+    "mint",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour",
+    "Black block disappears on ink/deep grounds"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Too much.",
+    "headline_ru_draft": "Слишком много.",
+    "label": "Densitas",
+    "ground": "paper"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "слишком много",
+    "перегрузка",
+    "давление",
+    "тяжело",
+    "плотность"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-04",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-04.png",
+   "sha256": "a26551d3c736f22e41a895859750906f778221c21bbe993da2c460ecf16d2ee3",
+   "px": [
+    349,
+    238
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 4,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "pushing a panel over",
+   "emotion": "determined",
+   "semantic_tags": [
+    "change",
+    "create",
+    "new",
+    "initiative",
+    "start",
+    "shift",
+    "disrupt",
+    "make"
+   ],
+   "concept": {
+    "latin": "Generatio",
+    "section": "§8.3",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [
+    "Transformatio"
+   ],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.466,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime"
+   ],
+   "compatible_grounds": [
+    "ink",
+    "deep",
+    "paper",
+    "pink",
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Change the game.",
+    "headline_ru_draft": "Измени правила.",
+    "label": "Generatio",
+    "ground": "ink"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "изменить",
+    "создать",
+    "новое",
+    "правила",
+    "начать"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-05",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-05.png",
+   "sha256": "7b693c64d92253b61a4040480ef273ddf5cc6f5735bb7207dfe27d8d4abeadd9",
+   "px": [
+    288,
+    271
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 5,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "walking through an open door",
+   "emotion": "calm, matter-of-fact",
+   "semantic_tags": [
+    "access",
+    "entry",
+    "open",
+    "barrier",
+    "let in",
+    "onboarding",
+    "pass through",
+    "welcome"
+   ],
+   "concept": {
+    "latin": "Permeabilitas",
+    "section": "§8.5",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [
+    "Via minima"
+   ],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.063,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "cyan"
+   ],
+   "compatible_grounds": [
+    "lime",
+    "ink",
+    "deep",
+    "pink",
+    "paper",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Let it through.",
+    "headline_ru_draft": "Пропусти.",
+    "label": "Permeabilitas",
+    "ground": "lime"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "пропусти",
+    "вход",
+    "доступ",
+    "дверь",
+    "открыто"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-06",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-06.png",
+   "sha256": "0993a35781efb19de660db89977000604387c8904ad5134fb3cba7a2447e230d",
+   "px": [
+    334,
+    274
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 6,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "sitting snugly in a box",
+   "emotion": "content",
+   "semantic_tags": [
+    "fit",
+    "match",
+    "belonging",
+    "compatibility",
+    "product-market fit",
+    "correspondence",
+    "right place",
+    "comfort"
+   ],
+   "concept": {
+    "latin": "Concordantia",
+    "section": "§8.3",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.219,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "pink"
+   ],
+   "compatible_grounds": [
+    "ink",
+    "deep",
+    "lime",
+    "cyan",
+    "paper",
+    "mint",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Find your fit.",
+    "headline_ru_draft": "Найди своё место.",
+    "label": "Concordantia",
+    "ground": "ink"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "место",
+    "подходит",
+    "соответствие",
+    "своё",
+    "уютно"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-07",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-07.png",
+   "sha256": "fae80cb958d3ab1c237bb79b37143ba5ac99d7503ee71ee2f3004a2eb99ca06a",
+   "px": [
+    346,
+    254
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 7,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "two cats sitting side by side",
+   "emotion": "together, mildly annoyed",
+   "semantic_tags": [
+    "together",
+    "collaboration",
+    "relationship",
+    "partnership",
+    "team",
+    "connection",
+    "pair",
+    "community"
+   ],
+   "concept": {
+    "latin": "Interactio",
+    "section": "§8.4",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.362,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime",
+    "pink"
+   ],
+   "compatible_grounds": [
+    "cyan",
+    "ink",
+    "deep",
+    "paper",
+    "mint",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Better together.",
+    "headline_ru_draft": "Вместе лучше.",
+    "label": "Interactio",
+    "ground": "cyan"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "вместе",
+    "партнёрство",
+    "команда",
+    "связь",
+    "пара"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-08",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-08.png",
+   "sha256": "cdd6257cfad00515657991e6d64967db7703afe08351091d32ffa62a2c9d6ae8",
+   "px": [
+    333,
+    218
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 8,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "leaping forward at speed",
+   "emotion": "focused",
+   "semantic_tags": [
+    "speed",
+    "momentum",
+    "progress",
+    "keep going",
+    "fast",
+    "motion",
+    "deadline",
+    "run"
+   ],
+   "concept": {
+    "latin": "Velocitas",
+    "section": "§8.2",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [],
+   "composition": {
+    "anchor": "free",
+    "aspect": 1.528,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime"
+   ],
+   "compatible_grounds": [
+    "paper",
+    "pink",
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour",
+    "Black details (speed lines, shadow, signs) disappear on ink/deep grounds"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Keep moving.",
+    "headline_ru_draft": "Продолжай движение.",
+    "label": "Velocitas",
+    "ground": "paper"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "движение",
+    "скорость",
+    "вперёд",
+    "продолжай",
+    "быстро"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-09",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-09.png",
+   "sha256": "339147a582fa4ad9fd76dec40f1fb645400518c30d43425e73058a4ed981bd47",
+   "px": [
+    273,
+    291
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 9,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "balancing on a ball with arms out",
+   "emotion": "concentrated",
+   "semantic_tags": [
+    "balance",
+    "equilibrium",
+    "steady",
+    "work-life",
+    "poise",
+    "juggling",
+    "stability in motion"
+   ],
+   "concept": {
+    "latin": "Aequilibrium",
+    "section": "§8.3",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [
+    "Stabilitas"
+   ],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 0.938,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime",
+    "pink"
+   ],
+   "compatible_grounds": [
+    "ink",
+    "deep",
+    "cyan",
+    "paper",
+    "mint",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Find your balance.",
+    "headline_ru_draft": "Найди баланс.",
+    "label": "Aequilibrium",
+    "ground": "ink"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "баланс",
+    "равновесие",
+    "устойчиво",
+    "держать"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-10",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-10.png",
+   "sha256": "9df991500065176a862515d12caa7d100054498a9b988fed367853a87cf602b7",
+   "px": [
+    343,
+    260
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 10,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "melting into a liquid splash",
+   "emotion": "unfazed",
+   "semantic_tags": [
+    "transform",
+    "become",
+    "change form",
+    "fluid",
+    "adapt",
+    "metamorphosis",
+    "different"
+   ],
+   "concept": {
+    "latin": "Transformatio",
+    "section": "§8.3",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [
+    "Generatio"
+   ],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.319,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "cyan"
+   ],
+   "compatible_grounds": [
+    "pink",
+    "ink",
+    "deep",
+    "paper",
+    "lime",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Become different.",
+    "headline_ru_draft": "Стань другим.",
+    "label": "Transformatio",
+    "ground": "pink"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "стань",
+    "другим",
+    "изменение",
+    "форма",
+    "превращение"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-11",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-11.png",
+   "sha256": "ae3fc8251ad77ead6e97a30af56aa4052ba052a6781bb1d10ab2f076563e8e69",
+   "px": [
+    311,
+    270
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 11,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "standing under a two-way signpost",
+   "emotion": "undecided",
+   "semantic_tags": [
+    "choice",
+    "options",
+    "decision",
+    "alternatives",
+    "crossroads",
+    "what else",
+    "direction",
+    "either way"
+   ],
+   "concept": null,
+   "related_concepts": [
+    "Via minima"
+   ],
+   "composition": {
+    "anchor": "bleed-bottom",
+    "aspect": 1.152,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime"
+   ],
+   "compatible_grounds": [
+    "paper",
+    "pink",
+    "cyan",
+    "mint",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour",
+    "Black details (speed lines, shadow, signs) disappear on ink/deep grounds"
+   ],
+   "flip_allowed": false,
+   "reference_card": {
+    "headline_en": "What else?",
+    "headline_ru_draft": "Что ещё?",
+    "label": "",
+    "ground": "paper",
+    "label_status": "RESOLVED (author, RC3): 'Alternativa' is not part of the EF canon. 'What else?' stays a communication headline with no Latin label."
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "выбор",
+    "варианты",
+    "решение",
+    "направление",
+    "что ещё"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  },
+  {
+   "id": "EF-CHR-S01-12",
+   "series": "S01",
+   "revision": "r0-proto",
+   "file": "prototype/EF-CHR-S01-12.png",
+   "sha256": "fa8c9be8a06eae021f4ffb5bf748e49a19ad8c76a5a242556299bebdd8191d64",
+   "px": [
+    306,
+    235
+   ],
+   "alpha": true,
+   "source": {
+    "sheet": "EF_Character_Sheet_01.png",
+    "drive_id": "14U0XgmxDqMcg79evucQxsOhCZEsGtUyK",
+    "cell": 12,
+    "author": "ChatGPT (Creative Assets)"
+   },
+   "approval": {
+    "subject": "approved",
+    "file": "prototype",
+    "note": "Subject and style approved by the author (collection S01, 12 subjects). This file is cut from the shared sheet for composition prototypes; replace with the individual production asset from ChatGPT (target ≥ 2048 px, transparent PNG, fills = token values)."
+   },
+   "action": "sitting cross-legged, perfectly still",
+   "emotion": "composed",
+   "semantic_tags": [
+    "calm",
+    "stay intact",
+    "resilience",
+    "stability",
+    "keep form",
+    "composure",
+    "steady",
+    "hold"
+   ],
+   "concept": {
+    "latin": "Stabilitas",
+    "section": "§8.3",
+    "glossary": "EF_GLOSSARY.json"
+   },
+   "related_concepts": [
+    "Aequilibrium"
+   ],
+   "composition": {
+    "anchor": "floor",
+    "aspect": 1.302,
+    "preferred_side": "right",
+    "min_width_frac": 0.42,
+    "max_width_frac": 0.78
+   },
+   "fills": [
+    "lime"
+   ],
+   "compatible_grounds": [
+    "cyan",
+    "ink",
+    "deep",
+    "pink",
+    "paper",
+    "mint",
+    "violet",
+    "orange"
+   ],
+   "usage_restrictions": [
+    "Never on Research materials",
+    "Not a logo, not a scientific symbol, not an EF statement",
+    "No recolouring, distortion, cropping through the face, or added text",
+    "Do not place on a ground of the same fill colour",
+    "Do not use for therapy, meditation or health claims (EF is not therapy, Production Standard 2.5)"
+   ],
+   "flip_allowed": true,
+   "reference_card": {
+    "headline_en": "Stay intact.",
+    "headline_ru_draft": "Сохрани форму.",
+    "label": "Stabilitas",
+    "ground": "cyan"
+   },
+   "modes": [
+    "products",
+    "communication",
+    "editions"
+   ],
+   "semantic_tags_ru": [
+    "спокойно",
+    "сохрани",
+    "форму",
+    "устойчивость",
+    "целость"
+   ],
+   "masters": {
+    "digital": {
+     "status": "prototype",
+     "formats": [],
+     "max_upscale": 1.0,
+     "note": "Cut from EF_Character_Sheet_01 at ~312 px. Usable in drafts and the brand book. A format is added after a quality check at the size it renders."
+    },
+    "print": {
+     "status": "missing",
+     "note": "Vector or raster at the printed size from ChatGPT; programmatic upscaling does not count."
+    }
+   }
+  }
+ ],
+ "library_v1_rc2": {
+  "status": "BLOCKED",
+  "file": "EF_Character_Library_v1_rc2.zip",
+  "drive_id": "1M7lPUuHx97qaqBVVJdwQBwP_jtujsZFJ",
+  "audit": "ChatGPT 12.12.2026: 24/24 PNG, transparent, JSON catalogue, max 512 px",
+  "note": "Not readable from the production workspace. On arrival: 24 entries keep their IDs, masters.digital = pending-check per format, masters.print = missing."
+ }
 }

@@ -36,6 +36,8 @@ specs.push({ name: 'neg_rejected_term_in_copy', headline: 'Alternativa', label: 
 specs.push({ name: 'neg_unknown_id', headline: 'Find|a way.', label: 'Via minima', ground: 'ink', format: 'square', character: 'EF-CHR-S09-99', expect: 'error', group: 'neg' });
 specs.push({ name: 'neg_unknown_mode', headline: 'Find|a way.', label: 'Via minima', ground: 'ink', format: 'square', mode: 'advert', expect: 'error', group: 'neg' });
 specs.push({ name: 'neg_ground_mode', headline: 'EF Foundations', label: '', ground: 'lime', format: 'square', mode: 'research', expect: 'error', group: 'neg' });
+specs.push({ name: 'neg_no_mark_product', headline: 'Find|your fit.', label: 'Concordantia', ground: 'ink', format: 'square', mode: 'products', signature: 'none', expect: 'code:mark-required', group: 'neg' });
+specs.push({ name: 'neg_wrong_character_meaning', headline: 'Find|a way.', label: 'Via minima', ground: 'paper', format: 'square', character: 'EF-CHR-S01-03', expect: 'code:semantic-mismatch', group: 'neg' });
 specs.push({ name: 'neg_noncanonical_label', headline: 'What|else?', label: 'Fortuna', ground: 'paper', format: 'square', character: 'EF-CHR-S01-11', expect: 'warn-label', group: 'neg' });
 const sp = path.join(out, 'qa-specs.json'); fs.writeFileSync(sp, JSON.stringify(specs, null, 1));
 execFileSync('node', [path.join(root, 'cli/render.mjs'), sp, path.join(out, 'png'), '--formats', 'png', '--draft'], { stdio: 'inherit' });
@@ -46,6 +48,7 @@ for (const s of specs) {
   const r = byName[s.name]; const errs = r.issues.filter(i => i.level === 'error'); const warns = r.issues.filter(i => i.level === 'warn');
   let ok, note;
   if (s.expect === 'error') { ok = errs.length > 0; note = ok ? 'blocked: ' + errs[0].msg.slice(0, 70) : 'NOT CAUGHT'; }
+  else if ((s.expect || '').startsWith('code:')) { const c = s.expect.slice(5); ok = r.issues.some(i => i.code === c); note = ok ? `flagged: ${c} (error in production)` : 'NOT CAUGHT'; }
   else if (s.expect === 'warn-label') { ok = warns.some(w => /canonical/.test(w.msg)); note = ok ? 'warned: non-canonical label' : 'NOT CAUGHT'; }
   else { const realErr = errs.filter(e => !/prototype/.test(e.msg)); const long = s.headline.length > 45;
     if (!long) { ok = realErr.length === 0; note = ok ? `${r.headline_lines.length} line(s), ${r.headline_px}px` : realErr.map(e => e.msg).join('; ').slice(0, 90); }
@@ -68,6 +71,7 @@ await b.close();
 // 4. production gate: the CLI must refuse to export anything that is not production-clean
 const gate = [{ name: 'gate_prototype_character', headline: 'Find|a way.', label: 'Via minima', ground: 'ink', format: 'square', character: 'EF-CHR-S01-01', want: false },
   { name: 'gate_noncanonical_label', headline: 'Notice|more.', label: 'Fortuna', ground: 'paper', format: 'square', want: false },
+  { name: 'gate_no_mark_product', headline: 'Find|your fit.', label: 'Concordantia', ground: 'ink', format: 'square', mode: 'products', signature: 'none', want: false },
   { name: 'gate_clean_typographic', headline: 'Find|a way.', label: 'Via minima', ground: 'ink', format: 'square', want: true }];
 const gp = path.join(out, 'gate-specs.json'), gd = path.join(out, 'gate'); fs.writeFileSync(gp, JSON.stringify(gate)); fs.mkdirSync(gd, { recursive: true });
 let gateExit = 0; try { execFileSync('node', [path.join(root, 'cli/render.mjs'), gp, gd, '--formats', 'png'], { stdio: 'pipe' }); } catch (e) { gateExit = e.status; }
