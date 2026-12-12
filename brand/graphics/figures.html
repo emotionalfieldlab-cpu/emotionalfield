@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EF Graphic Language · Scientific Figures · Interactive Graphics</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ink:#111111;--paper:#F5F3EF;--line:#D9D6CF;--mute:#5C5A55}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;padding:clamp(20px,5vw,72px)}
+header{max-width:1200px;margin:0 auto 48px}
+header p.k{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+header h1{font-size:clamp(40px,6vw,84px);font-weight:700;letter-spacing:-.035em;line-height:.95;margin:14px 0 16px}
+header p{font-size:18px;max-width:720px;line-height:1.45}
+figure{max-width:1200px;margin:0 auto 64px;border-top:2px solid var(--ink);padding-top:18px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{display:flex;gap:18px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;font-size:15px;line-height:1.45;color:var(--mute);margin-top:10px}
+figcaption a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--ink)}
+svg text{font-family:'DM Sans',sans-serif}
+svg .mono{font-family:'DM Mono',monospace}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--paper);font:500 13px/1.35 'DM Mono',monospace;padding:7px 10px;border-radius:4px;opacity:0;transition:opacity .12s;white-space:pre}
+@media print{body{padding:0}figure svg{max-height:158mm;width:auto;max-width:100%;margin:0 auto}figure{break-inside:avoid}header{display:none}figure{break-after:page;margin:0;border:0}figcaption a{display:none}#tip{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <p class="k">EF Graphic Language · RC3b</p>
+  <h1>Scientific Figures</h1>
+  <p>The same six models as the editorial sheets, at research density: axes, units, scales and panel letters. In a browser this page is the Interactive mode: it resizes with the screen, shows exact values on hover and offers each data set for download. Every figure is drawn from the data files the editorial sheets were drawn from.</p>
+</header>
+<div id="out"></div>
+<div id="tip"></div>
+<script type="module">
+const C = { ink: '#111111', paper: '#F5F3EF', mute: '#5C5A55', grid: '#D9D6CF', cat: ['#035590', '#883500', '#0A9298', '#911756', '#667C03', '#5A39A0'] };
+const DIV = ['#035590', '#2F6FAE', '#6E9BCC', '#A9C4E3', '#DCE7F2', '#F6DCCB', '#EDB48E', '#D9834B', '#B65A1C', '#883500']; // blue ↔ orange, 10 bands of Δφ = 0.3 around 0
+const W = 1200, H = 760, L = 120, R = 60, T = 96, B = 108;
+const f1 = v => (+v).toFixed(1), esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+const P = (pts, X, Y) => pts.map((p, i) => (i ? 'L' : 'M') + f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('');
+const get = n => fetch(`data/EF_Graphic_${n}.json`).then(r => r.json());
+const tipAttr = t => `data-tip="${esc(t)}"`;
+const pill = (x, y, t) => { const w = t.length * 9 + 24; return `<rect x="${x - w}" y="${y - 20}" width="${w}" height="28" rx="14" fill="${C.ink}"/><text class="mono" x="${x - w / 2}" y="${y - 1}" font-size="13" font-weight="500" letter-spacing="1.6" fill="${C.paper}" text-anchor="middle">${t}</text>`; };
+function head(letter, title, tag) { return `<text x="0" y="34" font-size="30" font-weight="700" letter-spacing="-.6" fill="${C.ink}">${esc(title)}</text>${pill(W, 30, tag)}`; }
+function axes({ X, Y, xt, yt, xl, yl, x0 = L, x1 = W - R, y0 = H - B, y1 = T, fmtx = v => v, fmty = v => v }) {
+  let s = '';
+  for (const v of yt) s += `<line x1="${x0}" x2="${x1}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${C.grid}" stroke-width="1"/><text x="${x0 - 12}" y="${f1(Y(v) + 5)}" font-size="16" fill="${C.ink}" text-anchor="end">${fmty(v)}</text>`;
+  for (const v of xt) s += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${y0}" y2="${y0 + 8}" stroke="${C.ink}"/><text x="${f1(X(v))}" y="${y0 + 30}" font-size="16" fill="${C.ink}" text-anchor="middle">${fmtx(v)}</text>`;
+  s += `<line x1="${x0}" x2="${x1}" y1="${y0}" y2="${y0}" stroke="${C.ink}" stroke-width="1.5"/>`;
+  s += `<text x="${(x0 + x1) / 2}" y="${y0 + 64}" font-size="17" font-weight="500" fill="${C.ink}" text-anchor="middle">${xl}</text>`;
+  s += `<text transform="translate(${x0 - 76} ${(y0 + y1) / 2}) rotate(-90)" font-size="17" font-weight="500" fill="${C.ink}" text-anchor="middle">${yl}</text>`;
+  return s;
+}
+const svg = (body, h = H) => `<svg viewBox="0 0 ${W} ${h}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+const figs = [];
+function add(no, body, cap, data, h) { figs.push(`<figure id="f${no}">${svg(body, h)}<figcaption><span>${cap}</span><a href="data/EF_Graphic_${data}.json" download>Data · JSON</a></figcaption></figure>`); }
+
+// F1 — oscillator to 7 periods, ±2 % band, settling markers
+{ const w = 2 * Math.PI, Z = [0.1, 1, 2];
+  const x = (z, t) => z < 1 ? (() => { const wd = w * Math.sqrt(1 - z * z); return Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); })() : z === 1 ? (1 + w * t) * Math.exp(-w * t) : (() => { const q = Math.sqrt(z * z - 1), r1 = -w * (z - q), r2 = -w * (z + q); return (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1); })();
+  const d = await get('01-mathematical-dependence'); const st = d.settling_periods_shown;
+  const X = sc(0, 7, L, W - R), Y = sc(-1, 1, H - B, T);
+  let b = head('a', 'Critical damping settles first', 'ANALYTIC') + axes({ X, Y, xt: [0, 1, 2, 3, 4, 5, 6, 7], yt: [-1, -0.5, 0, 0.5, 1], xl: 't / T₀  (periods of the undamped oscillator)', yl: 'displacement x / x₀', fmty: v => String(v).replace('-', '−') });
+  b += `<rect x="${L}" y="${f1(Y(0.02))}" width="${W - R - L}" height="${f1(Y(-0.02) - Y(0.02))}" fill="${C.cat[4]}" fill-opacity=".25"/><text x="${W - R}" y="${f1(Y(0.02) - 8)}" font-size="15" fill="${C.ink}" text-anchor="end">±2 % settling band</text>`;
+  Z.forEach((z, i) => { const pts = []; for (let k = 0; k <= 1400; k++) { const t = k * 7 / 1400; pts.push([t, x(z, t)]); }
+    b += `<path d="${P(pts, X, Y)}" fill="none" stroke="${C.cat[i]}" stroke-width="${i === 1 ? 3.5 : 2.5}"/>`;
+    b += `<line x1="${f1(X(st[i]))}" x2="${f1(X(st[i]))}" y1="${T + 20}" y2="${H - B}" stroke="${C.cat[i]}" stroke-width="1.5" stroke-dasharray="5 5"/><rect x="${f1(X(st[i]) - 8)}" y="${T}" width="16" height="${H - B - T}" fill="transparent" ${tipAttr(`ζ = ${z}\nsettles at ${st[i].toFixed(2)} T₀`)}/>`;
+    b += `<text x="${f1(X(st[i]) + 6)}" y="${T + 18 + i * 22}" font-size="16" font-weight="700" fill="${C.cat[i]}">ζ = ${z} · ${st[i].toFixed(2)}</text>`; });
+  add('01', b, 'Exact solutions of x″ + 2ζω₀x′ + ω₀²x = 0 with x(0) = 1, x′(0) = 0. Dashed lines: settling time, the last moment |x| ≥ 0.02. Demonstration of standard mathematics, not an EF result.', '01-mathematical-dependence'); }
+
+// F2 — tail risk, log scale
+{ const d = await get('02-comparison'); const X = sc(0, 7, L + 150, W - R - 40), y0 = T + 30, rh = 34;
+  let b = head('b', 'Same variance, different tail risk', 'ANALYTIC');
+  for (let e = 0; e <= 7; e++) b += `<line x1="${f1(X(e))}" x2="${f1(X(e))}" y1="${y0 - 10}" y2="${H - B}" stroke="${C.grid}"/><text x="${f1(X(e))}" y="${H - B + 30}" font-size="16" fill="${C.ink}" text-anchor="middle">10${['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷'][e]}</text>`;
+  b += `<line x1="${L + 150}" x2="${W - R - 40}" y1="${H - B}" y2="${H - B}" stroke="${C.ink}" stroke-width="1.5"/><text x="${(L + 150 + W - R - 40) / 2}" y="${H - B + 64}" font-size="17" font-weight="500" fill="${C.ink}" text-anchor="middle">1 / P(|X| &gt; k)  ·  log scale  ·  all three distributions have mean 0, variance 1</text>`;
+  [3, 5].forEach((k, j) => { const yy = y0 + j * 260; b += `<text x="0" y="${yy + 10}" font-size="19" font-weight="700" fill="${C.ink}">k = ${k}</text>`;
+    d.rows.forEach((r, i) => { const v = r.one_in[j], y = yy + 30 + i * (rh + 16), x1 = X(Math.log10(v));
+      b += `<text x="0" y="${y + 23}" font-size="16" fill="${C.ink}">${r.name}</text><rect x="${L + 150}" y="${y}" width="${f1(x1 - L - 150)}" height="${rh}" fill="${C.cat[i]}" ${tipAttr(`${r.name}, k = ${k}\nP = ${(1 / v).toExponential(3)}\n1 in ${v.toFixed(1)}`)}/><text x="${f1(x1 + 10)}" y="${y + 24}" font-size="17" font-weight="700" fill="${C.ink}">1 in ${Math.round(v).toLocaleString('en')}</text>`; }); });
+  add('02', b, 'Two-sided tail probability beyond k standard deviations from closed-form CDFs; Student t with 3 degrees of freedom rescaled to unit variance; Laplace with b = 1/√2. Demonstration of standard mathematics, not an EF result.', '02-comparison'); }
+
+// F3 — histogram with density axis and weighted components
+{ const d = await get('03-distribution'); const n = d.n, bw = d.bin; const X = sc(-3, 4, L, W - R), Y = sc(0, 0.55, H - B, T);
+  const N = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI));
+  let b = head('c', 'A sample of 20,000 converges on its density', 'SIMULATED') + axes({ X, Y, xt: [-3, -2, -1, 0, 1, 2, 3, 4], yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5], xl: 'x', yl: 'probability density', fmtx: v => String(v).replace('-', '−'), fmty: v => v.toFixed(1) });
+  d.counts.forEach((c, k) => { const a = d.bin_start + k * bw, h = c / n / bw; b += `<rect x="${f1(X(a) + 1)}" y="${f1(Y(h))}" width="${f1(X(a + bw) - X(a) - 2)}" height="${f1(Y(0) - Y(h))}" fill="${C.cat[0]}" fill-opacity=".35" ${tipAttr(`[${a.toFixed(1)}, ${(a + bw).toFixed(1)})\n${c} draws\ndensity ${h.toFixed(3)}`)}/>`; });
+  const xs = Array.from({ length: 701 }, (_, i) => -3 + i * 0.01);
+  b += `<path d="${P(xs.map(x => [x, 0.6 * N(x, -1, 0.5)]), X, Y)}" fill="none" stroke="${C.cat[1]}" stroke-width="2.5" stroke-dasharray="8 6"/><path d="${P(xs.map(x => [x, 0.4 * N(x, 1.5, 0.8)]), X, Y)}" fill="none" stroke="${C.cat[2]}" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+  b += `<path d="${P(xs.map(x => [x, 0.6 * N(x, -1, 0.5) + 0.4 * N(x, 1.5, 0.8)]), X, Y)}" fill="none" stroke="${C.ink}" stroke-width="3"/>`;
+  b += `<text x="${f1(X(-1.55))}" y="${f1(Y(0.42))}" font-size="17" font-weight="700" fill="${C.cat[1]}" text-anchor="end">w₁ = 0.6 · N(−1, 0.5²)</text><text x="${f1(X(2.45))}" y="${f1(Y(0.21))}" font-size="17" font-weight="700" fill="${C.cat[2]}">w₂ = 0.4 · N(1.5, 0.8²)</text>`;
+  b += `<rect x="${W - R - 330}" y="${T}" width="22" height="14" fill="${C.cat[0]}" fill-opacity=".35"/><text x="${W - R - 300}" y="${T + 13}" font-size="16" fill="${C.ink}">histogram, bin 0.1, n = 20,000</text><line x1="${W - R - 330}" x2="${W - R - 308}" y1="${T + 36}" y2="${T + 36}" stroke="${C.ink}" stroke-width="3"/><text x="${W - R - 300}" y="${T + 42}" font-size="16" fill="${C.ink}">exact mixture density</text>`;
+  add('03', b, 'Two-component Gaussian mixture; 20,000 draws, mulberry32 + Box–Muller, seed 20261212. Dashed: weighted components; solid: their sum. Demonstration of standard mathematics, not an EF result.', '03-distribution'); }
+
+// F4 — banded potential with numeric colour scale, equal aspect
+{ const d = await get('04-spatial-field'); const a = d.a, [x0, x1, y0, y1] = d.window, step = d.stripe_step;
+  const pw = 820, ph = pw * (y1 - y0) / (x1 - x0), px = L, py = T + 10; const X = sc(x0, x1, px, px + pw), Y = sc(y0, y1, py + ph, py);
+  const cv = document.createElement('canvas'); cv.width = pw * 2; cv.height = Math.round(ph * 2); const c = cv.getContext('2d'); const img = c.createImageData(cv.width, cv.height);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  for (let j = 0; j < cv.height; j++) for (let i = 0; i < cv.width; i++) { const x = x0 + (x1 - x0) * (i + .5) / cv.width, y = y1 - (y1 - y0) * (j + .5) / cv.height;
+    const v = Math.log(Math.hypot(x - a, y)) - Math.log(Math.hypot(x + a, y)); const k = Math.max(0, Math.min(9, Math.floor(v / step) + 5)); img.data.set([...hex(DIV[k]), 255], (j * cv.width + i) * 4); }
+  c.putImageData(img, 0, 0);
+  let b = head('d', 'Field lines leave + and end on −', 'ANALYTIC + NUMERICAL') + `<image href="${cv.toDataURL()}" x="${px}" y="${py}" width="${pw}" height="${f1(ph)}"/>`;
+  b += `<defs><clipPath id="c4"><rect x="${px}" y="${py}" width="${pw}" height="${f1(ph)}"/></clipPath></defs><g clip-path="url(#c4)">` + d.lines.map(l => `<path d="${P(l, X, Y)}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`).join('') + `</g>`;
+  b += `<rect x="${px}" y="${py}" width="${pw}" height="${f1(ph)}" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
+  for (const [cx, s] of [[-a, '+'], [a, '−']]) b += `<circle cx="${f1(X(cx))}" cy="${f1(Y(0))}" r="14" fill="${C.paper}" stroke="${C.ink}" stroke-width="2"/><text x="${f1(X(cx))}" y="${f1(Y(0) + 7)}" font-size="22" font-weight="700" fill="${C.ink}" text-anchor="middle">${s}</text>`;
+  for (const v of [-2, -1, 0, 1, 2]) b += `<line x1="${f1(X(v))}" x2="${f1(X(v))}" y1="${f1(py + ph)}" y2="${f1(py + ph + 8)}" stroke="${C.ink}"/><text x="${f1(X(v))}" y="${f1(py + ph + 30)}" font-size="16" text-anchor="middle">${String(v).replace('-', '−')}</text>`;
+  for (const v of [-1, 0, 1]) b += `<line x1="${px - 8}" x2="${px}" y1="${f1(Y(v))}" y2="${f1(Y(v))}" stroke="${C.ink}"/><text x="${px - 14}" y="${f1(Y(v) + 5)}" font-size="16" text-anchor="end">${String(v).replace('-', '−')}</text>`;
+  b += `<text x="${px + pw / 2}" y="${f1(py + ph + 62)}" font-size="17" font-weight="500" text-anchor="middle">x  (charges at ±${a.toFixed(1)})</text><text transform="translate(${px - 56} ${py + ph / 2}) rotate(-90)" font-size="17" font-weight="500" text-anchor="middle">y</text>`;
+  const bx = px + pw + 70, bh = ph, bs = bh / 10; b += `<text x="${bx}" y="${py - 14}" font-size="16" font-weight="700">potential φ</text>`;
+  DIV.forEach((col, k) => b += `<rect x="${bx}" y="${f1(py + (9 - k) * bs)}" width="30" height="${f1(bs)}" fill="${col}" ${tipAttr(`φ ∈ [${((k - 5) * step).toFixed(1)}, ${((k - 4) * step).toFixed(1)})${k === 0 ? ' and below' : k === 9 ? ' and above' : ''}`)}/>`);
+  for (let k = 0; k <= 10; k += 1) if (k % 2 === 1 || k === 5) b += `<text x="${bx + 42}" y="${f1(py + (10 - k) * bs + 5)}" font-size="15">${((k - 5) * step).toFixed(1).replace('-', '−')}</text>`;
+  b += `<text x="${bx}" y="${f1(py + bh + 30)}" font-size="15" fill="${C.mute}">Δφ = ${step} per band</text>`;
+  add('04', b, `Potential φ = ln r₋ − ln r₊ of a 2-D dipole, exact, in bands of Δφ = ${step}. Sixteen field lines integrated from the + charge with RK4, h = 0.01; every step follows E within 0.04°. Demonstration of standard mathematics, not an EF result.`, '04-spatial-field', H + 20); }
+
+// F5 — graph, adjacency matrix, metrics
+{ const d = await get('05-network'); const N = d.N, sh = new Set(d.shortcuts); const cx = 290, cy = 420, R0 = 230, pos = i => [cx + R0 * Math.sin(2 * Math.PI * i / N), cy - R0 * Math.cos(2 * Math.PI * i / N)];
+  let b = head('e', 'Seven shortcuts shrink a ring of 24', 'SIMULATED') + `<text x="0" y="96" font-size="20" font-weight="700">a</text><text x="600" y="96" font-size="20" font-weight="700">b</text>`;
+  for (const e of d.edges) { const [p, q] = e.split('-').map(Number), [xa, ya] = pos(p), [xb, yb] = pos(q); b += sh.has(e) ? `<path d="M${f1(xa)} ${f1(ya)}Q${cx} ${cy} ${f1(xb)} ${f1(yb)}" fill="none" stroke="${C.cat[1]}" stroke-width="3"/>` : `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${C.mute}" stroke-width="1.5"/>`; }
+  for (let i = 0; i < N; i++) { const [x, y] = pos(i), deg = d.edges.filter(e => e.split('-').map(Number).includes(i)).length; b += `<circle cx="${f1(x)}" cy="${f1(y)}" r="9" fill="${C.paper}" stroke="${C.ink}" stroke-width="2" ${tipAttr(`node ${i}\ndegree ${deg}`)}/>`; const [lx, ly] = [cx + (R0 + 24) * Math.sin(2 * Math.PI * i / N), cy - (R0 + 24) * Math.cos(2 * Math.PI * i / N)]; if (i % 3 === 0) b += `<text x="${f1(lx)}" y="${f1(ly + 5)}" font-size="13" text-anchor="middle" fill="${C.mute}">${i}</text>`; }
+  const mx = 640, my = 130, cs = 15; const on = new Set(d.matrix_cells_on.map(([i, j]) => i + ',' + j));
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const k = i < j ? i + '-' + j : j + '-' + i, o = on.has(i + ',' + j); b += `<rect x="${mx + j * cs}" y="${my + i * cs}" width="${cs - 1}" height="${cs - 1}" fill="${!o ? '#E6E3DC' : sh.has(k) ? C.cat[1] : C.ink}" ${o ? tipAttr(`${i} — ${j}${sh.has(k) ? '\nshortcut' : ''}`) : ''}/>`; }
+  for (const t of [0, 6, 12, 18, 23]) b += `<text x="${mx + t * cs + cs / 2}" y="${my - 8}" font-size="13" text-anchor="middle" fill="${C.mute}">${t}</text><text x="${mx - 8}" y="${my + t * cs + cs - 3}" font-size="13" text-anchor="end" fill="${C.mute}">${t}</text>`;
+  b += `<text x="${mx + N * cs / 2}" y="${my + N * cs + 30}" font-size="16" text-anchor="middle">adjacency matrix, node j</text>`;
+  const tx = 640, ty = 560; const rows = [['', 'ring lattice', 'rewired'], ['mean shortest path', d.mean_path_ring.toFixed(2), d.mean_path.toFixed(2)], ['mean clustering', d.clustering_ring.toFixed(2), d.clustering.toFixed(2)], ['edges', String(d.edges.length), String(d.edges.length)]];
+  rows.forEach((r, i) => { const y = ty + i * 34; r.forEach((v, j) => b += `<text x="${tx + [0, 300, 450][j]}" y="${y}" font-size="17" font-weight="${i === 0 ? 700 : 400}" text-anchor="${j ? 'end' : 'start'}">${v}</text>`); if (i === 0) b += `<line x1="${tx}" x2="${tx + 450}" y1="${y + 12}" y2="${y + 12}" stroke="${C.ink}"/>`; });
+  b += `<line x1="0" x2="28" y1="${H - 40}" y2="${H - 40}" stroke="${C.cat[1]}" stroke-width="3"/><text x="38" y="${H - 34}" font-size="16">rewired shortcut</text><line x1="210" x2="238" y1="${H - 40}" y2="${H - 40}" stroke="${C.mute}" stroke-width="1.5"/><text x="248" y="${H - 34}" font-size="16">lattice link</text>`;
+  add('05', b, 'Watts–Strogatz graph, N = 24, k = 4, rewiring probability p = 0.15, seed 20261212. (a) graph, (b) adjacency matrix of the same edges; metrics by breadth-first search, checked by Floyd–Warshall. Demonstration of standard mathematics, not an EF result.', '05-network'); }
+
+// F6 — four equal panels, same spatial scale, numeric class bounds
+{ const d = await get('06-transformation'); const n = d.n, ps = 250, gap = 26, x0 = 0, y0 = 120;
+  const tile = s => { const cv = document.createElement('canvas'); cv.width = n; cv.height = n; const c = cv.getContext('2d'); const img = c.createImageData(n, n); for (let k = 0; k < n * n; k++) { const v = s.v[k]; img.data.set([...(v > 0.26 ? [17, 17, 17] : v > 0.12 ? [90, 57, 160] : [214, 236, 240]), 255], k * 4); } c.putImageData(img, 0, 0); return cv.toDataURL(); };
+  let b = head('f', 'Six seeds become a labyrinth', 'NUMERICAL');
+  d.snaps.forEach((s, i) => { const x = x0 + i * (ps + gap); b += `<image href="${tile(s)}" x="${x}" y="${y0}" width="${ps}" height="${ps}" style="image-rendering:pixelated"/><rect x="${x}" y="${y0}" width="${ps}" height="${ps}" fill="none" stroke="${C.ink}"/><text x="${x}" y="${y0 - 14}" font-size="18" font-weight="700">t = ${s.t.toLocaleString('en')}</text>`; });
+  const sb = 40 * ps / n; b += `<line x1="0" x2="${f1(sb)}" y1="${y0 + ps + 30}" y2="${y0 + ps + 30}" stroke="${C.ink}" stroke-width="4"/><text x="${f1(sb + 12)}" y="${y0 + ps + 36}" font-size="15">40 grid cells · all panels share one scale, domain 160 × 160, periodic</text>`;
+  const ly = y0 + ps + 90; b += `<text x="0" y="${ly}" font-size="16" font-weight="700">inhibitor concentration v</text>`;
+  [['#D6ECF0', 'v ≤ 0.12'], ['#5A39A0', '0.12 < v ≤ 0.26'], ['#111111', 'v > 0.26']].forEach(([c2, t], k) => b += `<rect x="${k * 220}" y="${ly + 16}" width="26" height="20" fill="${c2}" stroke="${C.ink}"/><text x="${k * 220 + 36}" y="${ly + 32}" font-size="16">${t}</text>`);
+  const tb = ly + 90; b += `<text x="0" y="${tb}" font-size="16" font-weight="700">share of the domain</text>`;
+  d.snaps.forEach((s, i) => { const c = [0, 0, 0]; for (const v of s.v) c[v > 0.26 ? 2 : v > 0.12 ? 1 : 0]++; const x = i * (ps + gap); b += `<text x="${x}" y="${tb + 30}" font-size="15" fill="${C.mute}">${c.map(z => (z / (n * n) * 100).toFixed(1) + ' %').join('  ·  ')}</text>`; });
+  add('06', b, `Gray–Scott reaction–diffusion, F = ${d.F}, k = ${d.k}, Du = ${d.Du}, Dv = ${d.Dv}, explicit Euler, Δt = 1, periodic 160 × 160 grid, six seeded squares (seed 20261212). Pixels are grid cells, not interpolated. Demonstration of standard mathematics, not an EF result.`, '06-transformation', 640); }
+
+document.getElementById('out').innerHTML = figs.join('');
+const tip = document.getElementById('tip');
+document.addEventListener('pointermove', e => { const t = e.target.closest('[data-tip]'); if (!t) { tip.style.opacity = 0; return; } tip.textContent = t.dataset.tip; tip.style.opacity = 1; tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, e.clientX + 14) + 'px'; tip.style.top = e.clientY + 14 + 'px'; });
+await document.fonts.ready; document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

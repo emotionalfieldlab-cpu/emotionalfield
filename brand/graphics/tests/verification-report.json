@@ -1,0 +1,229 @@
+{
+ "date": "2026-12-12T13:48:11.023Z",
+ "passed": 37,
+ "total": 37,
+ "checks": [
+  {
+   "id": "01",
+   "name": "settling time ζ=0.1: printed 6.11",
+   "pass": true,
+   "detail": "6.1089"
+  },
+  {
+   "id": "01",
+   "name": "settling time ζ=1: printed 0.93",
+   "pass": true,
+   "detail": "0.9285"
+  },
+  {
+   "id": "01",
+   "name": "settling time ζ=2: printed 2.37",
+   "pass": true,
+   "detail": "2.3679"
+  },
+  {
+   "id": "01",
+   "name": "critical damping settles first",
+   "pass": true,
+   "detail": "6.109 / 0.928 / 2.368"
+  },
+  {
+   "id": "01",
+   "name": "drawn curves match closed form (max |Δx|)",
+   "pass": true,
+   "detail": "tol 1e-12"
+  },
+  {
+   "id": "01",
+   "name": "6.11 lies beyond the drawn interval [0, 4] — must be stated on the sheet",
+   "pass": true,
+   "detail": "6.11 > 4"
+  },
+  {
+   "id": "02",
+   "name": "Normal, beyond 3 SD: 1 in 370",
+   "pass": true,
+   "detail": "independent: 1 in 370.4"
+  },
+  {
+   "id": "02",
+   "name": "Normal, beyond 5 SD: 1 in 1744278",
+   "pass": true,
+   "detail": "independent: 1 in 1744277.9"
+  },
+  {
+   "id": "02",
+   "name": "Student t, 3 df, beyond 3 SD: 1 in 72",
+   "pass": true,
+   "detail": "independent: 1 in 72.2"
+  },
+  {
+   "id": "02",
+   "name": "Student t, 3 df, beyond 5 SD: 1 in 309",
+   "pass": true,
+   "detail": "independent: 1 in 308.7"
+  },
+  {
+   "id": "02",
+   "name": "Laplace, beyond 3 SD: 1 in 70",
+   "pass": true,
+   "detail": "independent: 1 in 69.6"
+  },
+  {
+   "id": "02",
+   "name": "Laplace, beyond 5 SD: 1 in 1177",
+   "pass": true,
+   "detail": "independent: 1 in 1177.4"
+  },
+  {
+   "id": "02",
+   "name": "note \"about 1,500× rarer\" (normal vs Laplace at 5 SD)",
+   "pass": true,
+   "detail": "1481×"
+  },
+  {
+   "id": "03",
+   "name": "n = 20,000",
+   "pass": true,
+   "detail": 20000
+  },
+  {
+   "id": "03",
+   "name": "sample mean ≈ mixture mean 0 (±4 SE)",
+   "pass": true,
+   "detail": "0.0028"
+  },
+  {
+   "id": "03",
+   "name": "sample variance ≈ mixture variance 1.906 (±5 %)",
+   "pass": true,
+   "detail": "1.9114"
+  },
+  {
+   "id": "03",
+   "name": "density integrates to 1",
+   "pass": true,
+   "detail": "1.0000000"
+  },
+  {
+   "id": "03",
+   "name": "drawn bars = recount of the sample",
+   "pass": true,
+   "detail": "exact"
+  },
+  {
+   "id": "03",
+   "name": "histogram consistent with density (χ² / dof < 1.5)",
+   "pass": true,
+   "detail": "χ²/dof = 0.96, dof 64"
+  },
+  {
+   "id": "03",
+   "name": "mixture weights 60 / 40 are the component weights (left-of-dip share ≈ 0.6)",
+   "pass": true,
+   "detail": "0.617"
+  },
+  {
+   "id": "04",
+   "name": "every field line step follows E (max angle)",
+   "pass": true,
+   "detail": "0.0325°"
+  },
+  {
+   "id": "04",
+   "name": "lines leave + and end on − or exit the domain",
+   "pass": true,
+   "detail": "16/16"
+  },
+  {
+   "id": "04",
+   "name": "lines start at the + charge",
+   "pass": true,
+   "detail": "r < 0.05"
+  },
+  {
+   "id": "04",
+   "name": "potential antisymmetric φ(x,y) = −φ(−x,y)",
+   "pass": true,
+   "detail": "0.0e+0"
+  },
+  {
+   "id": "05",
+   "name": "matrix shows exactly the drawn edges (both triangles)",
+   "pass": true,
+   "detail": "96 cells, 48 edges"
+  },
+  {
+   "id": "05",
+   "name": "edge count preserved by rewiring (N·k/2)",
+   "pass": true,
+   "detail": 48
+  },
+  {
+   "id": "05",
+   "name": "every shortcut is an edge of the drawn graph",
+   "pass": true,
+   "detail": 7
+  },
+  {
+   "id": "05",
+   "name": "no shortcut coincides with a ring-lattice edge",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "05",
+   "name": "mean path 2.64 (Floyd–Warshall)",
+   "pass": true,
+   "detail": "2.6449"
+  },
+  {
+   "id": "05",
+   "name": "ring mean path 3.39",
+   "pass": true,
+   "detail": "3.3913"
+  },
+  {
+   "id": "05",
+   "name": "clustering 0.30 / ring 0.50",
+   "pass": true,
+   "detail": "0.2986 / 0.5000"
+  },
+  {
+   "id": "05",
+   "name": "subline: \"7 of 48 links, −22 %\"",
+   "pass": true,
+   "detail": "22.0 %"
+  },
+  {
+   "id": "06",
+   "name": "all snapshots on the same 160 × 160 domain",
+   "pass": true,
+   "detail": "160²"
+  },
+  {
+   "id": "06",
+   "name": "v stays in [0, 1]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "id": "06",
+   "name": "snapshot times 300 / 1,200 / 3,500 / 9,000",
+   "pass": true,
+   "detail": "300 / 1200 / 3500 / 9000"
+  },
+  {
+   "id": "06",
+   "name": "thresholds 0.12 / 0.26 split the field (shares at t 9,000)",
+   "pass": true,
+   "detail": "42.6 % · 27.9 % · 29.5 %"
+  },
+  {
+   "id": "06",
+   "name": "pattern grows: high-v share increases from t 300 to t 9,000",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

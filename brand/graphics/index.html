@@ -21,36 +21,40 @@ svg .mono{font-family:'DM Mono',monospace}
 import EF from '../dist/ef-tokens.js';
 import * as M from '../viz/ef-math.js';
 
-const W = 1600, H = 2000, PAD = 104;
+// Editorial master: 4 : 5 sheet. All frame sizes are ratios of the sheet width (GT), so the grammar scales to any width.
+const W = 1600, H = 2000;
+const GT = { margin: 0.065, label: 0.01375, headline: 0.08375, headlineLead: 0.07625, subline: 0.0225, note: 0.01875, footer: 0.01375, pill: 0.010625, mark: 0.0375, ruleY: 0.916, footY: 0.95 }; // ruleY, footY: ratios of sheet height
+const PAD = Math.round(GT.margin * W);
+const pc = v => (v * 100).toFixed(v < 0.02 ? 2 : 1).replace(/\.0$/, '') + ' %';
 const K = { black: '#0A0A0A', ink: '#111111', paper: '#F5F3EF', blue: '#B8D4F0', lime: '#D4FF00', pink: '#FF80B5', cyan: '#00E5EF', mint: '#65FFBA', violet: '#A78BFA', orange: '#FF7833' };
 const f1 = v => (+v).toFixed(1);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sc = (d0, d1, r0, r1) => v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
 const P = (pts, X, Y) => pts.map((p, i) => (i ? 'L' : 'M') + f1(X(p[0])) + ' ' + f1(Y(p[1]))).join('');
 const mark = (x, y, h, d, r) => `<svg x="${x}" y="${y}" height="${h}" width="${h * 976 / 910}" viewBox="${EF.mark.viewBox}"><path d="${EF.mark.partial}" fill="${d}"/><path d="${EF.mark.rho}" fill="${r}"/></svg>`;
-// THE SHEET CANON — one structure for every composition (see rules sheet)
-// 1 micro label · 2 headline · 3 subline · 4 visual field (y 560–1640) · 5 explanatory zone (y 1560–1760) · 6 footer · 7 mark
-const Y_RULE = 1832, Y_FOOT = 1900, MARK_H = 60;
+// THE SHEET GRAMMAR — 1 micro label · 2 headline · 3 subline · 4 visual field · 5 explanatory zone · 6 footer · 7 mark
+// A grammar, not a fixed template. Sizes come from GT × sheet width.
+const Y_RULE = GT.ruleY * H, Y_FOOT = GT.footY * H, MARK_H = GT.mark * W;
 const isDark = c => [K.ink, K.black].includes(c);
 function frame({ bg, fg, no, kind, title, subline, note, tag, method, body, demo = true }) {
   const dark = isDark(bg), accent = dark ? K.blue : fg, lines = title.split('|');
-  const tw = tag.length * 13.2 + 26;
+  const hs = GT.headline * W, hl = GT.headlineLead * W, pl = GT.pill * W, tw = tag.length * pl * 0.776 + pl * 2.45;
   return `<svg class="poster" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${H}" fill="${bg}"/>
-  <text class="mono" x="${PAD}" y="${PAD + 18}" font-size="22" font-weight="500" letter-spacing="3.5" fill="${accent}">EF · ${no} · ${kind}</text>
-  ${lines.map((l, i) => `<text x="${PAD - 6}" y="${PAD + 150 + i * 122}" font-size="134" font-weight="700" letter-spacing="-4.2" fill="${fg}">${esc(l)}</text>`).join('')}
-  <text x="${PAD}" y="${PAD + 150 + lines.length * 122 - 22}" font-size="36" font-weight="500" letter-spacing="-.4" fill="${fg}">${esc(subline)}</text>
+  <text class="mono" x="${PAD}" y="${PAD + 18}" font-size="${GT.label * W}" font-weight="500" letter-spacing="${0.16 * GT.label * W}" fill="${accent}">EF · ${no} · ${kind}</text>
+  ${lines.map((l, i) => `<text x="${PAD - 6}" y="${PAD + 150 + i * hl}" font-size="${hs}" font-weight="700" letter-spacing="${-0.031 * hs}" fill="${fg}">${esc(l)}</text>`).join('')}
+  <text x="${PAD}" y="${PAD + 150 + lines.length * hl - 22}" font-size="${GT.subline * W}" font-weight="500" letter-spacing="-.4" fill="${fg}">${esc(subline)}</text>
   ${body}
-  ${note ? `<text x="${PAD}" y="1712" font-size="30" font-weight="700" fill="${fg}">${esc(note)}</text>` : ''}
+  ${note ? `<text x="${PAD}" y="1712" font-size="${GT.note * W}" font-weight="700" fill="${fg}">${esc(note)}</text>` : ''}
   <line x1="${PAD}" y1="${Y_RULE}" x2="${W - PAD}" y2="${Y_RULE}" stroke="${fg}" stroke-opacity=".3" stroke-width="2"/>
-  <rect x="${PAD}" y="${Y_FOOT - 25}" width="${f1(tw)}" height="34" rx="17" fill="${fg}"/>
-  <text class="mono" x="${PAD + tw / 2}" y="${Y_FOOT - 2}" font-size="17" font-weight="500" letter-spacing="2" fill="${bg}" text-anchor="middle">${tag}</text>
-  <text x="${PAD + tw + 22}" y="${Y_FOOT}" font-size="22" font-weight="500" fill="${fg}">${esc(method)}${demo ? '<tspan fill-opacity=".6">  ·  Demonstration, not an EF result</tspan>' : ''}</text>
+  <rect x="${PAD}" y="${Y_FOOT - 1.47 * pl}" width="${f1(tw)}" height="${2 * pl}" rx="${pl}" fill="${fg}"/>
+  <text class="mono" x="${PAD + tw / 2}" y="${Y_FOOT - 2}" font-size="${pl}" font-weight="500" letter-spacing="${0.12 * pl}" fill="${bg}" text-anchor="middle">${tag}</text>
+  <text x="${PAD + tw + 22}" y="${Y_FOOT}" font-size="${GT.footer * W}" font-weight="500" fill="${fg}">${esc(method)}${demo ? '<tspan fill-opacity=".6">  ·  Demonstration, not an EF result</tspan>' : ''}</text>
   ${mark(W - PAD - MARK_H * 976 / 910, Y_FOOT + 9 - MARK_H, MARK_H, fg, dark ? K.blue : fg)}
 </svg>`;
 }
 const DEMO = 'Demonstration of standard mathematics · not an EF result';
-const out = [];
+const out = []; const DATA = window.EF_DATA = {};
 
 // 01 · FUNCTION · damped oscillator, exact solutions
 {
@@ -66,6 +70,7 @@ const out = [];
   b += `<text class="mono" x="${x1}" y="${yB + 96}" font-size="20" fill="${K.paper}" fill-opacity=".7" text-anchor="end">TIME · PERIODS OF THE UNDAMPED SYSTEM</text>`;
   b += `<text x="${x0}" y="${yT - 24}" font-size="30" font-weight="700" fill="${K.paper}">+1</text><text class="mono" x="${x0 + 56}" y="${yT - 26}" font-size="20" fill="${K.paper}" fill-opacity=".7">DISPLACEMENT</text>`;
   // settling times (|x| < 2 % for good), computed: 6.11 / 0.93 / 2.37 periods
+  b += `<text x="${x0}" y="1776" font-size="26" font-weight="700" fill="${K.paper}">Settled = stays within ±2 % of rest. The light-damping value, 6.11, lies beyond the 4 periods shown.</text>`;
   const st = [['Light damping', 'ζ = 0.1', '6.11', K.lime, K.violet], ['Critical', 'ζ = 1', '0.93', K.pink, null], ['Heavy damping', 'ζ = 2', '2.37', K.cyan, null]];
   const yR = 1560; const cw = (x1 - x0) / 3;
   st.forEach(([n, z, v, c, c2], i) => { const x = x0 + i * cw;
@@ -73,6 +78,7 @@ const out = [];
     <text x="${x + 60}" y="${yR - 2}" font-size="30" font-weight="700" fill="${K.paper}">${n}</text>
     <text x="${x}" y="${yR + 118}" font-size="132" font-weight="700" letter-spacing="-4" fill="${c}">${v}</text>
     <text class="mono" x="${x}" y="${yR + 160}" font-size="20" fill="${K.paper}" fill-opacity=".7">PERIODS TO SETTLE · ${z}</text>`; });
+  DATA['01'] = { model: 'damped oscillator x\u2033 + 2\u03b6\u03c9x\u2032 + \u03c9\u00b2x = 0, x(0)=1, x\u2032(0)=0', omega: 2 * Math.PI, zeta: Z, settling_tol: 0.02, settling_periods_shown: [6.11, 0.93, 2.37], interval_shown: [0, 4], series: S.map((ss, i) => ({ zeta: Z[i], t: ss.map(p => p[0]), x: ss.map(p => p[1]) })) };
   out.push(frame({ bg: K.ink, fg: K.paper, no: '01', kind: 'MATHEMATICAL DEPENDENCE', title: 'Critical damping|settles first.', subline: 'One spring, three levels of friction. The middle setting comes to rest fastest.', tag: 'ANALYTIC', method: 'Exact solution of the damped oscillator', body: b }));
 }
 
@@ -90,7 +96,8 @@ const out = [];
   }
   const yA = 1500;
   for (let e = 0; e <= 6; e++) b += `<line x1="${f1(X(e))}" y1="${yA - 14}" x2="${f1(X(e))}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text x="${f1(X(e))}" y="${yA + 40}" font-size="28" font-weight="700" fill="${K.ink}" text-anchor="middle">${['1', '10', '100', '1k', '10k', '100k', '1M'][e]}</text>`;
-  b += `<line x1="${x0}" y1="${yA}" x2="${x1}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text class="mono" x="${x0}" y="${yA + 84}" font-size="20" fill="${K.ink}" fill-opacity=".75">BAR LENGTH · LOG SCALE · HOW RARE THE EVENT IS</text>`;
+  b += `<line x1="${x0}" y1="${yA}" x2="${x1}" y2="${yA}" stroke="${K.ink}" stroke-width="3"/><text class="mono" x="${x0}" y="${yA + 84}" font-size="20" fill="${K.ink}" fill-opacity=".75">BAR LENGTH = 1 / PROBABILITY OF THE EVENT · LOG SCALE</text>`;
+  DATA['02'] = { measure: 'one in N = 1 / P(|X| > k), unit variance', k: [3, 5], rows: rows.map(([n, v]) => ({ name: n, one_in: v })) };
   out.push(frame({ bg: K.lime, fg: K.ink, no: '02', kind: 'COMPARISON', title: 'Same variance.|Different risk.', subline: 'Three distributions with mean 0 and variance 1 disagree about rare events.', note: 'Beyond 5 SD, the normal curve calls an event about 1,500× rarer than Laplace does.', tag: 'ANALYTIC', method: 'Closed-form tail probabilities', body: b }));
 }
 
@@ -109,6 +116,7 @@ const out = [];
   b += lab(-1, 0.535, '60 %', 'CENTRED AT −1 · SD 0.5') + lab(2.55, 0.30, '40 %', 'CENTRED AT 1.5 · SD 0.8');
   b += `<rect x="${x0}" y="${1684}" width="44" height="28" fill="${K.lime}"/><text x="${x0 + 60}" y="${1712}" font-size="30" font-weight="700" fill="${K.ink}">20,000 random draws</text>
   <rect x="${x0 + 520}" y="${1694}" width="44" height="10" fill="${K.ink}"/><text x="${x0 + 580}" y="${1712}" font-size="30" font-weight="700" fill="${K.ink}">the density they were drawn from</text>`;
+  DATA['03'] = { model: '0.6 N(-1, 0.5^2) + 0.4 N(1.5, 0.8^2)', n: smp.length, seed: M.SEED, bin: bw, bin_start: n0, counts: bins, sample: Array.from(smp) };
   out.push(frame({ bg: K.violet, fg: K.ink, no: '03', kind: 'DISTRIBUTION', title: 'A sample finds|its shape.', subline: '20,000 random draws settle onto the curve they were drawn from.', tag: 'SIMULATED', method: 'Seeded random draws, exact density', body: b }));
 }
 
@@ -130,6 +138,7 @@ const out = [];
   b += sw(PAD, K.orange) + `<text x="${PAD + 86}" y="${yl}" font-size="30" font-weight="700" fill="${K.paper}">positive potential</text>`
      + sw(PAD + 420, K.cyan) + `<text x="${PAD + 506}" y="${yl}" font-size="30" font-weight="700" fill="${K.paper}">negative potential</text>`
      + `<line x1="${PAD + 850}" y1="${yl - 12}" x2="${PAD + 920}" y2="${yl - 12}" stroke="${K.paper}" stroke-width="6" stroke-linecap="round"/><text x="${PAD + 942}" y="${yl}" font-size="30" font-weight="700" fill="${K.paper}">field line</text>`;
+  DATA['04'] = { model: 'phi = ln r- - ln r+, charges +1 at (-a,0), -1 at (a,0)', a: d.a, stripe_step: STEP, window: [-xr, xr, -yr, yr], lines: d.lines };
   out.push(frame({ bg: K.ink, fg: K.paper, no: '04', kind: 'SPATIAL FIELD', title: 'Lines leave +|and land on −.', subline: 'Each stripe is one equal step of potential. Field lines cross every stripe at a right angle.', tag: 'ANALYTIC + NUMERICAL', method: 'Exact potential, field lines by RK4', body: b }));
 }
 
@@ -149,13 +158,14 @@ const out = [];
   for (const e of short) { const [a, c2] = e.split('-').map(Number); const [xa, ya] = pos(a), [xb, yb] = pos(c2); b += `<path d="M${f1(xa)} ${f1(ya)}Q${cx} ${cy} ${f1(xb)} ${f1(yb)}" fill="none" stroke="${K.lime}" stroke-width="12" stroke-linecap="round"/>`; }
   const A = adj(E); for (let i = 0; i < N; i++) { const [x, y] = pos(i); const hasS = [...short].some(e => e.split('-').map(Number).includes(i)); b += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${hasS ? 30 : 20}" fill="${hasS ? K.pink : K.paper}" stroke="${K.ink}" stroke-width="6"/>`; }
   // interaction matrix
-  const mx = 1100, my = 700, cs = 16;
+  const mx = 1100, my = 700, cs = 16; let cellsOn;
   b += `<text x="${mx}" y="${my - 24}" font-size="30" font-weight="700" fill="${K.paper}">Who links to whom</text>`;
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const e = key(i, j); const on = i !== j && E.has(e); b += `<rect x="${mx + j * cs}" y="${my + i * cs}" width="${cs - 2}" height="${cs - 2}" fill="${!on ? '#222222' : short.has(e) ? K.lime : K.paper}"/>`; }
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const e = key(i, j); const on = i !== j && E.has(e); if (on) (cellsOn ||= []).push([i, j]); b += `<rect x="${mx + j * cs}" y="${my + i * cs}" width="${cs - 2}" height="${cs - 2}" fill="${!on ? '#222222' : short.has(e) ? K.lime : K.paper}"/>`; }
   const ny = my + N * cs + 110;
   b += `<text x="${mx}" y="${ny}" font-size="104" font-weight="700" letter-spacing="-3" fill="${K.lime}">${L1.toFixed(2)}</text><text class="mono" x="${mx}" y="${ny + 38}" font-size="20" fill="${K.paper}">MEAN STEPS BETWEEN NODES</text><text class="mono" x="${mx}" y="${ny + 66}" font-size="20" fill="${K.paper}" fill-opacity=".7">RING ALONE: ${L0.toFixed(2)}</text>`;
   b += `<text x="${mx}" y="${ny + 190}" font-size="104" font-weight="700" letter-spacing="-3" fill="${K.paper}">${C1.toFixed(2)}</text><text class="mono" x="${mx}" y="${ny + 228}" font-size="20" fill="${K.paper}">CLUSTERING KEPT</text><text class="mono" x="${mx}" y="${ny + 256}" font-size="20" fill="${K.paper}" fill-opacity=".7">RING ALONE: ${C0.toFixed(2)}</text>`;
   b += `<line x1="${PAD}" y1="1700" x2="${PAD + 70}" y2="1700" stroke="${K.lime}" stroke-width="12" stroke-linecap="round"/><text x="${PAD + 92}" y="1712" font-size="30" font-weight="700" fill="${K.paper}">${short.size} rewired shortcuts</text><line x1="${PAD + 520}" y1="1700" x2="${PAD + 590}" y2="1700" stroke="${K.paper}" stroke-opacity=".55" stroke-width="4"/><text x="${PAD + 612}" y="1712" font-size="30" font-weight="700" fill="${K.paper}">neighbour links</text>`;
+  DATA['05'] = { model: 'Watts-Strogatz', N, k: 2 * kk, p, seed: M.SEED, edges: [...E], shortcuts: [...short], ring: [...ring], matrix_cells_on: cellsOn, mean_path: L1, mean_path_ring: L0, clustering: C1, clustering_ring: C0 };
   out.push(frame({ bg: K.ink, fg: K.paper, no: '05', kind: 'NETWORK', title: `${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'][short.size] || short.size} shortcuts|shrink the world.`, subline: `Rewiring ${short.size} of ${E.size} neighbour links cuts the average distance by ${Math.round((1 - L1 / L0) * 100)} %.`, tag: 'SIMULATED', method: 'Watts–Strogatz small-world model, seeded', body: b }));
 }
 
@@ -178,6 +188,7 @@ const out = [];
   const yl = 1712;
   b += `<text x="${PAD}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">Inhibitor level</text>`;
   [[K.cyan, 'low'], [K.violet, 'middle'], [K.ink, 'high']].forEach(([cc, t], k) => { const x = PAD + 270 + k * 230; b += `<rect x="${x}" y="${yl - 30}" width="40" height="36" fill="${cc}" stroke="${K.ink}" stroke-width="2"/><text x="${x + 56}" y="${yl}" font-size="30" font-weight="700" fill="${K.ink}">${t}</text>`; });
+  DATA['06'] = { model: 'Gray-Scott', F: G.F, k: G.k, Du: G.Du, Dv: G.Dv, n: G.n, dt: 1, seed: M.SEED, thresholds: [0.12, 0.26], snaps: G.out.map(o => ({ t: o.t, v: Array.from(o.v) })) };
   out.push(frame({ bg: K.orange, fg: K.ink, no: '06', kind: 'TRANSFORMATION', title: 'Six seeds|become a pattern.', subline: 'One reaction rule, repeated 9,000 times, turns six small seeds into a labyrinth.', tag: 'NUMERICAL', method: 'Gray–Scott reaction–diffusion, seeded', body: b }));
 }
 
@@ -186,23 +197,25 @@ const out = [];
   const k = 0.3, ox = PAD, oy = 600, sw = W * k, sh = H * k, R = (y0, y1, c, n, x0 = PAD, x1 = W - PAD) => `<rect x="${f1(ox + x0 * k)}" y="${f1(oy + y0 * k)}" width="${f1((x1 - x0) * k)}" height="${f1((y1 - y0) * k)}" fill="${c}"/><text class="mono" x="${f1(ox + x1 * k + 14)}" y="${f1(oy + (y0 + y1) / 2 * k + 8)}" font-size="22" font-weight="500" fill="${K.paper}">${n}</text>`;
   let b = `<rect x="${ox}" y="${oy}" width="${sw}" height="${sh}" fill="${K.paper}" fill-opacity=".06" stroke="${K.paper}" stroke-opacity=".4" stroke-width="2"/>`;
   b += R(104, 126, K.blue, '1') + R(170, 400, K.paper, '2', PAD, 1100) + R(440, 480, K.paper, '3', PAD, 1300) + R(560, 1640, K.lime, '4', 0, W) + R(1684, 1716, K.pink, '5') + R(1874, 1906, K.cyan, '6', PAD, 900) + R(1850, 1910, K.violet, '7', W - PAD - 64, W - PAD);
-  const rows = [['1', 'Micro label', 'DM Mono · EF · number · kind'], ['2', 'Headline', 'DM Sans 700 · 134 px · states the finding'], ['3', 'Subline', 'DM Sans 500 · 36 px · one sentence that explains it'],
-    ['4', 'Visual field', 'One dominant object · bleed allowed · built as a poster'], ['5', 'Explanatory zone', 'Legend, key numbers or one sentence · one baseline'],
-    ['6', 'Footer', 'Provenance · method in one line · not an EF result'], ['7', 'Mark', '∂ρ · 60 px · bottom right · graphite: ρ in EF Blue, else one colour']];
-  rows.forEach(([n, a, c2], i) => { const y = 640 + i * 96; b += `<text x="720" y="${y}" font-size="34" font-weight="700" fill="${K.paper}"><tspan fill="${K.blue}">${n}  </tspan>${a}</text><text x="768" y="${y + 36}" font-size="24" font-weight="500" fill="${K.paper}" fill-opacity=".72">${esc(c2)}</text>`; });
-  const yv = 1350; b += `<text x="${PAD}" y="${yv}" font-size="34" font-weight="700" fill="${K.paper}">Provenance, always shown</text>`;
+  const rows = [['1', 'Micro label', `DM Mono · ${pc(GT.label)} of width · EF · number · kind`], ['2', 'Headline', `DM Sans 700 · ${pc(GT.headline)} of width · states the finding`], ['3', 'Subline', `DM Sans 500 · ${pc(GT.subline)} of width · one sentence`],
+    ['4', 'Visual field', 'About half the height · one dominant object · bleed allowed'], ['5', 'Explanatory zone', 'Legend, key numbers or one sentence on one baseline'],
+    ['6', 'Footer', 'Provenance · method in one line · not an EF result'], ['7', 'Mark', `∂ρ · ${pc(GT.mark)} of width · graphite: ρ in EF Blue, else one colour`]];
+  rows.forEach(([n, a, c2], i) => { const y = 640 + i * 90; b += `<text x="720" y="${y}" font-size="34" font-weight="700" fill="${K.paper}"><tspan fill="${K.blue}">${n}  </tspan>${a}</text><text x="768" y="${y + 34}" font-size="24" font-weight="500" fill="${K.paper}" fill-opacity=".72">${esc(c2)}</text>`; });
+  const ym0 = 1290; b += `<text x="${PAD}" y="${ym0}" font-size="34" font-weight="700" fill="${K.paper}">One language, three densities</text>`;
+  [['Editorial Graphics', 'posters, books, public sheets', 'full grammar, one finding'], ['Scientific Figures', 'papers and research notes', 'axes, units, scales, panel letters'], ['Interactive Graphics', 'site, tools, live models', 'responsive, readouts, data download']].forEach(([t, a2, c2], i) => { const x = PAD + i * 470;
+    b += `<rect x="${x}" y="${ym0 + 26}" width="56" height="8" fill="${[K.lime, K.pink, K.cyan][i]}"/><text x="${x}" y="${ym0 + 76}" font-size="28" font-weight="700" fill="${K.paper}">${t}</text><text x="${x}" y="${ym0 + 110}" font-size="23" font-weight="500" fill="${K.paper}" fill-opacity=".72">${a2}</text><text x="${x}" y="${ym0 + 140}" font-size="23" font-weight="500" fill="${K.paper}" fill-opacity=".72">${c2}</text>`; });
+  const yv = 1490; b += `<text x="${PAD}" y="${yv}" font-size="34" font-weight="700" fill="${K.paper}">Provenance, always shown</text>`;
   [['ANALYTIC', 'closed-form solution'], ['NUMERICAL', 'integrated step by step'], ['SIMULATED', 'seeded random process']].forEach(([t, d2], i) => { const x = PAD + i * 470, tw = t.length * 13.2 + 26;
-    b += `<rect x="${x}" y="${yv + 34}" width="${f1(tw)}" height="34" rx="17" fill="${K.paper}"/><text class="mono" x="${f1(x + tw / 2)}" y="${yv + 57}" font-size="17" font-weight="500" letter-spacing="2" fill="${K.ink}" text-anchor="middle">${t}</text><text x="${x}" y="${yv + 110}" font-size="26" font-weight="500" fill="${K.paper}" fill-opacity=".8">${d2}</text>`; });
-  b += `<text x="${PAD}" y="${yv + 160}" font-size="24" font-weight="500" fill="${K.paper}" fill-opacity=".8">Layers of different origin are joined with +, as in ANALYTIC + NUMERICAL.</text>`;
-  const ym = 1590, P6 = ['01  x″ + 2ζω₀x′ + ω₀²x = 0 · ζ = 0.1, 1, 2 · settling |x| < 0.02 · 6.11 / 0.93 / 2.37 periods',
-    '02  P(|X| > k), k = 3, 5 · Normal, Student t (3 df, rescaled), Laplace · all variance 1',
+    b += `<rect x="${x}" y="${yv + 26}" width="${f1(tw)}" height="34" rx="17" fill="${K.paper}"/><text class="mono" x="${f1(x + tw / 2)}" y="${yv + 49}" font-size="17" font-weight="500" letter-spacing="2" fill="${K.ink}" text-anchor="middle">${t}</text><text x="${x + tw + 16}" y="${yv + 52}" font-size="23" font-weight="500" fill="${K.paper}" fill-opacity=".72">${d2}</text>`; });
+  const ym = 1608, P6 = ['01  x″ + 2ζω₀x′ + ω₀²x = 0 · ζ = 0.1, 1, 2 · settled: |x| < 0.02 for good · 6.11 / 0.93 / 2.37 periods',
+    '02  1 / P(|X| > k), k = 3, 5 · Normal, Student t (3 df, rescaled), Laplace · all variance 1',
     '03  0.6·N(−1, 0.5²) + 0.4·N(1.5, 0.8²) · 20,000 draws · mulberry32 + Box–Muller · bin 0.1',
-    '04  φ = ln r₋ − ln r₊ · stripe step 0.3 · 16 field lines, RK4, h = 0.01',
+    '04  φ = ln r₋ − ln r₊ · stripe step Δφ = 0.3 · 16 field lines, RK4, h = 0.01',
     '05  Watts–Strogatz · N 24 · k 4 · p 0.15 · mean path and clustering by BFS',
-    '06  Gray–Scott · F 0.035 · k 0.06 · Du 0.16 · Dv 0.08 · Euler Δt 1 · 160² grid · t 300–9,000'];
+    '06  Gray–Scott · F 0.035 · k 0.06 · Du 0.16 · Dv 0.08 · Euler Δt 1 · 160² grid · bands v 0.12 / 0.26'];
   b += `<text x="${PAD}" y="${ym}" font-size="34" font-weight="700" fill="${K.paper}">Full parameters · random seed 20261212</text>`;
-  P6.forEach((t, i) => b += `<text class="mono" x="${PAD}" y="${ym + 44 + i * 30}" font-size="19" fill="${K.paper}" fill-opacity=".8">${esc(t)}</text>`);
-  out.push(frame({ bg: K.ink, fg: K.paper, no: '00', kind: 'SYSTEM RULES', title: 'One sheet,|seven rules.', subline: 'Build the graphic as a poster made of data, never decorate a chart.', tag: 'CANON', method: 'EF Graphic Language rc3 · direction approved, sheets pending final lock', body: b, demo: false }));
+  P6.forEach((t, i) => b += `<text class="mono" x="${PAD}" y="${ym + 42 + i * 28}" font-size="19" fill="${K.paper}" fill-opacity=".8">${esc(t)}</text>`);
+  out.push(frame({ bg: K.ink, fg: K.paper, no: '00', kind: 'VISUAL STANDARD', title: 'One sheet,|seven rules.', subline: 'A grammar, not a template: build the graphic as a poster made of data.', tag: 'VISUAL STANDARD', method: 'EF Graphic Language RC3b · design system, not part of the EF scientific canon', body: b, demo: false }));
 }
 
 document.getElementById('out').innerHTML = out.join('');

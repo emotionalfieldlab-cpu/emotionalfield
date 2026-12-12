@@ -1,0 +1,1 @@
+{"measure":"one in N = 1 / P(|X| > k), unit variance","k":[3,5],"rows":[{"name":"Normal","one_in":[370.4,1744278]},{"name":"Student t, 3 df","one_in":[72.2,308.7]},{"name":"Laplace","one_in":[69.6,1177.4]}]}
