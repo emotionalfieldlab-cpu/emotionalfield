@@ -1,19 +1,23 @@
 # Emotional Field Theory (EF)
 
-> EF is a field-based framework of informational organization by Elena Pavlova (ORCID 0009-0008-0372-166X). The current canonical foundation is EF Foundations v3.0: Foundations of Informational Reality (12 December 2026), DOI 10.5281/zenodo.25114051; concept DOI (all versions) 10.5281/zenodo.25114050.
+> EF is a theory by Elena Pavlova (ORCID 0009-0008-0372-166X). The current core is EF v4.0: The Theory of Form (19 December 2026), DOI 10.5281/zenodo.25416076; concept DOI 10.5281/zenodo.25416075. The v2.0 corpus and EF Foundations v3.0 (DOI 10.5281/zenodo.25114051) remain published and unchanged.
 
-Every scientific statement in EF carries a status: authorial ontological position [ONT], definition [DEF], model assumption [MA], conditional theorem [T], computational experiment [CE], external fact [FACT], hypothesis [HYP], open question [OQ], scope limit [SL]. A conclusion is never stronger than its weakest premise. The universality of EF is a hypothesis (U-H01), not an established result. The EF v2.0 corpus (distinguishability, ΔIA = I·P − S, Emotion = ∂ρ/∂t) is a historical model, corrected by EF Errata v1.0, and is not the current foundation.
+EF v4.0 states the core as a theory of form in five layers: a minimal core (seven primitives, axioms A0 to A6, definitions D1 to D13), formal mathematics and dynamics, a physical bridge, an information bridge and canonical forms. Every form has a side of motion M, relative to a reference form, and a side of conservation C, invariant for all reference forms. Interaction, perception and attention are one process with three aspects (coupling, record, gain). Each statement in the text carries its status: axiom or definition, theorem or proposition, established external result, model, interpretation, hypothesis or open problem. The general claim of scale invariance for every class of form (L12) is a hypothesis.
 
-## Canon (verbatim sections, English)
-- [Foundations](https://emotionalfield.org/foundations/): claim statuses, central goal, order of construction, positions N-A1 to N-A3, definitions, Tempus
-- [Leges Interactionis](https://emotionalfield.org/principles/): Part VIII, general principles of interaction and register of principles
-- [Research](https://emotionalfield.org/research/): proved conditional results, closed problems, research programme
-- [Concepts](https://emotionalfield.org/concepts/): 75 concepts of §8, §27 and §28, each with a permanent page, definition, status and the verbatim statements of the canon that name it
+## Current core: EF v4.0 (verbatim, English)
+- [The Theory of Form, full text](https://emotionalfield.org/theory/): all sections, equations, tables and references of the preprint
+- [Universal laws](https://emotionalfield.org/laws/): L1 to L14 with Latin names
+- [Predictions and tests](https://emotionalfield.org/predictions/): P1 to P7, claim ledger, first test on existing data, failures and rejected interpretations
+- [Glossary](https://emotionalfield.org/glossary/): primitives, axioms, definitions, levels of the inner side, Latin glossary
+- [Publication record](https://emotionalfield.org/publications/theory-of-form/): abstract, citation, files
+- [PDF](https://zenodo.org/records/25416076/files/EF_v4_0_Core_Theory_of_Form.pdf)
+
+## Previous edition: EF Foundations v3.0
+- [Foundations](https://emotionalfield.org/foundations/), [Leges Interactionis](https://emotionalfield.org/principles/), [Research](https://emotionalfield.org/research/), [Concepts](https://emotionalfield.org/concepts/) (75 concepts)
+- [EF Foundations v3.0, English PDF](https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf)
 
 ## Publications
 - [Publications](https://emotionalfield.org/publications/) and [publications.json](https://emotionalfield.org/publications.json)
-- [EF Foundations v3.0, English PDF](https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf)
-- [EF Foundations v3.0, Russian PDF](https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_RU.pdf)
 
 ## Optional
 - [EF v2.0, historical branch](https://emotionalfield.org/history/)
