@@ -557,3 +557,4 @@ footer .wrap{grid-template-columns:max-content minmax(0,1fr) max-content}
 footer .fbrand span{white-space:nowrap}
 footer nav[aria-label="Secondary"]{justify-content:flex-end}
 @media(max-width:960px){footer .wrap{grid-template-columns:1fr}footer nav[aria-label="Secondary"]{justify-content:flex-start}}
+.hero-rc3 h1{max-width:13ch;font-size:clamp(50px,6.6vw,112px)}
