@@ -1,0 +1,42 @@
+---
+permalink: "/theory/index.html"
+layout: base.njk
+key: theory
+lang: en
+math: true
+eleventyComputed:
+  title: "{{ ef.s.v4.en.pages.theory.title }} · Full text · EF"
+  description: "{{ ef.s.v4.en.pages.theory.description }}"
+---
+{%- set v = ef.v4 -%}{%- set r = ef.v4record -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "name": r.title + ": full text", "url": key | abs(lang), "inLanguage": "en", "description": ef.s.v4.en.pages.theory.description, "mainEntity": { "@id": ef.ld.coreWork["@id"] }, "author": { "@id": ef.ld.authorId }, "isPartOf": { "@id": ef.base + "/#website" }, "license": ef.ld.license }, ef.ld.coreWork, ef.ld.person] } | json | safe }}</script>
+<section class="ph"><div class="wrap">
+<p class="eyebrow">EF v{{ r.version }} · {{ v.meta.doctype }}</p>
+<h1>{{ ef.s.v4.en.pages.theory.h1 | safe }}</h1>
+<span class="ef-rule" aria-hidden="true"></span>
+<p class="lead">{{ v.meta.subtitle | safe }}</p>
+<p class="meta-line">Elena Pavlova · {{ v.meta.affiliation | safe }} · Version {{ v.meta.version }} · {{ v.meta.date }}</p>
+<div class="acts"><a class="btn" href="{{ r.pdf }}">PDF ↗</a><a class="more" href="/publications/theory-of-form/">Abstract and citation →</a><span class="uid">DOI {{ r.doi }}</span></div>
+</div></section>
+<section class="doc"><div class="wrap grid">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+<li><a href="#abstract">Abstract</a></li>
+{%- for t in v.toc %}<li><a href="#{{ t.id }}">{% if t.num %}<span class="tn">{{ t.num }}</span>{% endif %}{{ t.title | safe }}</a></li>{% endfor %}
+<li><a href="#references">References</a></li></ol></nav>
+<article class="prose paper">
+<p class="src">Full text of the preprint, verbatim from the published LaTeX source. The PDF on Zenodo prevails in case of any discrepancy. {{ v.meta.compatible | safe }} <a href="https://doi.org/{{ r.doi }}">DOI {{ r.doi }}</a></p>
+<h2 id="abstract">Abstract</h2>
+<div class="abstract">{{ v.abstract | safe }}</div>
+<p class="kw"><b>Keywords.</b> {{ v.meta.keywords | join('; ') }}</p>
+{%- for s in v.sections %}
+<h2 id="{{ s.id }}">{% if s.num %}<span class="sn">{{ s.num }}</span>{% endif %}{{ s.title | safe }}</h2>
+{{ s.html | safe }}
+{%- for u in s.subs %}
+<h3 id="{{ u.id }}"><span class="sn">{{ u.num }}</span>{{ u.title | safe }}</h3>
+{{ u.html | safe }}
+{%- endfor %}
+{%- endfor %}
+<h2 id="references">References</h2>
+<ol class="refs">{% for b in v.references %}<li id="ref-{{ b.n }}"><span class="rn">[{{ b.n }}]</span> {{ b.html | safe }}</li>{% endfor %}</ol>
+</article>
+</div></section>

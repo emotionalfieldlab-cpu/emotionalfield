@@ -1,0 +1,20 @@
+{
+  "_source": "Zenodo record 25416076 as shown to the author on 19.12.2026 (screenshot) and the LaTeX source in this folder. Concept DOI from the record's 'Cite all versions' line. File names: the PDF name is confirmed; the ZIP holds the LaTeX source, class and data-test code.",
+  "title": "EF v4.0: The Theory of Form",
+  "subtitle": "The core of Emotional Field Theory: axioms, formal mathematics, physical and information bridges, canonical forms",
+  "version": "4.0",
+  "publication_date": "2026-12-19",
+  "resource_type": "Preprint",
+  "doi": "10.5281/zenodo.25416076",
+  "concept_doi": "10.5281/zenodo.25416075",
+  "record_url": "https://zenodo.org/records/25416076",
+  "creators": [{ "name": "Pavlova, Elena", "affiliation": "Independent Researcher, Tashkent, Uzbekistan", "orcid": "0009-0008-0372-166X" }],
+  "license": "CC BY-NC-ND 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+  "publisher": "Zenodo",
+  "language": "en",
+  "pdf": "https://zenodo.org/records/25416076/files/EF_v4_0_Core_Theory_of_Form.pdf",
+  "pages": 18,
+  "ai_statement": "AI assistance (Claude, Anthropic) was used in preparing this edition: typesetting and formatting, English wording and translation, literature and reference search, and computational checks. All theoretical positions, decisions and claims are the author's, who takes full responsibility for the content.",
+  "description_lead": "EF v4.0 is a new edition of the core of Emotional Field Theory (EF), restated as a theory of form. The series name EF is kept for continuity with the published corpus; the object of the theory is now form, and emotion is treated as a derived phenomenon of perceiving forms."
+}

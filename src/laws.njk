@@ -1,0 +1,24 @@
+---
+permalink: "/laws/index.html"
+layout: base.njk
+key: laws
+lang: en
+math: true
+eleventyComputed:
+  title: "{{ ef.s.v4.en.pages.laws.title }}"
+  description: "{{ ef.s.v4.en.pages.laws.description }}"
+---
+{%- set v = ef.v4 -%}{%- set u = ef.s.v4.en.laws_ui -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [{ "@type": "ItemList", "name": "Universal laws of EF v4.0", "url": key | abs(lang), "isBasedOn": { "@id": ef.ld.coreWork["@id"] }, "numberOfItems": v.laws.length, "itemListElement": v.laws | lawlist }, ef.ld.coreWork, ef.ld.person] } | json | safe }}</script>
+{% include "header-v4.njk" %}
+<section class="doc"><div class="wrap">
+<p class="src">{{ ef.s.v4.en.verbatim }}5 and Appendix A. <a href="https://doi.org/{{ ef.v4doi }}">DOI {{ ef.v4doi }}</a></p>
+<ol class="laws">
+{%- for l in v.laws %}
+<li class="lw" id="{{ l.id }}">
+  <div class="lw-h"><span class="lw-n">L{{ l.n }}</span><p class="lw-lat">{{ l.latin }}</p><h2>{{ l.name | safe }}</h2></div>
+  <div class="lw-b prose">{{ l.html | safe }}<p class="lw-more"><a href="/theory/#{{ l.id }}">{{ u.in_context }}</a></p></div>
+</li>
+{%- endfor %}
+</ol>
+</div></section>

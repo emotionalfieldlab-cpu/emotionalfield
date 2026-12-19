@@ -34,6 +34,12 @@ export default function (cfg) {
   cfg.addFilter('other', (lang) => (lang === 'en' ? 'ru' : 'en'));
   cfg.addFilter('striptags', (s) => String(s).replace(/<[^>]+>/g, ''));
   cfg.addFilter('trunc', (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(' ', n)) + '…' : s));
+  cfg.addFilter('lawlist', (laws) => laws.map((l) => ({ '@type': 'ListItem', position: l.n, name: `L${l.n}. ${l.name.replace(/<[^>]+>/g, '')} (${l.latin})`, url: BASE + '/laws/#' + l.id })));
+  cfg.addFilter('notables', (h) => h.replace(/<div class="tw">[\s\S]*?<\/table><\/div>/g, ''));
+  cfg.addFilter('unp', (h) => h.replace(/<\/?p>/g, ' ').trim());
+  cfg.addFilter('unlink', (h) => h.replace(/<a [^>]*>|<\/a>/g, ''));
+  cfg.addFilter('pct', (x, d = 0) => (x * 100).toFixed(d) + '%');
+  cfg.addFilter('fix', (x, d) => Number(x).toFixed(d));
   cfg.addFilter('year', (d) => (d || '2026').slice(0, 4));
 
   if (PREVIEW) {

@@ -1,21 +1,22 @@
 {#- Explore EF route cards (RC3). Used on the home page and, minus the current route, at the end of every inner page.
     Expects: lang, skip ('' | 'research' | 'tools'). -#}
-{%- set h = ef.s.home[lang] -%}{%- set cn = ef.homeQA.results.counts -%}
+{%- set h = ef.s.home[lang] -%}
 {%- set edh = '#editions' if key == 'home' else (('home' | url(lang)) + '#editions') -%}
   <div class="route-grid{% if skip %} n2{% endif %}">
     {%- if skip != 'research' %}
     <article class="route r-research">
       <p class="who">{{ h.r1_who }}</p>
-      <h3><a href="{{ 'research' | url(lang) }}">{{ h.r1_t }}</a></h3>
-      <p class="rp">{{ h.r1_p }}</p>
-      <div class="counts" aria-label="{{ h.counts_label }}">
-        <div><b>{{ cn['T'] }}</b>{{ 'T' | chip(lang) | safe }}<span>conditional theorems</span></div>
-        <div><b>{{ cn['CE✓'] }}</b>{{ 'CE✓' | chip(lang) | safe }}<span>computational experiments</span></div>
-        <div><b>{{ cn['HYP'] }}</b>{{ 'HYP' | chip(lang) | safe }}<span>hypotheses</span></div>
-        <div><b>{{ cn['OQ'] }}</b>{{ 'OQ' | chip(lang) | safe }}<span>open questions</span></div>
+      <h3><a href="{{ 'theory' | url(lang) }}">{{ h.r1_t }}</a></h3>
+      {%- set r4 = ef.s.v4.en.routes -%}{%- set c4 = ef.v4.counts %}
+      <p class="rp">{{ r4.r1_p }}</p>
+      <div class="counts" aria-label="EF v4.0">
+        <div><b>{{ c4.axioms }}</b><span>{{ r4.c_ax }}</span></div>
+        <div><b>{{ c4.definitions }}</b><span>{{ r4.c_def }}</span></div>
+        <div><b>{{ c4.laws }}</b><span>{{ r4.c_laws }}</span></div>
+        <div><b>{{ c4.predictions }}</b><span>{{ r4.c_pred }}</span></div>
       </div>
-      <p class="cl">{{ h.counts_label }} · DOI {{ ef.doi }}</p>
-      <ul class="rl"><li><a href="/publications/foundations-v3/">{{ h.r1_l1 }} →</a></li><li><a href="{{ 'foundations' | url(lang) }}#statuses">{{ h.r1_l2 }} →</a></li><li><a href="{{ 'publications' | url(lang) }}">{{ h.r1_l3 }} →</a></li></ul>
+      <p class="cl">{{ r4.cl }} {{ ef.v4doi }}</p>
+      <ul class="rl"><li><a href="{{ 'theory' | url(lang) }}">{{ r4.r1_l1 }} →</a></li><li><a href="{{ 'laws' | url(lang) }}">{{ r4.r1_l2 }} →</a></li><li><a href="{{ 'predictions' | url(lang) }}">{{ r4.r1_l3 }} →</a></li></ul>
     </article>
     {%- endif %}
     <article class="route r-editions">

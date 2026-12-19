@@ -27,7 +27,7 @@
 <meta property="og:image" content="{{ ef.base }}/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Emotional Field Theory · EF Foundations v3.0">
+<meta property="og:image:alt" content="Emotional Field Theory · EF v4.0: The Theory of Form">
 <meta property="og:locale" content="{{ 'ru_RU' if lang == 'ru' else 'en_US' }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -36,7 +36,11 @@
 <link rel="stylesheet" href="/assets/site.css">
 {%- if math %}
 <link rel="stylesheet" href="/assets/katex/katex.min.css">{% endif %}
-{%- if citation %}{% for m in ef.ld.citationMeta %}
+{%- if citation == 'v4' %}{% for m in ef.ld.citationMetaV4 %}
+<meta name="{{ m[0] }}" content="{{ m[1] }}">{% endfor %}
+<link rel="license" href="{{ ef.ld.license }}">
+<link rel="alternate" type="application/pdf" href="{{ ef.v4pdf }}" hreflang="en">
+{%- elif citation %}{% for m in ef.ld.citationMeta %}
 <meta name="{{ m[0] }}" content="{{ m[1] }}">{% endfor %}
 <link rel="license" href="{{ ef.ld.license }}">
 <link rel="alternate" type="application/pdf" href="{{ ef.ld.pdfEn.url }}" hreflang="en">
@@ -49,13 +53,18 @@
 <body class="p-{{ (here or key) | replace('/', '-') }}">
 <a class="skip" href="#main">{{ 'Skip to content' if lang == 'en' else 'К содержанию' }}</a>
 {% if ef.preview %}<div class="pv">{{ ef.s.ui[lang].preview }}</div>{% endif %}
-{%- set items %}{% for k in ['foundations', 'principles', 'concepts', 'research', 'publications', 'tools', 'about'] %}<a href="{{ k | url(lang) }}"{% if (here or key) == k %} aria-current="page"{% endif %}>{{ n[k] }}</a>{% endfor %}{% endset %}
+{%- set n4 = ef.s.v4.en.nav -%}
+{%- set items %}{% for k in ['theory', 'laws', 'predictions', 'glossary', 'publications', 'tools', 'about'] %}<a href="{{ k | url(lang) }}"{% if (here or key) == k %} aria-current="page"{% endif %}>{{ n4[k] }}</a>{% endfor %}{% endset %}
+{%- set v3page = (key in ['foundations', 'principles', 'research', 'applications', 'history', 'concepts', 'publications/foundations-v3']) or (key.indexOf('concepts/') == 0) -%}
 {%- set sw %}{% if ef.multilingual %}<a class="lang" href="{{ ak | url(other) }}" hreflang="{{ other }}" lang="{{ other }}" aria-label="{{ n.lang_label }}">{{ n.lang }}</a>{% endif %}{% endset %}
 <header class="nav"><div class="wrap"><a href="{{ 'home' | url(lang) }}" class="brand" aria-label="{{ ef.s.site[lang].name }}">{% include "mark.njk" %}<span>Emotional Field</span></a>
 <nav class="links" aria-label="Main">{{ items | safe }}{{ sw | safe }}</nav>
 <details class="menu"><summary>{{ n.menu }}</summary><nav aria-label="Main">{{ items | safe }}</nav></details>{{ sw | replace('class="lang"', 'class="lang m"') | safe }}
 </div></header>
 <main id="main">
+{%- if v3page %}
+<div class="earlier"><div class="wrap"><p>{{ ef.s.v4.en.earlier_bar }} <a href="{{ 'theory' | url(lang) }}">{{ ef.s.v4.en.earlier_link }} →</a></p></div></div>
+{%- endif %}
 {{ content | safe }}
 {%- if key not in ['home', '404', 'privacy'] %}
 {% include "more.njk" %}
@@ -64,7 +73,7 @@
 {%- set m = ef.s.more_nav[lang] %}
 <footer><div class="wrap">
 <div class="fbrand">{% include "mark.njk" %}<span>Emotional Field Theory · {{ ef.s.site[lang].author }}</span></div>
-<nav class="fl" aria-label="Secondary">{% for k in ['applications', 'tools', 'history'] %}<a href="{{ k | url(lang) }}">{{ m[k] }}</a>{% endfor %}</nav>
+<nav class="fl" aria-label="Secondary"><a href="{{ 'foundations' | url(lang) }}">Foundations v3.0</a><a href="{{ 'principles' | url(lang) }}">Leges Interactionis (v3.0)</a><a href="{{ 'concepts' | url(lang) }}">Concepts (v3.0)</a><a href="{{ 'applications' | url(lang) }}">Applications (v3.0)</a><a href="{{ 'history' | url(lang) }}">{{ m.history }}</a></nav>
 <nav class="fl" aria-label="External"><a href="{{ ef.tg }}">Telegram</a><a href="{{ ef.linkedin }}">LinkedIn</a><a href="{{ ef.orcid }}">ORCID</a><a href="mailto:{{ ef.email }}">Email</a></nav>
 <div class="legal">© 2026 {{ ef.s.site[lang].author }} · CC BY-NC-ND 4.0 · emotionalfield.org · <a href="{{ 'privacy' | url(lang) }}">{{ ef.s.ui[lang].privacy or 'Privacy' }}</a></div>
 </div></footer>

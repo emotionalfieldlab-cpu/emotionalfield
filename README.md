@@ -1,4 +1,4 @@
-# emotionalfield.org · EF Foundations v3.0 site (Eleventy) · 1.0.0-rc.1
+# emotionalfield.org · EF v4.0: The Theory of Form (Eleventy) · 2.0.0
 
 One production build system (Eleventy 3, Nunjucks). The earlier Python builder (preview 0.5) is kept only as a historical preview tool and is not used for production.
 
@@ -7,10 +7,12 @@ One production build system (Eleventy 3, Nunjucks). The earlier Python builder (
 | Folder | What it holds | Who edits it |
 |---|---|---|
 | `config/site.json` | The single approved configuration: base URL, interface languages (English only), production and preview modes, analytics | Author / site |
-| `content/pack/` | EF Canonical Knowledge Pack v3.0 r3, verbatim. Read only. The manuscript prevails. | Never edited here |
+| `content/core-v4/` | EF v4.0: The Theory of Form, the current core (19.12.2026): the published LaTeX source verbatim, `record.json` (Zenodo record data) and `code/` (protocol, code and results of the data test). Read only. The PDF prevails. | Never edited here |
+| `content/pack/` | EF Canonical Knowledge Pack v3.0 r3 (previous edition, still published), verbatim. Read only. | Never edited here |
 | `content/publications.json` | Snapshot of EF Master System / PUBLICATION_REGISTER | Export from Master System |
 | `content/strings.json` | Interface and authored text, EN and RU side by side | Author |
 | `content/concepts-extra.json` | Permanent URL slugs for §27 and §28 concepts without a Latin name | Site |
+| `lib/ef-v4.js` | Reads the v4.0 LaTeX source: sections, theorems and equations numbered as in the PDF, numeric citations, tables, laws, axioms, predictions; KaTeX at build time. Fails the build on any unknown command, label or citation | Site |
 | `lib/ef-core.js` | Data layer: splits canon by section, renders Markdown, KaTeX (at build time), citations, statuses; builds concepts, groups, claims | Site |
 | `src/*.njk`, `src/_includes/` | Templates (pages and layout) | Site |
 | `src/assets/` | Styles, local DM Sans (variable, optical sizes) and DM Mono fonts (OFL), the author's SVG mark `ef-mark-white.svg`, favicon, OG image, `site.js` (glossary search, copy link and citation), `analytics.js` (off until configured) | Site |
@@ -72,10 +74,22 @@ Preferred: a Domain property for `emotionalfield.org`, verified by the DNS TXT r
 
 `/publications/foundations-v3/` is the landing page of the Zenodo record (data: `content/foundations-v3-record.json`, a snapshot of the Zenodo API; the abstract is the exact author abstract). It carries `citation_*` (Google Scholar) and Dublin Core tags and the ScholarlyArticle node. The Zenodo DOI stays the primary identifier; the page does not claim a new publication or peer review. Schema.org: one Person node (`/about/#person`, ORCID) referenced by the WebSite, ProfilePage (`mainEntity`), the ScholarlyArticle and the glossary terms. `npm run check` fails on null JSON-LD values and unresolved `@id` references.
 
+## Pages (2.0.0, 19.12.2026)
+
+| URL | Source |
+|---|---|
+| `/` | EF v4.0, verbatim pieces (§1, A2, A3, §3.1, §3.2, §5, §9, §11) plus short marked summaries of the five layers |
+| `/theory/` | Full text of EF v4.0 from the LaTeX source |
+| `/laws/` | L1 to L14 (§5) with Latin names (Appendix A) |
+| `/predictions/` | P1 to P7, claim ledger (§9), first data test (§7.2), limitations (§11) |
+| `/glossary/` | Primitives, axioms, definitions (§2), levels of the inner side (§3.2), Latin glossary (Appendix A) |
+| `/publications/theory-of-form/` | Landing page of Zenodo record 25416076 with Google Scholar and Dublin Core tags |
+| `/foundations/`, `/principles/`, `/research/`, `/concepts/…`, `/history/`, `/applications/`, `/publications/foundations-v3/` | EF Foundations v3.0, unchanged URLs, marked as the earlier edition with a link to v4.0 |
+
 ## Updating the site
 
 All changes go through the source, never through the generated HTML:
-1. Science: replace `content/pack/` with a new approved Knowledge Pack release (never edit it by hand).
+1. Science: the current core is `content/core-v4/` (replace the .tex with a new published release, never edit it by hand); `content/pack/` stays the v3.0 edition.
 2. Publications: export PUBLICATION_REGISTER from EF Master System into `content/publications.json`.
 3. Interface text: `content/strings.json`. Settings: `config/site.json`.
 4. `npm ci && npm run build && npm run check`, then the preview, author approval, deploy.

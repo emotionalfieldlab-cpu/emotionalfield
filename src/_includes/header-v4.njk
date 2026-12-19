@@ -1,0 +1,10 @@
+{#- Page head for EF v4.0 pages. Expects: key. -#}
+{%- set pg = ef.s.v4.en.pages[key] -%}
+<section class="ph"><div class="wrap">
+<p class="eyebrow">{{ pg.eyebrow }}</p>
+<h1>{{ pg.h1 | safe }}</h1>
+<span class="ef-rule" aria-hidden="true"></span>
+{%- if pg.lead %}
+<p class="lead">{{ pg.lead | safe }}</p>{% endif %}
+{{ caller() if caller else '' }}
+</div></section>

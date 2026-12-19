@@ -3,80 +3,134 @@ pagination: { data: ef.langs, size: 1, alias: lang }
 permalink: "{{ 'home' | url(lang) }}index.html"
 layout: base.njk
 key: home
+math: true
 eleventyComputed:
-  title: "{{ ef.s.home[lang].title }}"
-  description: "{{ ef.s.home[lang].description }}"
+  title: "{{ ef.s.v4.en.home.title }}"
+  description: "{{ ef.s.v4.en.home.description }}"
 ---
-{%- set person = ef.ld.person -%}{%- set foundationsWork = ef.ld.foundationsWork -%}
-{%- set h = ef.s.home[lang] -%}
-{%- set ld = { "@context": "https://schema.org", "@graph": [ef.ld.website, person, foundationsWork] } -%}
+{%- set person = ef.ld.person -%}
+{%- set h = ef.s.v4.en.home -%}{%- set hv = ef.v4home -%}{%- set v = ef.v4 -%}{%- set r = ef.v4record -%}
+{%- set vb = ef.s.v4.en.verbatim -%}
+{%- set ld = { "@context": "https://schema.org", "@graph": [ef.ld.website, person, ef.ld.coreWork] } -%}
 <script type="application/ld+json">{{ ld | json | safe }}</script>
-{%- set qa = ef.homeQA -%}{%- set cn = qa.results.counts -%}
 <section class="hero hero-rc3"><div class="wrap">
   <div class="hero-text">
     <p class="eyebrow">{{ h.eyebrow }}</p>
     <h1>{{ h.h1 | safe }}</h1>
     <span class="ef-rule" aria-hidden="true"></span>
-    <p class="kick">Foundations of Informational Reality</p>
-    <p class="sub">{{ h.sub | safe }}</p>
-    <div class="acts"><a class="btn" href="/publications/foundations-v3/">{{ h.r1_l1 }}</a><a class="more" href="#explore">{{ h.cta1 }} ↓</a></div>
-    <p class="byline">{{ h.byline | safe }}</p>
+    <p class="kick">{{ h.kick }}</p>
+    <p class="sub">{{ h.sub }}</p>
+    <div class="acts"><a class="btn" href="{{ 'theory' | url(lang) }}">{{ h.cta }}</a><a class="more" href="#explore">{{ h.cta2 }} ↓</a></div>
+    <p class="byline">{{ ef.s.home[lang].byline | safe }} · DOI {{ r.doi }}</p>
   </div>
-  <figure class="hero-cover"><a href="#editions"><img src="/assets/editions/ed-01-800.webp" width="800" height="1280" alt="{{ h.hero_cover_alt }}" fetchpriority="high"></a><figcaption>{{ h.hero_cover_cap }}</figcaption></figure>
+  <figure class="hero-cover"><a href="#editions"><img src="/assets/editions/ed-01-800.webp" width="800" height="1280" alt="{{ ef.s.home[lang].hero_cover_alt }}" fetchpriority="high"></a><figcaption>{{ ef.s.home[lang].hero_cover_cap }}</figcaption></figure>
 </div></section>
 
 <section class="s routes" id="explore"><div class="wrap">
-  <h2>{{ h.routes_h2 }}</h2>
+  <h2>{{ ef.s.home[lang].routes_h2 }}</h2>
   {%- set skip = '' %}{% include "routes.njk" %}
-  <p class="note-comm">{{ h.hero_note }}</p>
+  <p class="note-comm">Headline: EF v4.0, §12 Conclusion, “forms are stable closures of motion within one field”. Sub-line: the Abstract.</p>
 </div></section>
 
 <section class="s qa"><div class="wrap">
-  <p class="eyebrow">{{ h.qa_eyebrow }}</p><h2>{{ h.qa_h2 | safe }}</h2>
+  <p class="eyebrow">{{ h.q_eyebrow }}</p><h2>{{ h.q_h2 | safe }}</h2>
   <div class="qa-grid">
-    <div class="q"><h3>{{ h.q1 }}</h3><div class="claim">{{ qa.study.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.study.section }} <span class="uid">{{ qa.study.uid }}</span> <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
-    <div class="q"><h3>{{ h.q2 }}</h3><div class="claim">{{ qa.differs.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.differs.section }} <span class="uid">{{ qa.differs.uid }}</span> <a href="{{ 'foundations' | url(lang) }}#s1">{{ h.qa_more1 }} →</a></p></div>
-    <div class="q"><h3>{{ h.q3 }}</h3><p class="body">{{ h.q3_counts | replace('{T}', cn['T']) | replace('{CE}', cn['CE✓']) | replace('{HYP}', cn['HYP']) | replace('{OQ}', cn['OQ']) | statusmark | safe }}</p><div class="claim">{{ qa.results.hyp.html | safe }}</div><p class="src">{{ h.qa_src }}, {{ qa.results.hyp.section }} <span class="uid">{{ qa.results.hyp.uid }}</span> <a href="{{ 'research' | url(lang) }}">{{ h.qa_more3 }} →</a></p></div>
+    {%- for q in hv.questions %}
+    <div class="q"><h3>{{ q.q | safe }}</h3><p class="body">{{ q.a | safe }}</p></div>
+    {%- endfor %}
   </div>
+  <p class="src">{{ vb }}1. <a href="{{ 'theory' | url(lang) }}#s1">Read §1 →</a></p>
+</div></section>
+
+<section class="s sides"><div class="wrap two">
+  <div>
+    <p class="eyebrow">{{ h.sides_eyebrow }}</p><h2>{{ h.sides_h2 | safe }}</h2>
+    <div class="ax-list">
+      <p><b>A2</b> {{ hv.a2.html | unp | safe }}</p>
+      <p><b>A3</b> {{ hv.a3.html | unp | safe }}</p>
+    </div>
+    <p class="body">{{ hv.restEntropy | safe }}</p>
+    <p class="src">{{ vb }}{{ h.sides_src }}. <a href="{{ 'theory' | url(lang) }}#thm-3-3">Theorem 3.3 →</a></p>
+  </div>
+  <figure class="formfig" data-formfig data-s0="{{ h.sides_pure_cons }}" data-s45="{{ h.sides_balance }}" data-s90="{{ h.sides_pure_motion }}" data-sc="{{ h.sides_more_c }}" data-sm="{{ h.sides_more_m }}">
+    <svg viewBox="0 0 320 320" role="img" aria-labelledby="ff-t">
+      <title id="ff-t">{{ h.sides_fig_label }}: the total magnitude E split into the side of motion M and the side of conservation C</title>
+      <path class="ff-arc" d="M40 40 A240 240 0 0 1 280 280" />
+      <line class="ff-ax" x1="40" y1="280" x2="296" y2="280" /><line class="ff-ax" x1="40" y1="280" x2="40" y2="24" />
+      <line class="ff-m" data-m x1="40" y1="280" x2="210" y2="280" />
+      <line class="ff-c" data-c x1="40" y1="280" x2="40" y2="110" />
+      <line class="ff-p" data-pm x1="210" y1="280" x2="210" y2="110" /><line class="ff-p" data-pc x1="40" y1="110" x2="210" y2="110" />
+      <line class="ff-e" data-e x1="40" y1="280" x2="210" y2="110" />
+      <circle class="ff-dot" data-dot cx="210" cy="110" r="4" />
+      <text class="ff-l" x="300" y="284">M</text><text class="ff-l" x="34" y="16">C</text>
+      <text class="ff-l ff-le" data-le x="130" y="186">E</text>
+    </svg>
+    <div class="ff-ctl">
+      <label for="ff-phi">{{ h.sides_fig_label }} <output data-phi>45°</output></label>
+      <input id="ff-phi" type="range" min="0" max="90" step="1" value="45">
+      <dl class="ff-read">
+        <div><dt>M / E = sin φ</dt><dd data-r="m">0.707</dd></div>
+        <div><dt>C / E = cos φ</dt><dd data-r="c">0.707</dd></div>
+        <div><dt>ρ = C / M</dt><dd data-r="rho">1.000</dd></div>
+        <div><dt>v / c</dt><dd data-r="v">0.707</dd></div>
+      </dl>
+      <p class="ff-state" data-state aria-live="polite">{{ h.sides_balance }}</p>
+    </div>
+    <figcaption>{{ h.sides_fig_note }} {{ hv.pureMotion | safe }}</figcaption>
+  </figure>
 </div></section>
 
 <section class="s"><div class="wrap two">
-  <div><p class="eyebrow">{{ h.arch_eyebrow }}</p><h2>{{ h.arch_h2 | safe }}</h2><p class="body">{{ h.arch_lead | safe }}</p></div>
-  <div><div class="arch">{% for a in ef.arch %}<a class="row" href="{{ ('concepts/' + a.slugs[0]) | url(lang) }}"><span class="lat">{{ a.latin }}</span><span class="txt">{{ a[lang] }}</span><span class="anc">{{ a.anchor }} {{ a.codes | chips(lang) | safe }}</span></a>{% endfor %}</div>
-  <p class="note-comm">{{ h.arch_note }}</p></div>
+  <div><p class="eyebrow">{{ h.layers_eyebrow }}</p><h2>{{ h.layers_h2 | safe }}</h2><p class="body">{{ hv.layersLead }}.</p><p class="src">{{ vb }}{{ h.layers_lead_src }}</p></div>
+  <div><div class="arch layers">{% for l in h.layers %}<a class="row" href="{{ 'theory' | url(lang) }}#{{ l.a }}"><span class="lat"><span class="tn">{{ l.n }}</span>{{ l.t }}</span><span class="txt">{{ l.d }}</span></a>{% endfor %}</div>
+  <p class="note-comm">{{ h.layers_note }}</p></div>
 </div></section>
 
-<section class="s leges"><div class="wrap two">
-  <div><p class="eyebrow">{{ h.leges_eyebrow }}</p><h2>{{ h.leges_h2 | safe }}</h2><p class="sub">{{ h.leges_sub | safe }}</p></div>
-  <div><blockquote>{{ ef.s.leges_canon[lang] | safe }}<cite>{{ h.leges_note | statusmark | safe }}</cite></blockquote>
-  <p class="acts"><a class="btn" href="{{ 'principles' | url(lang) }}">{{ h.leges_cta }}</a></p></div>
+<section class="s leges aspects"><div class="wrap two">
+  <div><p class="eyebrow">{{ h.aspects_eyebrow }}</p><h2>{{ h.aspects_h2 | safe }}</h2>
+  <ol class="trio">{% for a in h.aspects %}<li><b>{{ a.t }}</b><span>{{ a.d }}</span></li>{% endfor %}</ol></div>
+  <div><blockquote>{{ hv.attention }}<cite>{{ vb }}{{ h.aspects_src }}</cite></blockquote>
+  <p class="body">{{ hv.aspects | safe }}</p></div>
 </div></section>
 
 <section class="s"><div class="wrap">
-  <p class="eyebrow">{{ h.research_eyebrow }}</p>
+  <div class="sec-head"><div><p class="eyebrow">{{ h.laws_eyebrow }}</p><h2>{{ h.laws_h2 | safe }}</h2></div><a class="more" href="{{ 'laws' | url(lang) }}">{{ h.laws_cta }} →</a></div>
+  <ol class="law-grid">{% for l in v.laws %}<li><a href="{{ 'laws' | url(lang) }}#{{ l.id }}"><span class="lw-n">L{{ l.n }}</span><span class="lw-lat">{{ l.latin }}</span><span class="lw-en">{{ l.name | safe }}</span></a></li>{% endfor %}</ol>
+</div></section>
+
+<section class="s"><div class="wrap two">
+  <div><p class="eyebrow">{{ h.pred_eyebrow }}</p><h2>{{ h.pred_h2 | safe }}</h2>
+  <div class="testnote"><p class="kicker">{{ h.test_h }}</p><p>{{ h.test_note }}</p><p class="src">{{ vb }}{{ h.test_src }}. <a href="{{ 'predictions' | url(lang) }}#first-test">Protocol and results →</a></p></div></div>
+  <div><ol class="pred-list">{% for p in v.predictions %}<li><a href="{{ 'predictions' | url(lang) }}#{{ p.id }}"><span class="pr-n">{{ p.n }}</span><span>{{ p.prediction | unlink | safe }}</span></a></li>{% endfor %}</ol>
+  <p class="acts"><a class="btn" href="{{ 'predictions' | url(lang) }}">{{ h.pred_cta }}</a></p></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <p class="eyebrow">{{ h.pub_eyebrow }}</p>
   <div class="two">
-    <div><h2>{{ h.research_h2 | safe }}</h2><p class="date">{{ h.research_date }}</p></div>
+    <div><h2>{{ h.pub_h2 | safe }}</h2><p class="date">{{ h.pub_date }}</p></div>
     <div class="eds">
-      <a href="{{ ef.pdf.en }}" hreflang="en">{{ h.ed_en }}</a>
-      <a href="{{ ef.pdf.ru }}" hreflang="ru">{{ h.ed_ru }}</a>
-      <p class="doi">DOI <a href="https://doi.org/{{ ef.doi }}">{{ ef.doi }}</a><br>{{ ef.s.ui[lang].concept_doi }} <a href="https://doi.org/{{ ef.conceptDoi }}">{{ ef.conceptDoi }}</a></p>
-      <p class="more2"><a class="more" href="{{ 'publications' | url(lang) }}">{{ ef.s.nav[lang].publications }} →</a></p>
+      <a href="{{ r.pdf }}">{{ h.pub_pdf }}</a>
+      <a href="/publications/theory-of-form/">{{ h.pub_page }}</a>
+      <p class="doi">DOI <a href="https://doi.org/{{ r.doi }}">{{ r.doi }}</a><br>{{ ef.s.ui[lang].concept_doi }} <a href="https://doi.org/{{ r.concept_doi }}">{{ r.concept_doi }}</a></p>
+      <p class="doi">{{ h.pub_earlier }} <a href="/publications/foundations-v3/">EF Foundations v3.0</a> · <a href="{{ 'history' | url(lang) }}">EF v2.0</a></p>
     </div>
   </div>
 </div></section>
 
 <section class="s status"><div class="wrap two">
-  <p class="body">{{ h.status_note | safe }}</p>
-  <p><a class="more" href="{{ 'foundations' | url(lang) }}#statuses">{{ h.status_link }} →</a></p>
+  <p class="body">{{ h.status_note }}</p>
+  <p class="src">{{ vb }}{{ h.status_src }}. <a href="{{ 'theory' | url(lang) }}#l12">L12 →</a></p>
 </div></section>
 
+{%- set hh = ef.s.home[lang] %}
 <section class="s editions" id="editions"><div class="wrap">
-  <div class="ed-head"><div><p class="eyebrow">{{ h.ed_eyebrow }}</p><h2>{{ h.ed_h2 }}</h2></div><p class="body">{{ h.ed_p }}</p></div>
-  <ol class="shelf">{% for n in [1,2,3,4,5,6] %}<li><img src="/assets/editions/ed-0{{ n }}-400.webp" width="400" height="640" alt="EF Editions 0{{ n }}" loading="lazy"><span>0{{ n }} · {{ h.ed_status }}</span></li>{% endfor %}</ol>
+  <div class="ed-head"><div><p class="eyebrow">{{ hh.ed_eyebrow }}</p><h2>{{ hh.ed_h2 }}</h2></div><p class="body">{{ hh.ed_p }}</p></div>
+  <ol class="shelf">{% for n in [1,2,3,4,5,6] %}<li><img src="/assets/editions/ed-0{{ n }}-400.webp" width="400" height="640" alt="EF Editions 0{{ n }}" loading="lazy"><span>0{{ n }} · {{ hh.ed_status }}</span></li>{% endfor %}</ol>
 </div></section>
 
 <section class="s"><div class="wrap two">
-  <h2>{{ h.follow_h2 | safe }}</h2>
-  <div><p class="body">{{ h.follow_p | safe }}</p>
+  <h2>{{ hh.follow_h2 | safe }}</h2>
+  <div><p class="body">{{ hh.follow_p | safe }}</p>
   <div class="follow"><a href="{{ ef.tg }}">Telegram</a><a href="{{ ef.linkedin }}">LinkedIn</a><a href="{{ ef.orcid }}">ORCID</a></div></div>
 </div></section>

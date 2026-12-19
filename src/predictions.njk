@@ -1,0 +1,38 @@
+---
+permalink: "/predictions/index.html"
+layout: base.njk
+key: predictions
+lang: en
+math: true
+eleventyComputed:
+  title: "{{ ef.s.v4.en.pages.predictions.title }}"
+  description: "{{ ef.s.v4.en.pages.predictions.description }}"
+---
+{%- set v = ef.v4 -%}{%- set u = ef.s.v4.en.pred -%}{%- set R = ef.v4results -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "name": "Predictions and claim ledger of EF v4.0", "url": key | abs(lang), "inLanguage": "en", "description": ef.s.v4.en.pages.predictions.description, "isBasedOn": { "@id": ef.ld.coreWork["@id"] }, "author": { "@id": ef.ld.authorId } }, ef.ld.coreWork, ef.ld.person] } | json | safe }}</script>
+{% include "header-v4.njk" %}
+<section class="doc"><div class="wrap grid">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+<li><a href="#predictions">{{ u.predictions }}</a></li><li><a href="#ledger">{{ u.ledger }}</a></li><li><a href="#first-test">{{ u.data }}</a></li><li><a href="#limits">{{ u.limits }}</a></li></ol></nav>
+<div class="prose wide">
+<p class="src">{{ ef.s.v4.en.verbatim }}7.2, §9 and §11. <a href="https://doi.org/{{ ef.v4doi }}">DOI {{ ef.v4doi }}</a></p>
+<h2 id="predictions">{{ u.predictions }}</h2>
+<ol class="preds">
+{%- for p in v.predictions %}
+<li class="pr" id="{{ p.id }}"><span class="pr-n">{{ p.n }}</span>
+<p class="pr-t">{{ p.prediction | safe }}</p>
+<dl><div><dt>{{ u.test }}</dt><dd>{{ p.test | safe }}</dd></div><div><dt>{{ u.refuted }}</dt><dd>{{ p.refuted | safe }}</dd></div></dl></li>
+{%- endfor %}
+</ol>
+<div class="para">{{ v.section('9').html | notables | safe }}</div>
+<h2 id="ledger">{{ u.ledger }}</h2>
+{{ v.claims.html | safe }}
+<h2 id="first-test">{{ u.data }}</h2>
+{{ v.section('7').subs[1].html | safe }}
+<p class="note">{{ u.decision }} {{ u.outcome }} Protocol, code and results: <a href="{{ ef.v4record.record_url }}">Zenodo record</a>.</p>
+<p class="note">{{ u.decision }} {{ u.outcome }}</p>
+</div>
+<h2 id="limits">{{ u.limits }}</h2>
+{{ v.section('11').html | safe }}
+</div>
+</div></section>

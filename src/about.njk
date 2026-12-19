@@ -10,13 +10,13 @@ eleventyComputed:
 ---
 {%- set person = ef.ld.person -%}{%- set foundationsWork = ef.ld.foundationsWork -%}
 {%- set si = ef.s.site[lang] -%}{%- set t = ef.s.about_page[lang] -%}
-<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "ProfilePage", "url": 'about' | abs(lang), "inLanguage": lang, "mainEntity": person, "hasPart": { "@id": foundationsWork["@id"] } } | json | safe }}</script>
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "ProfilePage", "url": 'about' | abs(lang), "inLanguage": lang, "mainEntity": person, "hasPart": [{ "@id": ef.ld.coreWork["@id"] }, { "@id": foundationsWork["@id"] }] } | json | safe }}</script>
 {% include "header.njk" %}
 <section class="doc"><div class="wrap"><div class="prose">
 <div class="facts">
 <div><b>{{ si.author }}</b><span>{{ si.role }} · {{ si.place }}</span></div>
 <div><b>ORCID</b><span><a href="{{ ef.orcid }}">0009-0008-0372-166X</a></span></div>
-<div><b>{{ t.research }}</b><span>{{ t.research_t }} <a href="/publications/foundations-v3/">EF Foundations v3.0</a>, DOI <a href="https://doi.org/{{ ef.doi }}">{{ ef.doi }}</a>.</span></div>
+<div><b>{{ t.research }}</b><span>{{ t.research_t }} Current core: <a href="/publications/theory-of-form/">EF v4.0</a>, DOI <a href="https://doi.org/{{ ef.v4doi }}">{{ ef.v4doi }}</a>.</span></div>
 <div><b>{{ t.collab }}</b><span>{{ t.collab_t }}</span></div>
 <div><b>{{ t.contact }}</b><span><a href="{{ ef.tg }}">Telegram</a> · <a href="{{ ef.linkedin }}">LinkedIn</a> · <a href="mailto:{{ ef.email }}">{{ ef.email }}</a></span></div>
 </div></div></div></section>

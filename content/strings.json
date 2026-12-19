@@ -262,8 +262,8 @@
    "en": {
     "title": "Publications: the EF scientific library",
     "h1": "Publications",
-    "description": "All EF publications with DOIs: EF Foundations v3.0 (current canon), EF Errata v1.0, Study I v2.1 and the historical EF v2.0 models.",
-    "lead": "The current canon, corrections, and the historical v2.0 models, with DOIs. A machine-readable version is available as publications.json."
+    "description": "All EF publications with DOIs: EF v4.0: The Theory of Form (current core), EF Foundations v3.0, EF Errata v1.0, Study I v2.1 and the historical EF v2.0 models.",
+    "lead": "The current core, the previous edition, corrections and the historical v2.0 models, with DOIs. A machine-readable version is available as publications.json."
    },
    "ru": {
     "title": "Публикации: научная библиотека EF",
@@ -368,6 +368,38 @@
     "h1": "Privacy.",
     "lead": "What this site measures, and what it does not.",
     "description": "Privacy on emotionalfield.org: no cookies, no personal data, cookieless page statistics with GoatCounter."
+   }
+  },
+  "theory": {
+   "en": {
+    "title": "EF v4.0: The Theory of Form",
+    "description": "The full text of EF v4.0: The Theory of Form by Elena Pavlova: minimal core, formal mathematics, dynamics, universal laws, physical and information bridges, canonical forms and predictions.",
+    "h1": "The Theory of Form",
+    "lead": ""
+   }
+  },
+  "laws": {
+   "en": {
+    "title": "Fourteen universal laws · EF v4.0",
+    "description": "The fourteen universal laws of EF v4.0, from Complementarity to the Birth of form, verbatim with their Latin names and proofs.",
+    "h1": "Universal <em>laws</em>",
+    "lead": "Fourteen laws of the core, verbatim from Section 5, with the Latin names of Appendix A. Each law links to its place in the full text."
+   }
+  },
+  "predictions": {
+   "en": {
+    "title": "Predictions and claim ledger · EF v4.0",
+    "description": "Seven preregistrable predictions of EF v4.0, the claim ledger with the strongest rivals, the first test on existing data and the failures and rejected interpretations of this edition.",
+    "h1": "Predictions <em>and tests</em>",
+    "lead": "Seven preregistrable predictions in physical and non-physical domains, the claim ledger, the first test on existing data, and the failures and rejected interpretations that shaped this edition."
+   }
+  },
+  "glossary": {
+   "en": {
+    "title": "Glossary of EF v4.0: primitives, definitions, Latin names",
+    "description": "The seven primitive concepts, nine axioms, thirteen definitions and the Latin glossary of EF v4.0: The Theory of Form.",
+    "h1": "Glossary <em>of the core</em>",
+    "lead": "The core rests on seven primitives, not defined through other concepts of the core. Definitions and Latin names follow the manuscript."
    }
   }
  },
@@ -588,7 +620,7 @@
  "about_page": {
   "en": {
    "research": "Research",
-   "research_t": "Elena Pavlova is the author of Emotional Field Theory and of EF Foundations v3.0: Foundations of Informational Reality (2026). EF works are published open access on Zenodo; one preprint is on SSRN. All are preprints and have not been peer reviewed. The licence of each work is stated in its record.",
+   "research_t": "Elena Pavlova is the author of Emotional Field Theory, of EF v4.0: The Theory of Form (2026) and of EF Foundations v3.0: Foundations of Informational Reality (2026). EF works are published open access on Zenodo; one preprint is on SSRN. All are preprints and have not been peer reviewed. The licence of each work is stated in its record.",
    "contact": "Contact",
    "collab": "Collaboration",
    "collab_t": "Research discussions, institutional inquiries and collaborations: LinkedIn or email. New releases: Telegram."
@@ -609,6 +641,180 @@
    "p4": "The statistics are private and are used only to improve the site. External sites linked from here (Zenodo, doi.org, SSRN, ORCID, Telegram, LinkedIn) have their own privacy policies.",
    "p5": "Questions: emotionalfield.lab@gmail.com.",
    "gc": "GoatCounter privacy policy"
+  }
+ },
+ "v4": {
+  "en": {
+   "nav": {
+    "theory": "Theory",
+    "laws": "Laws",
+    "predictions": "Predictions",
+    "glossary": "Glossary",
+    "publications": "Publications",
+    "tools": "Tools",
+    "about": "About"
+   },
+   "earlier_bar": "Earlier edition. This page shows EF Foundations v3.0, which remains published and unchanged. The current core of EF is",
+   "earlier_link": "EF v4.0: The Theory of Form",
+   "verbatim": "Verbatim from EF v4.0: The Theory of Form, §",
+   "home": {
+    "title": "Emotional Field Theory · EF v4.0: The Theory of Form",
+    "description": "EF v4.0 by Elena Pavlova restates the core of Emotional Field Theory as a theory of form: one field, forms with a side of motion and a side of conservation, interaction as one process, fourteen laws and seven preregistrable predictions.",
+    "eyebrow": "Emotional Field Theory · EF v4.0",
+    "h1": "Forms are stable closures of motion. <em>Within one field.</em>",
+    "kick": "The Theory of Form",
+    "sub": "Every form has a side of motion, defined relative to a reference form, and a side of conservation, invariant for all reference forms.",
+    "sub_src": "§1",
+    "cta": "Read EF v4.0",
+    "cta2": "Explore",
+    "q_eyebrow": "In three questions",
+    "q_h2": "What the core <em>answers.</em>",
+    "sides_eyebrow": "Two sides of every form",
+    "sides_h2": "Motion changes. <em>Conservation holds.</em>",
+    "sides_fig_label": "Angle of form",
+    "sides_fig_note": "Physical bridge, quadratic measure (§6.1). Move the angle to see how the sides share one total magnitude.",
+    "sides_pure_motion": "φ = 90°: pure motion, C = 0, no proper time",
+    "sides_balance": "φ = 45°: balance of sides, ρ = 1",
+    "sides_pure_cons": "φ = 0°: pure conservation, M = 0",
+    "layers_eyebrow": "Five layers",
+    "layers_h2": "One core. <em>Two bridges.</em>",
+    "aspects_eyebrow": "One process, three aspects",
+    "aspects_h2": "Interaction. Perception. <em>Attention.</em>",
+    "laws_eyebrow": "Universal laws",
+    "laws_h2": "Fourteen <em>laws.</em>",
+    "laws_cta": "All fourteen laws",
+    "pred_eyebrow": "Exposed to tests",
+    "pred_h2": "Seven predictions <em>that can fail.</em>",
+    "pred_cta": "Predictions and claim ledger",
+    "test_h": "First test on existing data",
+    "pub_eyebrow": "Publication",
+    "pub_h2": "EF <em>v4.0</em>",
+    "pub_date": "19 December 2026 · Preprint · Zenodo",
+    "pub_pdf": "Read the PDF ↗",
+    "pub_page": "Abstract and citation →",
+    "pub_earlier": "Earlier editions remain published and unchanged:",
+    "status_note": "Each statement is an axiom or definition, a theorem or proposition proved within the core, an established external result, a model, an interpretation, a hypothesis or an open problem. The status is stated in the text. The general claim of scale invariance for every class of form is a hypothesis.",
+    "status_src": "1 and L12",
+    "layers_lead_src": "1",
+    "layers": [
+     {
+      "n": "1",
+      "t": "Minimal core",
+      "d": "Primitives, axioms, definitions and universal laws.",
+      "a": "s2"
+     },
+     {
+      "n": "2",
+      "t": "Formal mathematics",
+      "d": "Forms, channels, accessibility, boundaries, composition and dynamics.",
+      "a": "s3"
+     },
+     {
+      "n": "3",
+      "t": "Physical bridge",
+      "d": "Motion as momentum, conservation as rest energy; gravity and the three other interactions as channels.",
+      "a": "s6"
+     },
+     {
+      "n": "4",
+      "t": "Information bridge",
+      "d": "Total magnitude as cross-entropy, conservation as entropy, motion as KL divergence.",
+      "a": "s7"
+     },
+     {
+      "n": "5",
+      "t": "Canonical forms",
+      "d": "From the photon and the proton to a cell, a language model and a social group.",
+      "a": "s8"
+     }
+    ],
+    "layers_note": "Short summaries of the five layers. The full text of each layer is on the Theory page.",
+    "aspects": [
+     {
+      "t": "Interaction",
+      "d": "Coupling"
+     },
+     {
+      "t": "Perception",
+      "d": "Record"
+     },
+     {
+      "t": "Attention",
+      "d": "Gain"
+     }
+    ],
+    "aspects_src": "3.2",
+    "test_note": "Quadratic composition of the sides in nats was not supported by the pre-specified test; this failure led to Rule MS.",
+    "test_src": "11",
+    "sides_src": "2.2 (A2, A3) and §3.1",
+    "sides_more_c": "Conservation dominates: ρ > 1",
+    "sides_more_m": "Motion dominates: ρ < 1"
+   },
+   "routes": {
+    "r1_p": "The EF v4.0 manuscript on the site: axioms, formal mathematics, bridges, laws and predictions, with DOI.",
+    "r1_l1": "Read EF v4.0",
+    "r1_l2": "Fourteen laws",
+    "r1_l3": "Seven predictions",
+    "c_ax": "axioms",
+    "c_def": "definitions",
+    "c_laws": "universal laws",
+    "c_pred": "predictions",
+    "cl": "EF v4.0 · DOI"
+   },
+   "pages": {
+    "theory": {
+     "title": "EF v4.0: The Theory of Form",
+     "description": "The full text of EF v4.0: The Theory of Form by Elena Pavlova: minimal core, formal mathematics, dynamics, universal laws, physical and information bridges, canonical forms and predictions.",
+     "eyebrow": "EF v4.0 · Foundation document",
+     "h1": "The Theory <em>of Form</em>"
+    },
+    "laws": {
+     "title": "Fourteen universal laws · EF v4.0",
+     "description": "The fourteen universal laws of EF v4.0, from Complementarity to the Birth of form, verbatim with their Latin names and proofs.",
+     "eyebrow": "EF v4.0 · §5",
+     "h1": "Universal <em>laws</em>",
+     "lead": "Fourteen laws of the core, verbatim from Section 5, with the Latin names of Appendix A. Each law links to its place in the full text."
+    },
+    "predictions": {
+     "title": "Predictions and claim ledger · EF v4.0",
+     "description": "Seven preregistrable predictions of EF v4.0, the claim ledger with the strongest rivals, the first test on existing data and the failures and rejected interpretations of this edition.",
+     "eyebrow": "EF v4.0 · §7, §9, §11",
+     "h1": "Predictions <em>and tests</em>",
+     "lead": "Seven preregistrable predictions in physical and non-physical domains, the claim ledger, the first test on existing data, and the failures and rejected interpretations that shaped this edition."
+    },
+    "glossary": {
+     "title": "Glossary of EF v4.0: primitives, definitions, Latin names",
+     "description": "The seven primitive concepts, nine axioms, thirteen definitions and the Latin glossary of EF v4.0: The Theory of Form.",
+     "eyebrow": "EF v4.0 · §2, Appendix A",
+     "h1": "Glossary <em>of the core</em>",
+     "lead": "The core rests on seven primitives, not defined through other concepts of the core. Definitions and Latin names follow the manuscript."
+    },
+    "publications/theory-of-form": {
+     "title": "EF v4.0: The Theory of Form · Zenodo preprint · EF"
+    }
+   },
+   "glossary_sections": {
+    "primitives": "Primitive concepts",
+    "axioms": "Axioms",
+    "definitions": "Definitions",
+    "latin": "Latin glossary",
+    "levels": "Levels of the inner side"
+   },
+   "pred": {
+    "ledger": "Claim ledger",
+    "predictions": "Predictions",
+    "refuted": "Refuted if",
+    "test": "Test",
+    "data": "First test on existing data",
+    "limits": "Failures, rejected interpretations, open problems",
+    "protocol": "The protocol was written before any fit. Results as computed (results.json in the deposit):",
+    "decision": "Decision rule fixed in advance: a model wins only if its cross-validated error is lower and it is preferred in at least 95% of bootstrap samples.",
+    "outcome": "Outcome: the quadratic law in nats is not supported; this failure led to Rule MS (§3.5)."
+   },
+   "laws_ui": {
+    "in_context": "In the full text →",
+    "latin": "Latin"
+   }
   }
  }
 }

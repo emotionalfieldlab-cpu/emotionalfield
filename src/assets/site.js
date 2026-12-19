@@ -62,4 +62,27 @@
       });
     });
   }
+
+  // EF v4.0 angle of form (home): one total magnitude E, its side of motion M = E sin φ and side of conservation C = E cos φ.
+  var ff = document.querySelector('[data-formfig]');
+  if (ff) {
+    var q = function (sel) { return ff.querySelector(sel); };
+    var range = q('input'), out = q('[data-phi]'), st = q('[data-state]');
+    var O = [40, 280], R = 240;
+    var set = function (el, a) { for (var k in a) el.setAttribute(k, a[k]); };
+    var fmt = function (x) { return isFinite(x) ? x.toFixed(3) : '∞'; };
+    var draw = function () {
+      var deg = +range.value, f = deg * Math.PI / 180, s = Math.sin(f), c = Math.cos(f);
+      var x = O[0] + R * s, y = O[1] - R * c;
+      set(q('[data-e]'), { x2: x, y2: y }); set(q('[data-dot]'), { cx: x, cy: y });
+      set(q('[data-m]'), { x2: x }); set(q('[data-c]'), { y2: y });
+      set(q('[data-pm]'), { x1: x, x2: x, y2: y }); set(q('[data-pc]'), { y1: y, y2: y, x2: x });
+      set(q('[data-le]'), { x: O[0] + R * 0.5 * s - 16 * c, y: O[1] - R * 0.5 * c - 10 * s + 4 });
+      out.textContent = deg + '°';
+      q('[data-r="m"]').textContent = fmt(s); q('[data-r="c"]').textContent = fmt(c);
+      q('[data-r="rho"]').textContent = deg === 90 ? '0.000' : fmt(c / s); q('[data-r="v"]').textContent = fmt(s);
+      st.textContent = deg === 0 ? ff.getAttribute('data-s0') : deg === 90 ? ff.getAttribute('data-s90') : deg === 45 ? ff.getAttribute('data-s45') : (deg < 45 ? ff.getAttribute('data-sc') : ff.getAttribute('data-sm'));
+    };
+    range.addEventListener('input', draw); draw();
+  }
 })();

@@ -1,0 +1,593 @@
+% EF v4.0: The Theory of Form.
+% Build: xelatex (twice). Class: efscientific.cls v1.0.
+\documentclass{efscientific}
+
+\title{EF v4.0: The Theory of Form}
+\EFsubtitle{The core of Emotional Field Theory: axioms, formal mathematics, physical and information bridges, canonical forms}
+\EFdoctype{Foundation Document}
+\EFshorttitle{EF: The Theory of Form}
+\EFversion{4.0}
+\EFdate{19 December 2026}
+\EFaffiliation{Independent Researcher, Tashkent, Uzbekistan}
+\EFcompatible{New edition of the EF core. The v2.0 corpus and EF Foundations v3.0 remain unchanged.}
+\EFdoi{10.5281/zenodo.25416076}
+\EFrelated{EF v2.0: \href{https://doi.org/10.5281/zenodo.19924326}{10.5281/zenodo.19924326} \textperiodcentered\ EF Foundations v3.0: \href{https://doi.org/10.5281/zenodo.25114051}{10.5281/zenodo.25114051}}
+\EFkeywords{form; motion and conservation; invariant mass; entropy; KL divergence; interaction; perception; attention; accessible reality; channels; self-coupling; birth of form; relational ontology; falsifiable predictions}
+
+\newcommand{\Ist}{\mathcal{I}}
+\newcommand{\Kch}{\mathcal{K}}
+
+\begin{document}
+\EFmaketitle
+
+\begin{abstract}
+EF v4.0 states the core of Emotional Field Theory as a theory of form in five layers: a minimal core of primitives, axioms, definitions and universal laws; a formal mathematics of forms, channels, accessibility, boundaries, composition and dynamics; a physical bridge; an information bridge; and a set of canonical forms. Every form has a side of motion $M$, defined relative to a reference form, and a side of conservation $C$, invariant for all reference forms. We show that conservation can be defined in a single way for both physical and information forms, as the minimum of total magnitude over reference forms: in the energy measure this minimum is the rest energy, in the information measure it is the entropy. The composition law of the two sides is fixed in advance by the geometry of the representation: quadratic for inner-product (amplitude) representations, additive for logarithmic (code-length) representations, and the two agree locally through the Fisher--Rao metric. Interaction, perception and attention are treated as one process with three aspects (coupling, record and gain), and attention is formalised as the gain of a perceptual channel. A regime equation derives condensation, release, stabilisation and the density trap, and a condition for the birth of a form recovers the virial collapse criterion, bound states and confinement as special cases and predicts critical slowing down before any form appears. The physical content of the core is largely an interpretation of established relations; its new content is stated separately, together with a claim ledger, seven preregistrable predictions in physical and non-physical domains, and the failures and rejected interpretations that shaped this edition.
+\end{abstract}
+\EFkeywordline
+
+\section{Introduction and scope}
+
+\paragraph{What kind of theory this is} Form is the noun of the theory and interaction is its verb. Forms are not substances that exist first and interact afterwards: they are stable closures of motion produced and maintained through interaction. The theory is therefore a relational theory of forms whose aim is to treat objecthood, structure, time and the inner side of perception as consequences of structured interaction.
+
+\paragraph{Three questions} Three questions follow, and the core answers each.
+\begin{enumerate}
+\item \emph{Is the field primary, or interaction?} The field is primary, and interaction is the field's own motion: the field perceives itself through its channels. Local forms are the places where that motion has closed on itself (Law~L3). The universal channel couples to itself, which is Law~L13 at the scale of the whole: the field holds itself because it perceives itself.
+\item \emph{Is a form an object or a process?} Both, as the two sides of one magnitude. Objecthood is the side of conservation, invariant for all reference forms; processuality is the side of motion, relative to the reference form. The persistence of an object is derived as a stable fixed point of the regime equation (Section~\ref{sec:dyn}).
+\item \emph{Is the inner side universal or emergent?} Every interaction has an inner side, so the inner side is universal; its organisation, from regulation to self-perception to a closed perceptual cycle, emerges and deepens. Phenomenal experience is assigned to the higher levels as a hypothesis (Section~\ref{sec:aspects}).
+\end{enumerate}
+
+\paragraph{Name} The series name EF (Emotional Field Theory) is kept for continuity with the published corpus. In v4.0 the object of the theory is form; emotion, from which the name originates, is treated as a derived phenomenon of perceiving forms rather than a foundation of the core.
+
+\paragraph{Layers} The edition is organised in five layers, each depending only on those above it, so that a change in physics or in information theory changes a bridge layer and never the core: (1) minimal core (Section~\ref{sec:core}); (2) formal mathematics (Sections~\ref{sec:formal} and \ref{sec:dyn}); (3) physical bridge (Section~\ref{sec:phys}); (4) information bridge (Section~\ref{sec:info}); (5) canonical forms (Section~\ref{sec:canon}). Universal laws are collected in Section~\ref{sec:laws}.
+
+\paragraph{Status of statements} Each statement is one of: an axiom or definition of EF; a theorem or proposition proved within the core; an established external result; a model, that is, a realisation of the core in a domain with stated bridge rules; an interpretation of established facts in the terms of the core, which adds no new content; a hypothesis; or an open problem. The status is stated in the text. Latin names of the concepts, which carry the dynamic reading of the nomenclature, are collected in Appendix~\ref{app:latin}.
+
+\paragraph{Notation} $M$ is the side of motion, $C$ the side of conservation, $E$ the total magnitude, $\varphi$ the angle of form, $\rho = C/M$ the density, $\mu$ the share of motion, $O$ a reference form, $\Ist$ the structure of a form, $\partial$ its boundary, $\Kch$ its channels and $g$ the gain of a channel.
+
+\section{Minimal core}\label{sec:core}
+
+\subsection{Primitive concepts}
+The core rests on seven primitives, not defined through other concepts of the core.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Primitive & Content \\
+\midrule
+Field & The one primary form. Every other form is its local configuration. \\
+Form & A definite organisation of the field: the field as a whole or any of its local configurations. \\
+Motion, $M$ & The side of a form that carries and changes. \\
+Conservation, $C$ & The side of a form that holds its structure. \\
+Interaction & One process by which a form receives part of the structure of another form and changes. Its three aspects, coupling (interaction), structure-dependent record (perception) and gain (attention), do not occur apart. \\
+Structure, $\Ist$ & The organisation of a definite form; information is structure. \\
+Inner side & The same interaction taken from the side of the form that changes. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Axioms}
+
+\begin{assumption}[A0, primacy of the field]
+There is one primary form, the field. Every other form is a local configuration of it, and the properties fixed by A2--A6 hold for every local form.
+\end{assumption}
+
+\begin{assumption}[A0$'$, closure of the field]
+The field has no part beyond its local configurations and their couplings: it is the composite (Definition D6) of all its configurations together with their interactions.
+\end{assumption}
+
+A0$'$ is assumed, not proved. It is not circular: local forms are defined as configurations of the field, the composite is then defined on them, and A0$'$ asserts only that nothing is left over.
+
+\begin{assumption}[A0$''$, channels]
+The field perceives through channels. One universal channel couples to the total magnitude $E$ of every form; selective channels couple to particular features of a form's structure.
+\end{assumption}
+
+\begin{assumption}[A1, existence]
+Everything that exists is a form. Nothing exists outside the field or outside form.
+\end{assumption}
+
+\begin{assumption}[A2, two-sidedness]
+Every form has a side of motion $M$, a directed quantity defined relative to a reference form, and a side of conservation $C \ge 0$. The total magnitude $E$ is composed of the two sides by the composition law of the measure in use (Section~\ref{sec:measure}).
+\end{assumption}
+
+\begin{assumption}[A3, relativity of motion and invariance of conservation]
+The side of motion of a form is defined only relative to another form and differs for different reference forms. The side of conservation is the same relative to all reference forms.
+\end{assumption}
+
+\begin{assumption}[A4, interaction]
+A form changes only in interaction with another form. In every interaction each form receives part of the structure of the other; no form perceives without changing.
+\end{assumption}
+
+\begin{assumption}[A5, conservation of the whole]
+In every region the change of the total magnitude $E$ and of the total motion $M$ equals their flux through the boundary of the region; in a closed set of interacting forms they do not change.
+\end{assumption}
+
+\begin{assumption}[A6, continuity of structure]
+The structure of a form does not vanish in interaction: it passes into the structure of other forms.
+\end{assumption}
+
+Every interaction produces an inner-side change in each participating form (A4). Whether that change constitutes experience in the strong phenomenal sense, self-perception or consciousness depends on the form's capacity for self-coupling and retention; this dependence is the hypothesis of Section~\ref{sec:aspects}, not an axiom. The independence of the axioms is shown by the models of Section~\ref{sec:indep}.
+
+\subsection{Definitions}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+No. & Concept & Definition \\
+\midrule
+D1 & Identity & The side of conservation $C$: that in which all reference forms perceive the form identically. \\
+D2 & Change & The passage of a form from one state to another, measured relative to a named reference form. \\
+D3 & Deformation & A change of motion and structure with $C$ unchanged. \\
+D4 & Transformation & A change of $C$: the form becomes another, splits or merges. \\
+D5 & Record & The change of structure that an interaction leaves in a participating form. \\
+D6 & Composite form & A set of interacting forms whose joint state, common boundary and invariant magnitude can be defined relative to a reference form; it includes the parts, their interactions, their relative motions, their shared boundary and the emergent invariants. An arbitrary collection without joint state and boundary is not a composite form. \\
+D7 & Boundary & The set of couplings through which a form exchanges structure with other forms. \\
+D8 & Accessibility & $B$ is accessible to $A$ if some channel makes the change of $A$'s structure depend on $B$'s structure (criterion \eqref{eq:access}). \\
+D9 & Accessible reality $R(A)$ & The set of forms accessible to $A$. \\
+D10 & Environment & The composite form made up of $R(A)$. \\
+D11 & Resistance & The holding of one form's motion by another form's side of conservation. \\
+D12 & Permeability & The ratio of the rate at which motion is transmitted through a medium to the limiting rate of pure motion in the same channel. \\
+D13 & Proper time & The course of a form's retained internal changes, measured relative to a reference form. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Formal mathematics}\label{sec:formal}
+
+\subsection{The form as a formal object}
+
+\begin{definition}[Form]\label{def:form}
+A form $A$, described relative to a reference form $O$ at time $t$, is the tuple
+\begin{equation}
+A_O(t) = \big(\Ist_A(t),\; M_{A|O}(t),\; C_A(t),\; \varphi_{A|O}(t),\; \partial_A(t),\; \Kch_A(t)\big),
+\end{equation}
+where $\Ist_A$ is the structure of $A$, $M_{A|O}$ its directed side of motion relative to $O$, $C_A$ its side of conservation, $\varphi_{A|O}$ its angle relative to $O$, $\partial_A$ its boundary and $\Kch_A$ its set of channels. The total magnitude $E_{A|O}$ follows from $M$ and $C$ by the composition law of the measure. Four objects are kept apart: the form itself, its model (the tuple written in a chosen state space), the reference form, and the measure.
+\end{definition}
+
+\begin{definition}[Conservation as a minimum]\label{def:cmin}
+\begin{equation}\label{eq:cmin}
+C_A = \min_{O} E_{A|O},
+\end{equation}
+and $M_{A|O}$ is the excess of $E_{A|O}$ over $C_A$: $|M| = \sqrt{E^2 - C^2}$ in the quadratic measure and $M = E - C$ in the additive measure.
+\end{definition}
+
+\begin{theorem}[One definition of conservation for both measures]\label{thm:F1}
+Let the set of reference forms contain, in the energy measure, the rest frame of $A$ and, in the information measure, the model $Q = P$. Then \eqref{eq:cmin} gives the rest energy $mc^2$ in the energy measure and the entropy $H(P)$ in the information measure, and $C_A$ satisfies A3.
+\end{theorem}
+\begin{proof}
+Energy measure: $E = \gamma mc^2$ with $\gamma = (1 - v^2/c^2)^{-1/2} \ge 1$, so $E \ge mc^2$ with equality in the rest frame. Information measure: $H(P,Q) = H(P) + D(P\Vert Q)$ and $D(P\Vert Q) \ge 0$ with equality if and only if $Q = P$ (Gibbs inequality \cite{CoverThomas2006}), so $\min_Q H(P,Q) = H(P)$. In both cases the minimum is taken over all reference forms and therefore does not depend on any one of them, which is A3.
+\end{proof}
+
+Rest energy and entropy are therefore one object of the core: the magnitude of a form that no reference form can lower.
+
+\paragraph{Bridge rules} A model of the core states the following before its results are computed. B1 (form): a part of a system with a boundary across which the flux of $E$ and $M$ is defined and whose $C$ is computable by \eqref{eq:cmin}. B2 (sides): the measure is chosen by Rule MS (Section~\ref{sec:measure}). B3 (channel): a channel from $B$ to $A$ exists when intervening on $B$'s structure changes $A$'s structure. B4 (accessible reality): $R(A)$ is the set of forms passing B3 within the time window of the model. B5 (interaction): interventional dependence in both directions. B6 (reference form): named for every reported value of $M$, $\varphi$, $\rho$, $\mu$ and time.
+
+\subsection{Interaction, perception, attention and the inner side}\label{sec:aspects}
+
+The identity of interaction, perception and attention is kept and made precise by writing the one process as a channel map with a gain. The channel from $B$ to $A$ maps $B$'s structure to the change of $A$'s structure, and acts with a gain $g_{AB}(t) \ge 0$:
+\begin{equation}
+\kappa_{AB} : \Ist_B \longrightarrow \Delta\Ist_A, \qquad \kappa^{\mathrm{eff}}_{AB}(t) = g_{AB}(t)\,\kappa_{AB}.
+\end{equation}
+Coupling ($\kappa_{AB} \ne 0$ and $\kappa_{BA} \ne 0$) is the aspect called interaction; the dependence of $\Delta\Ist_A$ on $\Ist_B$ is the aspect called perception; the gain $g_{AB}$ is the aspect called attention. The aspects do not occur apart: a coupling without a record transmits nothing, and a channel with $g = 0$ is no coupling. Attention is therefore the gain of the perceptual channel, not a separate faculty and not a resource that is spent. In corpus v2.0 this gain is the conductance $P \in [0,1]$ of the EF Attention Conductance Framework \cite{PavlovaACF}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Level & Structural criterion & Measurable marker \\
+\midrule
+E0 Registration & The interaction leaves a record (D5) & A change of structure attributable to an interaction (B5) \\
+E1 Regulation & The record changes the form's later gains on its own channels & Intervening on earlier input changes later gains \\
+E2 Self-perception & A channel $\kappa_{AA}$ with non-zero self-coupling; by L13 it holds a stable self-structure & A self-state that persists after external input stops \\
+E3 Closed cycle & Self-perception joined to a closed cycle of perception, integration and outward action whose effect returns through $A$'s own channels & Causal effect of $A$'s output on $A$'s later input \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The levels are definitions. The claim that experience in the strong phenomenal sense, self-perception and consciousness correspond to levels E2 and E3 and deepen with self-coupling and retention is a hypothesis; its first test is prediction P5.
+
+\subsection{Channels and accessibility}
+
+\begin{definition}[Channel]
+A channel is a tuple $\mathrm{Ch} = (Q, V, \tau, \eta, g, r)$: the feature of structure it perceives $Q$, the carrier $V$, the transmission delay or range $\tau$, the noise $\eta$, the gain $g$ and the self-coupling $r$, the degree to which the channel's own activity is fed back into it.
+\end{definition}
+
+\begin{proposition}[Retention by self-coupling]\label{prop:ret}
+In the linear model $x(t+1) = r\,x(t) + u(t)$ of a state driven through a self-coupled channel, after the input $u$ stops the state persists with retention time
+\begin{equation}
+\tau_{\mathrm{ret}} = -\frac{1}{\ln r}, \qquad 0 < r < 1,
+\end{equation}
+which is zero at $r = 0$ and diverges as $r \to 1$; for $r \ge 1$ the state does not decay.
+\end{proposition}
+\begin{proof}
+With $u = 0$, $x(t) = r^t x(0) = \exp(t \ln r)\, x(0)$, a decay with time constant $-1/\ln r$.
+\end{proof}
+
+\begin{definition}[Accessibility]
+\begin{equation}\label{eq:access}
+B \in R(A) \iff \exists\, \kappa_{AB} :\; \frac{\partial\, \Delta\Ist_A}{\partial\, \Ist_B} \ne 0,
+\end{equation}
+where the derivative is interventional: $B$'s structure is changed while other inputs are held fixed.
+\end{definition}
+
+Four kinds of accessibility are distinguished. Actual: $B$ currently changes $A$. Potential: $B$ would change $A$ under another state or channel configuration of $A$. Attentional: $B \in R(A)$ acts with gain $g_{AB}$, and its effective accessibility is $g_{AB}$ times the sensitivity in \eqref{eq:access}. Historical: $B$ has left a retained record in $A$ that still shapes $A$'s dynamics. Attention changes the gain of forms inside $R(A)$, not the membership of $R(A)$; membership changes only when channels appear or disappear.
+
+\subsection{Boundary and composition}
+
+A boundary need not be a spatial surface: cell membranes, sensory interfaces, cut-sets in networks, language interfaces, institutional roles, attentional filters and computational interfaces are boundaries in the sense of D7. For physical forms the size of a boundary is its area; for abstract forms it is the number of channels, the size of the graph cut, the total bandwidth or the total channel capacity. The flow of structure across a boundary cannot exceed its capacity; in network information theory this is the cut-set bound \cite{CoverThomas2006}.
+
+For a composite form the total magnitude includes the interactions of the parts:
+\begin{equation}
+E_{\mathrm{sys}} = \sum_i E_i + E_{\mathrm{int}}, \qquad M_{\mathrm{sys}} = \sum_i M_i, \qquad C_{\mathrm{sys}}^2 = \Big(\sum_i E_i + E_{\mathrm{int}}\Big)^2 - \Big|\sum_i M_i\Big|^2 \label{eq:comp}
+\end{equation}
+in the quadratic measure, where $E_{\mathrm{int}}$ is the interaction energy (negative for bound systems). In the additive measure the structural relations of the parts play the role of the interaction term:
+\begin{equation}
+C_{\mathrm{sys}} = H(X_1,\dots,X_n) = \sum_i H(X_i) - TC(X_1,\dots,X_n),
+\end{equation}
+where $TC$ is the total correlation. Independent parts compose without an interaction term; related parts never do.
+
+\subsection{Measure selection rule}\label{sec:measure}
+
+The measure is fixed before any fitting by the geometry of the representation.
+
+\paragraph{Rule MS} (i) If the representation carries an inner-product norm, so that independent parts compose as vectors (energy--momentum four-vectors, field amplitudes, probability amplitudes $\sqrt{p}$), the sides add in squares, $E^2 = |M|^2 + C^2$. (ii) If the representation uses code length, surprisal or log-probability, so that independent parts compose multiplicatively in probability and additively in its logarithm, the sides add linearly, $E = M + C$. (iii) Any other measure must state its composition law for independent parts before analysis.
+
+In the energy representation $C$ and $|M|$ are the rest and momentum components of one four-vector, so their squares add to $E^2$; in the logarithmic representation cross-entropy splits exactly into entropy and KL divergence, $H(P,Q) = H(P) + D(P\Vert Q)$.
+
+\begin{proposition}[Local agreement of the two measures]\label{prop:local}
+For distributions $p$ and $q = p + \delta$ with small $\delta$,
+\begin{equation}
+D(p\Vert q) = 2\theta^2 + O(\delta^3), \qquad \cos\theta = \sum_k \sqrt{p_k q_k},
+\end{equation}
+where $\theta$ is the angle between the amplitude vectors $\sqrt{p}$ and $\sqrt{q}$ on the unit sphere \cite{Wootters1981}.
+\end{proposition}
+\begin{proof}
+Expanding, $D(p\Vert q) = \tfrac12 \sum_k \delta_k^2/p_k + O(\delta^3)$ and $\sqrt{p_k q_k} = p_k + \tfrac12\delta_k - \delta_k^2/(8p_k) + O(\delta^3)$. Since $\sum_k \delta_k = 0$, $1 - \cos\theta = \sum_k \delta_k^2/(8p_k)$, so $\theta^2 = \sum_k \delta_k^2/(4p_k)$ to leading order, and $D = 2\theta^2$.
+\end{proof}
+
+The additive excess $M$ of the logarithmic representation is thus the square of a motion in the amplitude representation: the two laws are two coordinate systems on one geometry, not two free choices. A test fixes its representation by its units before the data are seen; failure of the law within the fixed measure counts against the core, and choosing the other measure afterwards is excluded.
+
+\section{Dynamics}\label{sec:dyn}
+
+\paragraph{Conservation law and motion balance} For any region,
+\begin{equation}
+\partial_t E + \nabla\cdot J_E = \sigma_E, \qquad \partial_t M_i + \nabla_j T_{ij} = F_i,
+\end{equation}
+with $\sigma_E = 0$ for a closed region and $\sum F_i = 0$ over a closed set of forms (A5, L5). For abstract forms the divergence is the net flux across the boundary couplings.
+
+\paragraph{Structure update} The structure of $A$ changes only through channels from its accessible reality:
+\begin{equation}\label{eq:update}
+\frac{d\Ist_A}{dt} = \sum_{B \in R(A)} G_{AB}\big(\Ist_B,\; g_{AB}\,\kappa_{AB}\big),
+\end{equation}
+with $G_{AB}$ fixed by the bridge theory of the domain.
+
+\begin{proposition}[Regime equation]\label{prop:regime}
+Let motion enter a form through its boundary at rate $m$, let the form close motion into conservation at rate $a$ and release conservation into motion at rate $b$, in the additive measure:
+\begin{equation}
+\frac{dM}{dt} = m - aM + bC, \qquad \frac{dC}{dt} = aM - bC, \qquad \frac{dE}{dt} = m.
+\end{equation}
+For a closed form ($m = 0$) with rates $a(\rho)$, $b(\rho) > 0$, the density $\rho = C/M$ obeys
+\begin{equation}\label{eq:rho}
+\frac{d\rho}{dt} = \frac{bE}{M}\,\big(h(\rho) - \rho\big), \qquad h(\rho) = \frac{a(\rho)}{b(\rho)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+$d\rho/dt = (\dot C M - C\dot M)/M^2$. With $m = 0$, $\dot M = -\dot C$, so $d\rho/dt = \dot C (M + C)/M^2 = (aM - bC)E/M^2 = (bE/M)(a/b - C/M)$.
+\end{proof}
+
+Since $bE/M > 0$, the direction of change is the sign of $h(\rho) - \rho$. Condensation ($h > \rho$) raises $\rho$; release ($h < \rho$) lowers it; a fixed point $h(\rho^*) = \rho^*$ is stable if $h'(\rho^*) < 1$. A density trap is a region where $h'(\rho) > 1$: retention grows faster with density than release, and $\rho$ runs away. Deformation is a change of $\Ist_A$ by \eqref{eq:update} at constant $C$; transformation is a change of $C$ out of the range that fixes the form's identity, or a failure of the conditions of D6.
+
+\begin{corollary}[Critical slowing down]\label{cor:csd}
+Near a stable fixed point the relaxation time of perturbations of $\rho$ is
+\begin{equation}
+\tau_{\mathrm{relax}} = \frac{M}{bE\,(1 - h'(\rho^*))},
+\end{equation}
+which diverges as $h'(\rho^*) \to 1$.
+\end{corollary}
+\begin{proof}
+Linearising \eqref{eq:rho} at $\rho^*$ gives $d\delta\rho/dt = (bE/M)(h'(\rho^*) - 1)\,\delta\rho$.
+\end{proof}
+
+\paragraph{Information dynamics} For a form with an information description, corpus v2.0 gives the net change per step
+\begin{equation}
+\Delta IA = I \cdot P - S,
+\end{equation}
+where $I$ is the incoming flow of new distinctions, $P$ the conductance (the gain $g$) and $S$ a resistance that grows with the density of the form \cite{PavlovaCorpus,PavlovaDS}. In the regime equation the inflow $I$ plays the role of $m$, and a resistance that rises with density plays the role of a retention rate $a(\rho)$ that grows with density; the self-reinforcing density trap described in the corpus is the case $h'(\rho) > 1$. The share of motion available for change is $\mu = M/(M+C) = 1/(1+\rho)$.
+
+\begin{proposition}[Birth of form]\label{prop:birth}
+Within the regime model, a set of interacting forms persists as a new composite form if and only if: (1) their motions are not all co-directed, so $C_{\mathrm{sys}} > 0$; (2) in the reference form with zero total motion the parts cannot separate without receiving magnitude from outside, that is, in the energy measure $E_{\mathrm{int}} + K_{\mathrm{rel}} < 0$ with $K_{\mathrm{rel}}$ the energy of relative motion; (3) the regime equation has a stable fixed point; (4) the range of the holding channel reaches across the composite.
+\end{proposition}
+\begin{proof}
+(1) is necessary because by \eqref{eq:comp} with $E_{\mathrm{int}} = 0$ co-directed motions give $C_{\mathrm{sys}} = 0$ (Law L3). (2) is necessary because otherwise the parts can separate with the magnitude they already have, by A5. (3) is necessary and sufficient for persistence of $\rho$ under Proposition~\ref{prop:regime}. (4) is necessary because a coupling acts only within its range (Law L7). Together the conditions give a composite in the sense of D6 whose density neither escapes to zero nor runs away.
+\end{proof}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Case & Form of the condition & Status \\
+\midrule
+Star from a gas cloud & Collapse when $2K + W < 0$: the virial and Jeans criterion \cite{Jeans1902} & established \\
+Atom, nucleus, molecule & Binding energy exceeds the kinetic energy of relative motion & established \\
+Proton & Self-coupled strong channel holds quarks: confinement & established \\
+Two photons & No mutual coupling: no bound form, although the pair has invariant mass & established \\
+Memory in a cell or a network & Self-coupling at or above the critical value: bistable feedback switch & established; model \\
+Social norm & A committed minority above the tipping fraction makes a new convention retained \cite{Centola2018} & established; interpretation \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+By Corollary~\ref{cor:csd} the approach to the birth threshold is marked by critical slowing down, an established early-warning signal of transitions in complex systems \cite{Scheffer2009}. The core predicts the same signature before the birth of any form (P7).
+
+\section{Universal laws}\label{sec:laws}
+
+\paragraph{L1. Complementarity} At fixed $E$, $\mu + \kappa = 1$, where $\kappa$ is the share of conservation. \emph{Proof:} divide A2 by $E^2$ (quadratic measure) or by $E$ (additive measure).
+
+\paragraph{L2. Relativity of change} $M$, $\varphi$, $\rho$, $\mu$ and proper time depend on the reference form; only $C$ is invariant. \emph{Proof:} A3 and Theorem~\ref{thm:F1}.
+
+\paragraph{L3. Conservation is closed motion} The conservation of a form equals its total magnitude in the reference form where its total motion is zero, and motions that are not co-directed, joined in a composite, yield conservation that none of the parts had. For two forms of pure motion with magnitudes $E_1, E_2$, angle $\theta$ and no interaction energy,
+\begin{equation}
+C_{\mathrm{sys}}^2 = 2E_1E_2(1 - \cos\theta).
+\end{equation}
+\emph{Proof:} substitute $|M_i| = E_i$ into \eqref{eq:comp}.
+
+\paragraph{L4. The whole is conserved, not the sides} In interaction the sum of the parts' conservation can change; only total $E$ and directed total $M$ are invariant (A5).
+
+\paragraph{L5. Reciprocity} In an interaction of two forms in a closed region the changes of their motions are equal and opposite. \emph{Proof:} A4 and A5.
+
+\paragraph{L6. Path of least retention} Motion through a medium with $C > 0$ is transmitted more slowly than pure motion, and between two states motion follows the path of least retention (physical version: Section~\ref{sec:phys}).
+
+\paragraph{L7. Range} The larger the conservation of the form that carries an interaction, the shorter its range; a carrier with $C = 0$ acts at any distance.
+
+\paragraph{L8. Time is the measure of conservation} Proper time is the course of what a form retains; a form of pure motion has none.
+
+\paragraph{L9. Accessible reality determines dynamics} The change of $A$ depends only on forms in $R(A)$, and widening $R(A)$ cannot shrink the set of possible changes of $A$. \emph{Proof:} \eqref{eq:update}; widening $R(A)$ adds terms to the sum, as in the channel-extension theorem of EF Foundations v3.0 \cite{PavlovaV3}, consistent with Blackwell's comparison of experiments \cite{Blackwell1953}.
+
+\paragraph{L10. Exchange through the boundary} The change of a form's content equals the flux of structure through its boundary and cannot exceed the boundary's capacity. \emph{Proof:} A5, D7 and the cut-set bound.
+
+\paragraph{L11. Each extreme carries a trace of the other side} An interpretation of physical facts (Section~\ref{sec:phys}).
+
+\paragraph{L12. Scale invariance} A2, A3, L3 and L4 hold for forms of every size. The physical case is established (invariant mass of any closed system); the information case is established in the information measure (Section~\ref{sec:info}); the general claim for every class of form is a hypothesis tested by the predictions of Section~\ref{sec:emp}. Universality near transitions supports the claim for collective systems \cite{Wilson1971,Castellano2009}.
+
+\paragraph{L13. Self-coupling generates retention} A channel with non-zero self-coupling closes part of its own motion on itself, and closed motion is conservation (L3); a channel without self-coupling remains pure transmission (Proposition~\ref{prop:ret}).
+
+\paragraph{L14. Birth of form} Interacting forms give birth to a new form under the conditions of Proposition~\ref{prop:birth}.
+
+\section{Physical bridge}\label{sec:phys}
+
+\subsection{Mapping and metric}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Core & Physics & Status \\
+\midrule
+$M$ & Momentum times $c$: $pc$ & established \\
+$C$ & Rest energy $mc^2$ & established \\
+$E$ & Total energy; A2 is $E^2 = (pc)^2 + (mc^2)^2$ \cite{Einstein1905} & established \\
+$\varphi$ & $\sin\varphi = v/c$, $\cos\varphi = 1/\gamma$ & established \\
+$\rho$, $\mu$ & $\rho = \cot\varphi$, $\mu = \sin^2\varphi = (v/c)^2$ & established \\
+Proper time & $d\tau = \cos\varphi\,dt = dt/\gamma$ & established \\
+Interaction & Fundamental interactions; measurement as interaction \cite{Zurek2003} & established \\
+Permeability & $1/n$ with $n$ the refractive index & established \\
+A6 & Unitarity; for black holes the Page curve from islands and replica wormholes \cite{Almheiri2019,Almheiri2020}, without experiment & established; theory \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+In the quadratic measure the state of a physical form at given $E$ is fixed by its angle:
+\begin{equation}
+\sin\varphi = \frac{|M|}{E}, \quad \cos\varphi = \frac{C}{E}, \quad \rho = \cot\varphi, \quad \mu = \frac{1}{1+\rho^2}.
+\end{equation}
+Pure motion ($C = 0$) has $\varphi = 90^\circ$ and no proper time; pure conservation ($M = 0$) has $\varphi = 0^\circ$; balance of sides is $\varphi = 45^\circ$, $\rho = 1$.
+
+\subsection{Physical channels}
+
+The universal channel of A0$''$ is realised as the geometry of spacetime and gravity; the selective channels as the electromagnetic, weak and strong interactions. The limiting speed $c$ belongs to the field, not to one channel: gravitational waves propagate at $c$ \cite{GW170817}.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Channel & Perceives & Self-coupling & Consequence \\
+\midrule
+Gravitational & The whole energy of any form & Yes: field energy gravitates & One sign; influence accumulates; limit of self-retention is the black hole \\
+Electromagnetic & Electric charge & No: the photon carries no charge & Pure transmission; two signs cancel, so the channel builds local structure of matter \\
+Weak & Weak isospin & Yes & Massive carriers; short range \\
+Strong & Colour charge & Yes: gluons carry colour & Confinement; about 99\% of the proton mass \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Density is relative to the channel: a planet is opaque to light and almost transparent to neutrinos, which couple only through the weak and gravitational channels. At high energies the electromagnetic and weak channels are one electroweak channel; the Higgs field gives the weak carriers conservation while the photon stays massless.
+
+\subsection{Physical versions of the laws}
+
+L6: the principle of least action, with Fermat's principle for light; the equations of motion of each channel are its Euler--Lagrange equations. L7: $\lambda \approx \hbar c/C$ \cite{Yukawa1935}; a medium can give the carrier conservation, as in the London penetration depth of superconductors \cite{London1935,Anderson1963} and Debye screening in plasmas \cite{DebyeHuckel1923}. L8: time dilation, $d\tau = dt/\gamma$. L10: the continuity equation and, in local quantum systems, the Lieb--Robinson bound \cite{LiebRobinson1972}; black-hole entropy is proportional to horizon area \cite{Bekenstein1973,Hawking1975}, an area law is proved for gapped one-dimensional ground states \cite{Hastings2007}, and the general holographic bound is open. L12: invariant mass of any closed system is its energy in the centre-of-momentum frame.
+
+\paragraph{Interpretations} L11: a form of pure motion carries energy that curves spacetime and, with other forms, yields conservation, while the limiting form of conservation, the black hole, radiates. Gravity as the form of the whole: forms set curvature and curvature directs the motion of forms; in a weak field gravity acts on passing light as a medium of refractive index $n \approx 1 + 2GM/(rc^2)$, and the delay of light near a mass is measured \cite{Shapiro1964}.
+
+\subsection{Prediction: gravitationally induced entanglement}
+
+By A4 gravity is a channel through which each mass receives part of the other's structure, so two masses in spatial superposition interacting only gravitationally must become entangled \cite{Bose2017,MarlettoVedral2017}. The entangling phase between the closest branches is of order
+\begin{equation}
+\Delta\phi \approx \frac{G m^2 t}{\hbar d},
+\end{equation}
+which for $m = 10^{-14}$~kg, $d = 200~\mu$m and $t = 2.5$~s gives $\Delta\phi \approx 0.8$~rad. The signature is a violated entanglement witness in spin correlations. A null witness at a sensitivity where the predicted phase exceeds about $0.1$~rad, with electromagnetic and Casimir decoherence controlled, would refute A4 for the gravitational channel. This is the core's independent test in physics: it follows from A4, not from the relations on which the core was built.
+
+\subsection{Independence of the axioms}\label{sec:indep}
+
+A1 fails in a model with an absolute container space that is not a form. A2 fails in Newtonian mechanics, where $E = C + M^2/2C$ and composition is not quadratic. A3 fails in a model with $E^2 = M^2 + C^2$ in which a change of reference form is a rotation in the $(M, C)$ plane. A4 fails for an isolated form with internal rearrangement at conserved $E$ and $M$. A5 fails in a model with energy lost to nowhere. A6 fails in a model where two states with equal $E$ and $M$ irreversibly merge. In each model the remaining axioms hold. The consistency of all axioms together is shown by the physical model of this section.
+
+\section{Information bridge}\label{sec:info}
+
+\subsection{Mapping}
+$E_{A|O}$ is the cross-entropy $H(P,Q)$ of the form's distribution $P$ under the reference form's model $Q$; $C_A$ is the entropy $H(P)$, or for a single description the algorithmic complexity, invariant up to a constant \cite{Kolmogorov1965}; $M_{A|O}$ is the KL divergence $D(P\Vert Q)$. A2 is the identity $H(P,Q) = H(P) + D(P\Vert Q)$. The share of motion is $\mu = 1/(1+\rho)$, the availability of distinction of corpus v2.0. A record is a physically stored change of structure; erasing one bit costs at least $kT\ln 2$ \cite{Landauer1961}. The order of a form is its negentropy \cite{Brillouin1953}.
+
+\subsection{First test on existing data}
+\paragraph{Data and protocol} 240 trained language models from the Chinchilla scaling study \cite{Hoffmann2022}, as reconstructed by Besiroglu et al.\ \cite{Besiroglu2024}. Form: the training text; reference forms: models with $N$ parameters trained on $D$ tokens; total magnitude: loss in nats. Two laws with the same number of parameters and the same fitting procedure were compared: linear $L = E_0 + R$ and quadratic $L = \sqrt{E_0^2 + R^2}$, with $R = A/N^\alpha + B/D^\beta$. The protocol and decision rule (lower cross-validated error and preference in at least 95\% of bootstrap samples) were written before the calculation.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Criterion & Linear & Quadratic \\
+\midrule
+RMSE of $\log L$, fitted data & 0.00755 & 0.01026 \\
+RMSE of $\log L$, cross-validation (10 folds, 5 repeats) & 0.00771 & 0.01063 \\
+Invariant part $E_0$ & 1.817 & 1.933 \\
+Bootstrap samples preferring the quadratic law & & 0\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The linear fit reproduces the published estimate $E_0 = 1.8172$, and $R/E_0$ ranges from 0.48 to 1.45. In nats the invariant and reference-dependent parts add linearly, as Rule MS requires, and an invariant part common to all reference forms exists.
+
+\paragraph{Limitation} Linearity is partly expected from the exact decomposition of cross-entropy. The test confirms Rule MS and the existence of an invariant part, not more. Stronger tests ask whether $C$ is invariant across genuinely different reference forms (P4), whether $M$ follows controlled changes of novelty, whether the regime dynamics hold in time series, and whether the core predicts out-of-sample behaviour on other datasets.
+
+\section{Canonical forms}\label{sec:canon}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{2.3cm}>{\raggedright}p{2.1cm}>{\raggedright}p{2.4cm}>{\raggedright}p{3.1cm}X@{}}
+\toprule
+Form & Reference form & $M$ & $C$ & Status \\
+\midrule
+Photon & Inertial frame & $pc = h\nu$ & $0$ & exact \\
+Two-photon composite & Lab frame & Vector sum of momenta times $c$ & $\sqrt{2E_1E_2(1-\cos\theta)}$ & exact \\
+Proton & Lab frame & $pc$ & $938.3$~MeV, about 99\% from confined motion & exact \\
+Black hole & Distant observer & $\approx 0$ at rest & $Mc^2$ & exact; A6 in theory \\
+Quantum measurement & Pointer basis & Amplitude orthogonal to the recorded outcome & Amplitude along the outcome; squared, the Born probability & model; pointer basis open \\
+Cell receiving a signal & Cell's prior over receptor states & KL surprise of the signal & Entropy of the signal & model \\
+Human attention task & Participant's internal model & Prediction error & Entropy of the stimulus stream & model \\
+Trained language model & The model & Reference-dependent loss $R$ & $E_0 \approx 1.82$ nats & model, tested once \\
+Social group & Shared expectations & Divergence from group norms & Entropy of the message & hypothesis \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For each form the boundary, channels and record are: photon, coupling to charges, absorption; two-photon composite, no mutual coupling, conservation from composition alone; proton, confinement radius, strong self-coupled channel; black hole, horizon, gravitational channel, growth of horizon area; quantum measurement, system--apparatus coupling, pointer state and its environmental copies; cell, membrane and receptors, receptor density as gain, phosphorylation and gene expression, feedback loops as memory; human attention, sensory interfaces, attentional gain, learning; language model, token interface, attention weights as gain, weights and activations; social group, membership cut-set, attention and trust as gain, norms and shared vocabulary.
+
+\section{Empirical programme and predictions}\label{sec:emp}
+
+Each test is to be preregistered: bridge rules, measure, candidate laws and decision rule are fixed before the data are analysed.
+
+\paragraph{Programme} Information forms: several datasets, including human cloze surprisal, molecular sequences and diffusion networks. Human attention: selective attention, task switching, working-memory stability, attentional blink, habituation and distraction under load, testing whether attention changes the gain of channels inside $R(A)$ at fixed membership and whether habituation follows the rise of $\rho$. Complex systems: shifts between conservation-dominated and motion-dominated regimes near transitions, measured as persistence against innovation, correlation structure against flux, and memory against adaptation. Physics: the entanglement test above.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{3.3cm}>{\raggedright}p{2.7cm}>{\raggedright}p{2.9cm}X@{}}
+\toprule
+Claim & Strongest rival & Distinguishing test & Evidence now \\
+\midrule
+$C$ invariant across reference forms & No irreducible part & P4 & Exact in physics; one information test \\
+Composition fixed by the measure & One universal law & Quadratic in amplitudes, additive in nats, same $C$ & Exact in physics; additive in nats; quadratic law in nats not supported \\
+Accessible reality determines dynamics & Unaccessed variables drive change & Adding an accessible form changes dynamics as predicted & Theorem; no direct data test \\
+Attention is channel gain & Resource model of attention & Uptake varies with gain at fixed budget & Corpus analysis \cite{PavlovaACF,PavlovaStudyII} \\
+Boundary capacity limits flow & Influence without coupling & Influence scales with interface capacity & Cut-set bound; physics \\
+Self-coupling generates retention & External storage only & P5 & Physical channels \\
+Gravity is a perceptual channel & Classical gravity & P6 & Not yet tested \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright}p{5.2cm}>{\raggedright}p{4.0cm}X@{}}
+\toprule
+No. & Prediction & Test & Refuted if \\
+\midrule
+P1 & The probability that the next output of a generative form is new falls as $1/(1+\rho)$ & Idea generation, model sampling, scientific vocabulary; against exponential and power laws & Another form predicts held-out data better in most domains \\
+P2 & Items with more conservation propagate shorter distances in information networks (L7) & Diffusion cascades; depth against item density & No negative relation after controls \\
+P3 & Remembered duration grows with retained structure, not clock time (L8) & Retrospective timing; event segmentation & No dependence at equal clock time \\
+P4 & The invariant part of loss on a fixed text is the same for humans and models (A3) & Cloze surprisal and several model families & Estimates converge to different values \\
+P5 & Self-coupled forms retain state after input stops, increasingly with self-coupling (L13) & Neural, recurrent-network and gene-circuit data & No dependence at comparable size \\
+P6 & Gravitationally interacting masses in superposition become entangled at the phase of Section~\ref{sec:phys} & Bose--Marletto--Vedral experiment & Null witness above about 0.1 rad \\
+P7 & New forms appear only where retention reaches release, preceded by critical slowing down (L14) & Cell-fate switches, norm formation, habit formation, self-assembly & Forms appear well below threshold or without slowing down \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Discussion}
+
+Most of the physical content of the core is interpretation: A2, L3, L4, L7 and L8 restate established relations in one grammar. The new content is of three kinds. First, structural results: conservation defined as the minimum over reference forms, which identifies rest energy and entropy (Theorem~\ref{thm:F1}); the measure selection rule with the local agreement of the two measures (Proposition~\ref{prop:local}); the regime equation and the condition for the birth of form (Propositions~\ref{prop:regime} and \ref{prop:birth}). Second, conceptual unification: interaction, perception and attention as one process with three aspects, and the inner side organised in levels. Third, risk: predictions P1 to P7, of which P6 follows from A4 alone and P1, P4, P5 and P7 test the core outside the domains from which it was built.
+
+\section{Limitations}
+
+\paragraph{Failed or unsupported predictions} Quadratic composition of the sides in nats was not supported by the pre-specified test of Section~\ref{sec:info}; this failure led to Rule MS. A general Bekenstein bound for every system has known counterexamples under some definitions of a system, so the area law is kept only where it is established.
+
+\paragraph{Rejected interpretations} That the field is the electromagnetic field (neutrinos, gluons and gravity are not electromagnetic). That attention is a finite resource captured and spent (capture adds resistance and reduces propagation \cite{PavlovaACF,PavlovaStudyII}). That perception belongs only to humans or to living forms (contradicts A4). That any collection of forms is a form (it lacks joint state and boundary). That one composition law serves every measure (fails in nats).
+
+\paragraph{Open problems} A single variational principle for physical and information dynamics; the quantum theory of gravity (with P6); the general holographic bound; a derivation of the pointer basis; operational measures for social forms; and the translation of the proved theorems of corpus v2.0 and v3.0 into the notation of this edition. The regime equation is a minimal model, and the applications to cells, attention, language models and groups are models or hypotheses until their variables are measured.
+
+\section{Conclusion}
+
+EF v4.0 states a theory in which forms are stable closures of motion within one field, every form has a relative side of motion and an invariant side of conservation, and interaction, perception and attention are one process. The edition adds no laws for their own sake. It makes the core formal, separates it from its physical and information bridges, derives conservation, measure choice, regime transitions and the birth of form, and exposes the theory to seven tests whose failure would count against it.
+
+\section*{Declarations}
+\paragraph{Funding} No external funding was received.
+\paragraph{Conflict of interest} The author may develop educational or applied materials based on this framework. Such materials are not evidence for the theory. The theoretical claims are offered for scholarly evaluation independently of any downstream application.
+\paragraph{Data and code availability} The test of Section~\ref{sec:info} uses publicly released data \cite{Besiroglu2024}; the analysis protocol and code are available from the author and in the deposit of this document.
+
+\appendix
+\section{Latin glossary}\label{app:latin}
+
+The Latin names are built from classical verb roots, so that each term reads as a dynamic: \emph{per-capio} ``to take through'', \emph{ad-tendo} ``to stretch toward'', \emph{de-formo}, \emph{in-formo}, \emph{trans-formo}, \emph{con-formo} ``to shape away, into, across, together''. A full check against Lewis and Short is pending.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright}p{4.6cm}>{\raggedright}p{4.6cm}X@{}}
+\toprule
+English & Latin & Analysis \\
+\midrule
+Field; primacy of the field & \emph{Campus}; \emph{Campus primus} & the first open space \\
+Channel & \emph{Canalis} & groove, channel \\
+Form; existence & \emph{Forma}; \emph{Exsistentia} & \emph{formo}; \emph{ex-sisto}, to step out \\
+Motion; conservation & \emph{Motus}; \emph{Conservatio} & \emph{moveo}; \emph{con-servo}, to hold together \\
+Interaction; perception; attention & \emph{Interactio}; \emph{Perceptio}; \emph{Attentio} & \emph{inter-ago}; \emph{per-capio}; \emph{ad-tendo} \\
+Inner side & \emph{Experientia} & \emph{ex-perior}, to go through and be changed \\
+Structure, information & \emph{Informatio} & \emph{in-formo}, form entered within \\
+Continuity; identity & \emph{Continuitas}; \emph{Constantia} & \emph{con-tineo}; \emph{con-sto} \\
+Deformation; transformation & \emph{Deformatio}; \emph{Transformatio} & \emph{de-formo}; \emph{trans-formo} \\
+Composite form; restoration & \emph{Conformatio}; \emph{Reformatio} & \emph{con-formo}; \emph{re-formo} \\
+Boundary; accessibility & \emph{Limes}; \emph{Accessus} & boundary path; \emph{ad-cedo} \\
+Accessible reality; environment & \emph{Ambitus perceptionis}; \emph{Circumstantia} & \emph{amb-eo} + \emph{per-capio}; \emph{circum-sto} \\
+Resistance; permeability & \emph{Resistentia}; \emph{Permeabilitas} & \emph{re-sisto}; \emph{per-meo} \\
+Proper time; angle; density & \emph{Tempus proprium}; \emph{Inclinatio formae}; \emph{Densitas} & \emph{in-clino}; \emph{densus} \\
+L1 to L5 & \emph{Complementum}; \emph{Relatio}; \emph{Motus clausus}; \emph{Totum servatur}; \emph{Perceptio mutua} & \emph{com-pleo}; \emph{re-fero}; \emph{claudo}; \emph{servo}; \emph{muto} \\
+L6 to L10 & \emph{Via minima}; \emph{Longinquitas}; \emph{Tempus conservationis}; \emph{Accessus}; \emph{In limite} & path; distance; time of holding; approach; at the boundary \\
+L11 to L14 & \emph{Vestigium}; \emph{Similitudo}; \emph{Retentio sui}; \emph{Genesis formae} & footprint; likeness; \emph{re-teneo}; birth of form \\
+Regimes; transitions; cycle & \emph{Aequilibrium}; \emph{Condensatio}, \emph{Dissipatio}; \emph{Circuitus formae} & \emph{aequus} + \emph{libra}; \emph{con-denso}, \emph{dis-sipo}; \emph{circum-eo} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{PavlovaCorpus} E. Pavlova, \emph{Emotional Field Theory (EF) v2.0: A formal theory of informational reality, density dynamics and distinguishability}, Zenodo, 2026. \doi{10.5281/zenodo.19924326}
+\bibitem{PavlovaV3} E. Pavlova, \emph{EF Foundations v3.0: Foundations of Informational Reality}, Zenodo, 2026. \doi{10.5281/zenodo.25114051}
+\bibitem{PavlovaACF} E. Pavlova, \emph{EF Attention Conductance Framework v1.0: A structural model of attention propagation in informational systems}, Zenodo, 2026. \doi{10.5281/zenodo.19984531}
+\bibitem{PavlovaDS} E. Pavlova, \emph{EF-Dynamical Systems v1.0: Attractors, loops, regime transitions, and recovery dynamics in Emotional Field Theory}, Zenodo, 2026. \doi{10.5281/zenodo.20123801}
+\bibitem{PavlovaStudyII} E. Pavlova, \emph{Study II: The Attention Layer of Informational Civilization v1.0}, Zenodo, 2026. \doi{10.5281/zenodo.20353423}
+\bibitem{Einstein1905} A. Einstein, Ist die Tr\"agheit eines K\"orpers von seinem Energieinhalt abh\"angig?, \emph{Annalen der Physik} 323 (1905) 639--641. \doi{10.1002/andp.19053231314}
+\bibitem{CoverThomas2006} T. M. Cover and J. A. Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley, 2006.
+\bibitem{Wootters1981} W. K. Wootters, Statistical distance and Hilbert space, \emph{Physical Review D} 23 (1981) 357--362. \doi{10.1103/PhysRevD.23.357}
+\bibitem{Kolmogorov1965} A. N. Kolmogorov, Three approaches to the quantitative definition of information, \emph{Problems of Information Transmission} 1 (1965) 1--7.
+\bibitem{Landauer1961} R. Landauer, Irreversibility and heat generation in the computing process, \emph{IBM Journal of Research and Development} 5 (1961) 183--191. \doi{10.1147/rd.53.0183}
+\bibitem{Brillouin1953} L. Brillouin, The negentropy principle of information, \emph{Journal of Applied Physics} 24 (1953) 1152--1163. \doi{10.1063/1.1721463}
+\bibitem{Blackwell1953} D. Blackwell, Equivalent comparisons of experiments, \emph{Annals of Mathematical Statistics} 24 (1953) 265--272. \doi{10.1214/aoms/1177729032}
+\bibitem{Wilson1971} K. G. Wilson, Renormalization group and critical phenomena. I, \emph{Physical Review B} 4 (1971) 3174--3183. \doi{10.1103/PhysRevB.4.3174}
+\bibitem{Castellano2009} C. Castellano, S. Fortunato and V. Loreto, Statistical physics of social dynamics, \emph{Reviews of Modern Physics} 81 (2009) 591--646. \doi{10.1103/RevModPhys.81.591}
+\bibitem{Jeans1902} J. H. Jeans, The stability of a spherical nebula, \emph{Philosophical Transactions of the Royal Society A} 199 (1902) 1--53. \doi{10.1098/rsta.1902.0012}
+\bibitem{Centola2018} D. Centola, J. Becker, D. Brackbill and A. Baronchelli, Experimental evidence for tipping points in social convention, \emph{Science} 360 (2018) 1116--1119. \doi{10.1126/science.aas8827}
+\bibitem{Scheffer2009} M. Scheffer et al., Early-warning signals for critical transitions, \emph{Nature} 461 (2009) 53--59. \doi{10.1038/nature08227}
+\bibitem{Zurek2003} W. H. Zurek, Decoherence, einselection, and the quantum origins of the classical, \emph{Reviews of Modern Physics} 75 (2003) 715--775. \doi{10.1103/RevModPhys.75.715}
+\bibitem{Almheiri2019} A. Almheiri, N. Engelhardt, D. Marolf and H. Maxfield, The entropy of bulk quantum fields and the entanglement wedge of an evaporating black hole, \emph{Journal of High Energy Physics} 2019 (2019) 063. \doi{10.1007/JHEP12(2019)063}
+\bibitem{Almheiri2020} A. Almheiri, T. Hartman, J. Maldacena, E. Shaghoulian and A. Tajdini, Replica wormholes and the entropy of Hawking radiation, \emph{Journal of High Energy Physics} 2020 (2020) 013. \doi{10.1007/JHEP05(2020)013}
+\bibitem{GW170817} B. P. Abbott et al., GW170817: Observation of gravitational waves from a binary neutron star inspiral, \emph{Physical Review Letters} 119 (2017) 161101. \doi{10.1103/PhysRevLett.119.161101}
+\bibitem{Yukawa1935} H. Yukawa, On the interaction of elementary particles. I, \emph{Proceedings of the Physico-Mathematical Society of Japan} 17 (1935) 48--57. DOI:~\href{https://doi.org/10.11429/ppmsj1919.17.0_48}{10.11429/ppmsj1919.17.0\_48}
+\bibitem{London1935} F. London and H. London, The electromagnetic equations of the supraconductor, \emph{Proceedings of the Royal Society A} 149 (1935) 71--88. \doi{10.1098/rspa.1935.0048}
+\bibitem{Anderson1963} P. W. Anderson, Plasmons, gauge invariance, and mass, \emph{Physical Review} 130 (1963) 439--442. \doi{10.1103/PhysRev.130.439}
+\bibitem{DebyeHuckel1923} P. Debye and E. H\"uckel, Zur Theorie der Elektrolyte, \emph{Physikalische Zeitschrift} 24 (1923) 185--206.
+\bibitem{LiebRobinson1972} E. H. Lieb and D. W. Robinson, The finite group velocity of quantum spin systems, \emph{Communications in Mathematical Physics} 28 (1972) 251--257. \doi{10.1007/BF01645779}
+\bibitem{Bekenstein1973} J. D. Bekenstein, Black holes and entropy, \emph{Physical Review D} 7 (1973) 2333--2346. \doi{10.1103/PhysRevD.7.2333}
+\bibitem{Hawking1975} S. W. Hawking, Particle creation by black holes, \emph{Communications in Mathematical Physics} 43 (1975) 199--220. \doi{10.1007/BF02345020}
+\bibitem{Hastings2007} M. B. Hastings, An area law for one-dimensional quantum systems, \emph{Journal of Statistical Mechanics} (2007) P08024. \doi{10.1088/1742-5468/2007/08/P08024}
+\bibitem{Shapiro1964} I. I. Shapiro, Fourth test of general relativity, \emph{Physical Review Letters} 13 (1964) 789--791. \doi{10.1103/PhysRevLett.13.789}
+\bibitem{Bose2017} S. Bose et al., Spin entanglement witness for quantum gravity, \emph{Physical Review Letters} 119 (2017) 240401. \doi{10.1103/PhysRevLett.119.240401}
+\bibitem{MarlettoVedral2017} C. Marletto and V. Vedral, Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity, \emph{Physical Review Letters} 119 (2017) 240402. \doi{10.1103/PhysRevLett.119.240402}
+\bibitem{Hoffmann2022} J. Hoffmann et al., Training compute-optimal large language models, arXiv:2203.15556, 2022.
+\bibitem{Besiroglu2024} T. Besiroglu, E. Erdil, M. Barnett and J. You, Chinchilla scaling: A replication attempt, arXiv:2404.10102, 2024.
+\end{thebibliography}
+
+\end{document}

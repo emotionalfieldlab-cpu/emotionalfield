@@ -1,0 +1,47 @@
+---
+permalink: "/publications/theory-of-form/index.html"
+layout: base.njk
+key: publications/theory-of-form
+here: publications
+lang: en
+citation: v4
+eleventyComputed:
+  title: "{{ ef.v4record.title }} · Zenodo preprint · EF"
+  description: "{{ ef.ld.abstractV4 | trunc(155) }}"
+---
+{%- set ui = ef.s.ui.en -%}{%- set r = ef.v4record -%}{%- set v = ef.v4 -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [ef.ld.coreWork, ef.ld.person] } | json | safe }}</script>
+<section class="ph pub-ph"><div class="wrap">
+<p class="eyebrow"><a href="{{ 'publications' | url('en') }}">{{ ef.s.v4.en.nav.publications }}</a> · {{ ui.pub_eyebrow }}</p>
+<h1>{{ r.title }}</h1>
+<p class="lead">{{ r.subtitle }}</p>
+<p class="meta-line">{% for c in r.creators %}<a href="{{ 'about' | url('en') }}">Elena Pavlova</a> · {{ c.affiliation }} · <a href="https://orcid.org/{{ c.orcid }}">ORCID {{ c.orcid }}</a>{% endfor %}</p>
+<div class="acts"><a class="btn" href="{{ r.pdf }}">PDF ↗</a><a class="more" href="/theory/">Read on this site →</a><a class="more" href="https://doi.org/{{ r.doi }}">DOI {{ r.doi }} ↗</a></div>
+</div></section>
+<section class="doc"><div class="wrap"><div class="prose">
+<div class="facts">
+<div><b>{{ ui.published }}</b><span>19 December 2026 · {{ ui.version }} {{ r.version }}</span></div>
+<div><b>{{ ui.type }}</b><span>{{ ui.type_v }}</span></div>
+<div><b>DOI</b><span><a href="https://doi.org/{{ r.doi }}">{{ r.doi }}</a></span></div>
+<div><b>{{ ui.concept_doi }}</b><span><a href="https://doi.org/{{ r.concept_doi }}">{{ r.concept_doi }}</a></span></div>
+<div><b>{{ ui.licence }}</b><span><a href="{{ r.license_url }}" rel="license">{{ r.license }}</a></span></div>
+<div><b>{{ ui.files }}</b><span><a href="{{ r.pdf }}">EF_v4_0_Core_Theory_of_Form.pdf</a> ({{ r.pages }} pages)<br>LaTeX source and class, with the protocol, code and results of the data test (ZIP): <a href="{{ r.record_url }}">Zenodo record</a></span></div>
+<div><b>Related</b><span>{{ v.meta.related | safe }}</span></div>
+</div>
+<h2 id="abstract">{{ ui.abstract }}</h2>
+<div class="abstract">{{ v.abstract | safe }}</div>
+<p class="src plain">Abstract verbatim from the manuscript. <a href="{{ r.record_url }}">{{ ui.record }} ↗</a></p>
+<h2 id="keywords">{{ ui.keywords }}</h2>
+<p class="kw">{{ v.meta.keywords | join(' · ') }}</p>
+{%- set citation = "Pavlova, E. (2026). " + r.title + " (Version " + r.version + ") [Preprint]. Zenodo. https://doi.org/" + r.doi -%}
+<div class="citebox" data-ef-cite>
+<p class="kicker">{{ ui.cite_h }}</p>
+<p class="cite-text" data-copy-source="cite">{{ citation }}</p>
+<p class="cite-link"><span class="k">{{ ui.permalink }}</span> <a href="https://doi.org/{{ r.doi }}" data-copy-source="link">https://doi.org/{{ r.doi }}</a></p>
+<p class="cite-acts"><button type="button" class="cbtn" data-copy="link" data-event="copy_link">{{ ui.copy_link }}</button><button type="button" class="cbtn" data-copy="cite" data-event="copy_citation">{{ ui.copy_cite }}</button><span class="copied" role="status" aria-live="polite" data-ok="{{ ui.copied }}"></span></p>
+</div>
+<h2 id="ai">AI assistance</h2>
+<p>{{ r.ai_statement }}</p>
+<h2 id="read">{{ ui.read_site }}</h2>
+<div class="arch">{% for k in ['theory', 'laws', 'predictions', 'glossary'] %}<a class="row" href="{{ k | url('en') }}"><span class="lat">{{ ef.s.v4.en.nav[k] }}</span><span class="txt">{{ ef.s.v4.en.pages[k].description | trunc(110) }}</span><span class="anc">→</span></a>{% endfor %}</div>
+</div></div></section>
