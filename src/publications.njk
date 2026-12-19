@@ -11,13 +11,18 @@ eleventyComputed:
 {%- set person = ef.ld.person -%}{%- set foundationsWork = ef.ld.foundationsWork -%}
 {%- set ui = ef.s.ui[lang] -%}
 {%- set items = [] -%}
-{%- for g in ef.pubs.groups %}{% for it in g.items %}{% set items = (items.push({ "@type": "ListItem", "position": items.length + 1, "item": ({ "@id": ef.ld.foundationsWork["@id"] } if g.id == "canon" else { "@type": "ScholarlyArticle", "name": it.title, "author": { "@id": ef.ld.authorId }, "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": it.doi }, "url": "https://doi.org/" + it.doi, "version": (it.version or "") }) }), items) %}{% endfor %}{% endfor -%}
-<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [person, { "@type": "ItemList", "name": "EF publications", "itemListElement": items }] } | json | safe }}</script>
+{%- for g in ef.pubs.groups %}{% for it in g.items %}{% set items = (items.push({ "@type": "ListItem", "position": items.length + 1, "item": ({ "@id": ef.ld.coreWork["@id"] } if g.id == "core" else ({ "@id": ef.ld.foundationsWork["@id"] } if g.id == "foundations-v3" else { "@type": "ScholarlyArticle", "name": it.title, "author": { "@id": ef.ld.authorId }, "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": it.doi }, "url": "https://doi.org/" + it.doi, "version": (it.version or "") })) }), items) %}{% endfor %}{% endfor -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": [person, ef.ld.coreWork, ef.ld.foundationsWork, { "@type": "ItemList", "name": "EF publications", "itemListElement": items }] } | json | safe }}</script>
 {% include "header.njk" %}
 <section class="doc"><div class="wrap"><div class="prose wide">
 {%- for g in ef.pubs.groups %}
 {%- set rows %}
-{%- if g.id == 'canon' %}{% set it = g.items[0] %}
+{%- if g.id == 'core' %}{% set it = g.items[0] %}
+<div class="pub main card current"><a class="t" href="/publications/theory-of-form/">{{ it.title }}</a>
+<span class="d">v4.0 · 2026-12-19 · DOI {{ it.doi }}</span>
+<span class="d">{{ ui.concept_doi }}: <a href="https://doi.org/{{ it.concept_doi }}">{{ it.concept_doi }}</a></span>
+<span class="eds"><a href="/theory/">Read on this site →</a><a href="/publications/theory-of-form/#abstract">{{ ui.abstract }} →</a><a href="https://doi.org/{{ it.doi }}">DOI ↗</a><a href="{{ it.files.en }}">PDF ↗</a></span></div>
+{%- elif g.id == 'foundations-v3' %}{% set it = g.items[0] %}
 <div class="pub main card"><a class="t" href="/publications/foundations-v3/">{{ it.title }}</a>
 <span class="d">v3.0 · 2026-12-12 · DOI {{ it.doi }}</span>
 <span class="d">{{ ui.concept_doi }}: <a href="https://doi.org/{{ it.concept_doi }}">{{ it.concept_doi }}</a></span>

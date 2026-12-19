@@ -1,0 +1,31 @@
+---
+permalink: "/glossary/index.html"
+layout: base.njk
+key: glossary
+lang: en
+math: true
+eleventyComputed:
+  title: "{{ ef.s.v4.en.pages.glossary.title }}"
+  description: "{{ ef.s.v4.en.pages.glossary.description }}"
+---
+{%- set v = ef.v4 -%}{%- set g = ef.s.v4.en.glossary_sections -%}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "DefinedTermSet", "@id": ef.base + "/glossary/#set", "name": "EF v4.0 glossary", "url": key | abs(lang), "inLanguage": "en", "isBasedOn": "https://doi.org/" + ef.v4doi } | json | safe }}</script>
+{% include "header-v4.njk" %}
+<section class="doc"><div class="wrap grid">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol>
+<li><a href="#primitives">{{ g.primitives }}</a></li><li><a href="#axioms">{{ g.axioms }}</a></li><li><a href="#definitions">{{ g.definitions }}</a></li><li><a href="#levels">{{ g.levels }}</a></li><li><a href="#latin">{{ g.latin }}</a></li></ol></nav>
+<div class="prose wide">
+<p class="src">{{ ef.s.v4.en.verbatim }}2, §3.2 and Appendix A. <a href="https://doi.org/{{ ef.v4doi }}">DOI {{ ef.v4doi }}</a></p>
+<h2 id="primitives">{{ g.primitives }}</h2>
+<dl class="terms">{% for r in v.primitives.rows %}<div><dt>{{ r[0] | safe }}</dt><dd>{{ r[1] | safe }}</dd></div>{% endfor %}</dl>
+<h2 id="axioms">{{ g.axioms }}</h2>
+<dl class="terms ax">{% for a in v.axioms %}<div id="g-{{ a.id }}"><dt>{{ a.name | safe }}</dt><dd>{{ a.html | safe }}</dd></div>{% endfor %}</dl>
+<h2 id="definitions">{{ g.definitions }}</h2>
+<dl class="terms defs">{% for r in v.definitions.rows %}<div id="{{ r[0] | lower }}"><dt><span class="tn">{{ r[0] }}</span>{{ r[1] | safe }}</dt><dd>{{ r[2] | safe }}</dd></div>{% endfor %}</dl>
+<h2 id="levels">{{ g.levels }}</h2>
+{{ v.levels.html | safe }}
+<h2 id="latin">{{ g.latin }}</h2>
+{{ v.section('A').html | safe }}
+<p class="note">Glossary of EF Foundations v3.0 (75 concepts): <a href="{{ 'concepts' | url(lang) }}">Concepts (v3.0)</a>.</p>
+</div>
+</div></section>

@@ -1,8 +1,8 @@
 {
   "name": "emotionalfield-site",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "emotionalfield.org: EF Foundations v3.0 site (Eleventy). Content in content/, data in src/_data, templates in src/*.njk and src/_includes, styles in src/assets.",
+  "description": "emotionalfield.org: EF v4.0 The Theory of Form, with EF Foundations v3.0 as the earlier edition (Eleventy). Content in content/, data in src/_data, templates in src/*.njk and src/_includes, styles in src/assets.",
   "type": "module",
   "scripts": {
     "build": "eleventy",

@@ -15,7 +15,7 @@ const errors = []; const err = (f, m) => errors.push(`${path.relative(OUT, f)}: 
 
 const ef = siteData();
 const ids = {};
-const GLOBAL_IDS = new Set([ef.ld.person['@id'], ef.ld.foundationsWork['@id'], ef.ld.website['@id']].filter(Boolean));
+const GLOBAL_IDS = new Set([ef.ld.person['@id'], ef.ld.foundationsWork['@id'], ef.ld.coreWork['@id'], ef.ld.website['@id']].filter(Boolean));
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<span class="katex[\s\S]*?<\/span><\/span><\/span>/g, '');
 for (const f of html) {
   const h = fs.readFileSync(f, 'utf8');

@@ -1,41 +1,194 @@
 {
-  "_source": "EF Master System / PUBLICATION_REGISTER, read 2026-12-12 09:30 UTC. Fields copied: ID, title, DOI used in PDF, publication status. Foundations v3.0 is NOT yet a row in PUBLICATION_REGISTER; its entry below comes from the Zenodo record 25114051 (ef-infrastructure/audit/zenodo_record_25114051.json) and must be added to the register before release.",
-  "groups": [
-    {"id": "canon", "en": "Current canon", "ru": "Действующий канон",
-     "note_en": "The current scientific foundation of EF. All new materials cite this work.",
-     "note_ru": "Действующее научное основание EF. Все новые материалы ссылаются на эту работу.",
-     "items": [
-      {"id": "FOUNDATIONS-V3", "register": false, "title": "EF Foundations v3.0: Foundations of Informational Reality", "version": "3.0", "date": "2026-12-12", "doi": "10.5281/zenodo.25114051", "concept_doi": "10.5281/zenodo.25114050",
-       "files": {"en": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf", "ru": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_RU.pdf"}}
-     ]},
-    {"id": "corrections", "en": "Corrections and current editions of the v2.0 branch", "ru": "Поправки и текущие редакции ветви v2.0",
-     "note_en": "Errata to the v2.0 corpus and corrected editions published in December 2026.",
-     "note_ru": "Поправки к корпусу v2.0 и исправленные редакции, опубликованные в декабре 2026.",
-     "items": [
-      {"id": "ERRATA", "title": "EF Errata v1.0", "version": "1.0", "date": "2026-12-11", "doi": "10.5281/zenodo.25096068"},
-      {"id": "STUDY-I-V21", "title": "Study I: Macro Dynamics of Informational Civilization v2.1", "version": "2.1", "date": "2026-12-11", "doi": "10.5281/zenodo.25096995", "branch": "v2.0"}
-     ]},
-    {"id": "historical", "en": "Historical models: EF v2.0", "ru": "Исторические модели: EF v2.0",
-     "note_en": "Published 2026. Kept in their original versions as EF v2.0 models; corrections are in EF Errata v1.0. Not a foundation for new materials without checking against the transition table (Appendix B).",
-     "note_ru": "Опубликованы в 2026. Сохраняются в исходных редакциях как модели EF v2.0; поправки содержатся в EF Errata v1.0. Не служат основанием новых материалов без проверки по таблице перехода (Приложение Б).",
-     "items": [
-      {"id": "CORPUS", "title": "Emotional Field Theory v2.0 (corpus)", "version": "2.0", "doi": "10.5281/zenodo.19924326"},
-      {"id": "ATT", "title": "Attention Conductance Framework v1.0", "version": "1.0", "doi": "10.5281/zenodo.19984531"},
-      {"id": "TOPO", "title": "Topological Foundations v1.0", "version": "1.0", "doi": "10.5281/zenodo.20117981"},
-      {"id": "DYN", "title": "Dynamical Systems v1.0", "version": "1.0", "doi": "10.5281/zenodo.20123801"},
-      {"id": "MANIFESTO", "title": "Attention Architecture Core Manifesto v1.0", "version": "1.0", "doi": "10.5281/zenodo.20160584"},
-      {"id": "B3", "title": "Two-Channel Resistance v1.0", "version": "1.0", "doi": "10.5281/zenodo.20234276", "check": "DOI pair; type to be verified"},
-      {"id": "C1", "title": "Emotion Dynamics v1.0", "version": "1.0", "doi": "10.5281/zenodo.20228119", "check": "DOI pair; type to be verified"},
-      {"id": "C2", "title": "Informational Paralysis v1.0", "version": "1.0", "doi": "10.5281/zenodo.20233108", "check": "DOI pair; type to be verified"},
-      {"id": "C3", "title": "Relational Fields v1.0", "version": "1.0", "doi": "10.5281/zenodo.20234594", "check": "DOI pair; type to be verified"},
-      {"id": "C4", "title": "Informational Abundance v1.0", "version": "1.0", "doi": "10.5281/zenodo.20236816", "check": "DOI pair; type to be verified"},
-      {"id": "C5", "title": "Perceptual Development v1.0", "version": "1.0", "doi": "10.5281/zenodo.20256917", "check": "DOI pair; type to be verified"},
-      {"id": "STUDY-I", "title": "Study I: Macro Dynamics v2.0", "version": "2.0", "doi": "10.5281/zenodo.20304402", "superseded_by": "STUDY-I-V21"},
-      {"id": "STUDY-II", "title": "Study II: Attention Layer v1.0", "version": "1.0", "doi": "10.5281/zenodo.20353423", "check": "DOI requires online check"},
-      {"id": "STUDY-III", "title": "Study III: Agent Layer v1.0", "version": "1.0", "doi": "10.5281/zenodo.20353677"},
-      {"id": "STUDY-IV", "title": "Study IV: Civilizational Failure Modes v1.0", "version": "1.0", "doi": "10.5281/zenodo.20354091"},
-      {"id": "STUDY-V", "title": "Study V: Civilizational Recovery Logic v1.0", "version": "1.0", "doi": "10.5281/zenodo.20354300"},
-      {"id": "SSRN", "title": "Conductance Over Capture: A Structural Model of Attention Propagation in Informational Systems", "version": "preprint", "date": "2026-05-25", "doi": "10.2139/ssrn.6744478", "note_en": "SSRN preprint, not peer reviewed", "note_ru": "Препринт SSRN, без рецензирования"}
-     ]}
-  ]
+ "_source": "EF Master System / PUBLICATION_REGISTER, read 2026-12-12 09:30 UTC, with EF v4.0 (Zenodo 25416076, 19.12.2026) added from the record and the LaTeX source. EF v4.0 and Foundations v3.0 must be rows of PUBLICATION_REGISTER; add them there if they are not yet.",
+ "groups": [
+  {
+   "id": "core",
+   "en": "Current core",
+   "ru": "Действующее ядро",
+   "note_en": "The core of Emotional Field Theory, restated as a theory of form. The v2.0 corpus and EF Foundations v3.0 remain unchanged.",
+   "note_ru": "Ядро теории эмоционального поля в редакции теории формы. Корпус v2.0 и EF Foundations v3.0 остаются без изменений.",
+   "items": [
+    {
+     "id": "CORE-V4",
+     "register": false,
+     "title": "EF v4.0: The Theory of Form",
+     "version": "4.0",
+     "date": "2026-12-19",
+     "doi": "10.5281/zenodo.25416076",
+     "concept_doi": "10.5281/zenodo.25416075",
+     "files": {
+      "en": "https://zenodo.org/records/25416076/files/EF_v4_0_Core_Theory_of_Form.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "foundations-v3",
+   "en": "EF Foundations v3.0",
+   "ru": "EF Foundations v3.0",
+   "note_en": "The previous edition of the core. It remains published and unchanged; EF v4.0 is a new edition, not a correction of it.",
+   "note_ru": "Предыдущая редакция ядра. Остаётся опубликованной без изменений; EF v4.0 является новой редакцией, а не поправкой к ней.",
+   "items": [
+    {
+     "id": "FOUNDATIONS-V3",
+     "register": false,
+     "title": "EF Foundations v3.0: Foundations of Informational Reality",
+     "version": "3.0",
+     "date": "2026-12-12",
+     "doi": "10.5281/zenodo.25114051",
+     "concept_doi": "10.5281/zenodo.25114050",
+     "files": {
+      "en": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf",
+      "ru": "https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_RU.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "corrections",
+   "en": "Corrections and current editions of the v2.0 branch",
+   "ru": "Поправки и текущие редакции ветви v2.0",
+   "note_en": "Errata to the v2.0 corpus and corrected editions published in December 2026.",
+   "note_ru": "Поправки к корпусу v2.0 и исправленные редакции, опубликованные в декабре 2026.",
+   "items": [
+    {
+     "id": "ERRATA",
+     "title": "EF Errata v1.0",
+     "version": "1.0",
+     "date": "2026-12-11",
+     "doi": "10.5281/zenodo.25096068"
+    },
+    {
+     "id": "STUDY-I-V21",
+     "title": "Study I: Macro Dynamics of Informational Civilization v2.1",
+     "version": "2.1",
+     "date": "2026-12-11",
+     "doi": "10.5281/zenodo.25096995",
+     "branch": "v2.0"
+    }
+   ]
+  },
+  {
+   "id": "historical",
+   "en": "Historical models: EF v2.0",
+   "ru": "Исторические модели: EF v2.0",
+   "note_en": "Published 2026. Kept in their original versions as EF v2.0 models; corrections are in EF Errata v1.0. Not a foundation for new materials without checking against the transition table (Appendix B).",
+   "note_ru": "Опубликованы в 2026. Сохраняются в исходных редакциях как модели EF v2.0; поправки содержатся в EF Errata v1.0. Не служат основанием новых материалов без проверки по таблице перехода (Приложение Б).",
+   "items": [
+    {
+     "id": "CORPUS",
+     "title": "Emotional Field Theory v2.0 (corpus)",
+     "version": "2.0",
+     "doi": "10.5281/zenodo.19924326"
+    },
+    {
+     "id": "ATT",
+     "title": "Attention Conductance Framework v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.19984531"
+    },
+    {
+     "id": "TOPO",
+     "title": "Topological Foundations v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20117981"
+    },
+    {
+     "id": "DYN",
+     "title": "Dynamical Systems v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20123801"
+    },
+    {
+     "id": "MANIFESTO",
+     "title": "Attention Architecture Core Manifesto v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20160584"
+    },
+    {
+     "id": "B3",
+     "title": "Two-Channel Resistance v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20234276",
+     "check": "DOI pair; type to be verified"
+    },
+    {
+     "id": "C1",
+     "title": "Emotion Dynamics v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20228119",
+     "check": "DOI pair; type to be verified"
+    },
+    {
+     "id": "C2",
+     "title": "Informational Paralysis v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20233108",
+     "check": "DOI pair; type to be verified"
+    },
+    {
+     "id": "C3",
+     "title": "Relational Fields v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20234594",
+     "check": "DOI pair; type to be verified"
+    },
+    {
+     "id": "C4",
+     "title": "Informational Abundance v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20236816",
+     "check": "DOI pair; type to be verified"
+    },
+    {
+     "id": "C5",
+     "title": "Perceptual Development v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20256917",
+     "check": "DOI pair; type to be verified"
+    },
+    {
+     "id": "STUDY-I",
+     "title": "Study I: Macro Dynamics v2.0",
+     "version": "2.0",
+     "doi": "10.5281/zenodo.20304402",
+     "superseded_by": "STUDY-I-V21"
+    },
+    {
+     "id": "STUDY-II",
+     "title": "Study II: Attention Layer v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20353423",
+     "check": "DOI requires online check"
+    },
+    {
+     "id": "STUDY-III",
+     "title": "Study III: Agent Layer v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20353677"
+    },
+    {
+     "id": "STUDY-IV",
+     "title": "Study IV: Civilizational Failure Modes v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20354091"
+    },
+    {
+     "id": "STUDY-V",
+     "title": "Study V: Civilizational Recovery Logic v1.0",
+     "version": "1.0",
+     "doi": "10.5281/zenodo.20354300"
+    },
+    {
+     "id": "SSRN",
+     "title": "Conductance Over Capture: A Structural Model of Attention Propagation in Informational Systems",
+     "version": "preprint",
+     "date": "2026-05-25",
+     "doi": "10.2139/ssrn.6744478",
+     "note_en": "SSRN preprint, not peer reviewed",
+     "note_ru": "Препринт SSRN, без рецензирования"
+    }
+   ]
+  }
+ ]
 }
