@@ -1,23 +1,24 @@
 # Emotional Field Theory (EF)
 
-> EF is a theory by Elena Pavlova (ORCID 0009-0008-0372-166X). The current core is EF v4.0: The Theory of Form (19 December 2026), DOI 10.5281/zenodo.25416076; concept DOI 10.5281/zenodo.25416075. The v2.0 corpus and EF Foundations v3.0 (DOI 10.5281/zenodo.25114051) remain published and unchanged.
+> EF is a theory by Elena Pavlova (ORCID 0009-0008-0372-166X). The current core is EF v5.0: Emotional Field Theory (EF): Foundations of the Structural Organization of Reality. The Canonical Core and the Twelve Laws of Interaction of Forms (21 December 2026), DOI 10.5281/zenodo.25477785. EF v4.0 (DOI 10.5281/zenodo.25416076), EF Foundations v3.0 (DOI 10.5281/zenodo.25114051) and the v2.0 corpus (DOI 10.5281/zenodo.19924326) remain published and unchanged.
 
-EF v4.0 states the core as a theory of form in five layers: a minimal core (seven primitives, axioms A0 to A6, definitions D1 to D13), formal mathematics and dynamics, a physical bridge, an information bridge and canonical forms. Every form has a side of motion M, relative to a reference form, and a side of conservation C, invariant for all reference forms. Interaction, perception and attention are one process with three aspects (coupling, record, gain). Each statement in the text carries its status: axiom or definition, theorem or proposition, established external result, model, interpretation, hypothesis or open problem. The general claim of scale invariance for every class of form (L12) is a hypothesis.
+Emotional Field Theory (EF) proposes a unified structural architecture for the organization and reorganization of forms. Its ontological foundation is a single field (Campus) with two fundamental properties: motion (Motus) and conservation (Conservatio). Rate of change (Velocitas) and structural density (Densitas) characterize their interrelated expression in particular configurations. Information (Informatio) is the internal organization of a form, and time (Tempus) is the order of changes. Twelve laws of interaction of forms integrate the conditions, course, outcomes and consequences of interactions into a recursive mechanism. This paper records the conceptual core of EF, defines its terminology and specifies its scope. The universality of the proposed architecture is a research hypothesis; quantitative formalization and cross-domain empirical validation remain distinct tasks. The paper also situates EF in relevant scientific literature and specifies a preliminary operational research programme. 
 
-## Current core: EF v4.0 (verbatim, English)
-- [The Theory of Form, full text](https://emotionalfield.org/theory/): all sections, equations, tables and references of the preprint
-- [Universal laws](https://emotionalfield.org/laws/): L1 to L14 with Latin names
-- [Predictions and tests](https://emotionalfield.org/predictions/): P1 to P7, claim ledger, first test on existing data, failures and rejected interpretations
-- [Glossary](https://emotionalfield.org/glossary/): primitives, axioms, definitions, levels of the inner side, Latin glossary
-- [Publication record](https://emotionalfield.org/publications/theory-of-form/): abstract, citation, files
-- [PDF](https://zenodo.org/records/25416076/files/EF_v4_0_Core_Theory_of_Form.pdf)
+## Current core: EF v5.0
+- [Full text, English](https://emotionalfield.org/theory/v5/)
+- [Twelve laws](https://emotionalfield.org/laws/v5/)
+- [Glossary](https://emotionalfield.org/glossary/v5/)
+- [Research hypotheses H1 to H3](https://emotionalfield.org/research/): proposals, not results
+- [Publication record](https://emotionalfield.org/publications/structural-organization/), [PDF English](https://emotionalfield.org/publications/structural-organization/EF_v5_0_Structural_Organization_of_Reality_EN.pdf), [PDF Russian](https://emotionalfield.org/publications/structural-organization/EF_v5_0_Structural_Organization_of_Reality_RU.pdf)
 
-## Previous edition: EF Foundations v3.0
-- [Foundations](https://emotionalfield.org/foundations/), [Leges Interactionis](https://emotionalfield.org/principles/), [Research](https://emotionalfield.org/research/), [Concepts](https://emotionalfield.org/concepts/) (75 concepts)
-- [EF Foundations v3.0, English PDF](https://zenodo.org/records/25114051/files/EF_Foundations_v3_0_EN.pdf)
+## Science Art and books
+- [Science Art](https://emotionalfield.org/science-art/): twelve calculated sheets; illustrations, not evidence for EF
+- [EF Editions](https://emotionalfield.org/editions/): nine books, in preparation
 
-## Publications
-- [Publications](https://emotionalfield.org/publications/) and [publications.json](https://emotionalfield.org/publications.json)
-
-## Optional
+## Previous editions, unchanged
+- EF v4.0: [text](https://emotionalfield.org/theory/), [fourteen laws](https://emotionalfield.org/laws/), [predictions](https://emotionalfield.org/predictions/), [glossary](https://emotionalfield.org/glossary/)
+- EF Foundations v3.0: [Foundations](https://emotionalfield.org/foundations/), [Leges Interactionis](https://emotionalfield.org/principles/), [Research](https://emotionalfield.org/history/ef-v3/research/), [Concepts](https://emotionalfield.org/concepts/)
 - [EF v2.0, historical branch](https://emotionalfield.org/history/)
+
+## Register
+- [Publications](https://emotionalfield.org/publications/), [publications.json](https://emotionalfield.org/publications.json)
