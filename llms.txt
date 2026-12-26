@@ -11,9 +11,36 @@ Emotional Field Theory (EF) proposes a unified structural architecture for the o
 - [Research hypotheses H1 to H3](https://emotionalfield.org/research/): proposals, not results
 - [Publication record](https://emotionalfield.org/publications/structural-organization/), [PDF English](https://emotionalfield.org/publications/structural-organization/EF_v5_0_Structural_Organization_of_Reality_EN.pdf), [PDF Russian](https://emotionalfield.org/publications/structural-organization/EF_v5_0_Structural_Organization_of_Reality_RU.pdf)
 
-## Science Art and books
+## Book: STRUCTURA. Nova Editio. The Architecture of Reality
+Elena Pavlova, 21 December 2026, DOI 10.5281/zenodo.25477777, CC BY-NC-ND 4.0. STRUCTURA develops the conceptual and research architecture of EF. The universality of the proposed architecture remains a research hypothesis. Computational models illustrate specific structural relations and do not in themselves constitute empirical validation of the universality of EF.
+- [Full text, English](https://emotionalfield.org/en/books/structura/), [full text, Russian](https://emotionalfield.org/ru/books/structura/)
+- [PROLOGUS](https://emotionalfield.org/en/books/structura/prologus/): The Architecture of What Exists
+- [CAMPUS](https://emotionalfield.org/en/books/structura/campus/): The single field
+- [MOTUS](https://emotionalfield.org/en/books/structura/motus/): Motion as the basis of organization
+- [DENSITAS](https://emotionalfield.org/en/books/structura/densitas/): The density of organization
+- [VELOCITAS](https://emotionalfield.org/en/books/structura/velocitas/): Velocity and the dynamic organization of density
+- [CONFIGURATIO](https://emotionalfield.org/en/books/structura/configuratio/): The geometry of intersections and the emergence of configuration
+- [FORMA](https://emotionalfield.org/en/books/structura/forma/): Organization, wholeness and distinctness
+- [CONSERVATIO](https://emotionalfield.org/en/books/structura/conservatio/): The conservation of organization
+- [TRANSFORMATIO](https://emotionalfield.org/en/books/structura/transformatio/): The mechanics of changing form
+- [TRANSMISSIO](https://emotionalfield.org/en/books/structura/transmissio/): The transmission of organization
+- [PERCEPTIO](https://emotionalfield.org/en/books/structura/perceptio/): Interaction as the ground of perception
+- [ATTENTIO](https://emotionalfield.org/en/books/structura/attentio/): The architecture of attention
+- [TEMPUS](https://emotionalfield.org/en/books/structura/tempus/): Tempo, sequence and the geometry of change
+- [RESONANTIA](https://emotionalfield.org/en/books/structura/resonantia/): Structural correspondence and the architecture of joint dynamics
+- [UNITAS](https://emotionalfield.org/en/books/structura/unitas/): The whole architecture of informational reality
+- [EPILOGUS](https://emotionalfield.org/en/books/structura/epilogus/): Continuum
+- [INDEX SYMBOLICUS](https://emotionalfield.org/en/books/structura/index-symbolicus/): Notation
+- [BIBLIOGRAPHIA](https://emotionalfield.org/en/books/structura/bibliographia/): Sources
+- [Lexicon](https://emotionalfield.org/en/lexicon/): 75 notions, one page each; [Russian](https://emotionalfield.org/ru/lexicon/)
+- [Laboratorium](https://emotionalfield.org/en/laboratorium/): 22 computational experiments; models, not empirical evidence for EF
+- [Plates and figures](https://emotionalfield.org/en/science-art/)
+- [Text of both editions by section, JSON](https://emotionalfield.org/archive/structura/nova-editio/structura_text.json)
+- [Archive with SHA-256 checksums](https://emotionalfield.org/archive/)
+
+## Science Art and other books
 - [Science Art](https://emotionalfield.org/science-art/): twelve calculated sheets; illustrations, not evidence for EF
-- [EF Editions](https://emotionalfield.org/editions/): nine books, in preparation
+- [EF Editions](https://emotionalfield.org/editions/): nine books; STRUCTURA is published, eight are in preparation
 
 ## Previous editions, unchanged
 - EF v4.0: [text](https://emotionalfield.org/theory/), [fourteen laws](https://emotionalfield.org/laws/), [predictions](https://emotionalfield.org/predictions/), [glossary](https://emotionalfield.org/glossary/)

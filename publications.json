@@ -1,6 +1,6 @@
 {
  "source": "EF Master System / PUBLICATION_REGISTER",
- "generated": "2026-12-22",
+ "generated": "2026-12-26",
  "author": {
   "name": "Elena Pavlova",
   "orcid": "https://orcid.org/0009-0008-0372-166X"
@@ -34,6 +34,30 @@
      "files": {
       "en": "https://emotionalfield.org/publications/structural-organization/EF_v5_0_Structural_Organization_of_Reality_EN.pdf",
       "ru": "https://emotionalfield.org/publications/structural-organization/EF_v5_0_Structural_Organization_of_Reality_RU.pdf"
+     }
+    }
+   ]
+  },
+  {
+   "id": "books",
+   "label": "Books",
+   "items": [
+    {
+     "id": "STRUCTURA",
+     "title": "STRUCTURA. Nova Editio. The Architecture of Reality",
+     "title_ru": "STRUCTURA. Nova Editio. Архитектура организации реальности",
+     "version": "Nova Editio",
+     "date": "2026-12-21",
+     "doi": "10.5281/zenodo.25477777",
+     "concept_doi": "10.5281/zenodo.25477776",
+     "license": "CC BY-NC-ND 4.0",
+     "read": {
+      "en": "https://emotionalfield.org/en/books/structura/",
+      "ru": "https://emotionalfield.org/ru/books/structura/"
+     },
+     "files": {
+      "en": "https://emotionalfield.org/archive/structura/nova-editio/STRUCTURA_EN_NOVA_EDITIO_DIGITAL.pdf",
+      "ru": "https://emotionalfield.org/archive/structura/nova-editio/STRUCTURA_RU_NOVA_EDITIO_DIGITAL.pdf"
      }
     }
    ]

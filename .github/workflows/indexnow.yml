@@ -1,0 +1,13 @@
+# Tells IndexNow search engines (Bing, Yandex and others) about pages changed on the latest sitemap date, after each Pages build.
+name: IndexNow
+on:
+  page_build:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 _build/indexnow.py

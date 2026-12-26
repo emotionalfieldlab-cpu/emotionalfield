@@ -1,0 +1,101 @@
+/* STRUCTURA on emotionalfield.org: book, lexicon, laboratorium, plates. Loaded after ef5.css. */
+@font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-Regular.woff2) format('woff2')}
+@font-face{font-family:Onest;font-weight:700;font-display:swap;src:url(fonts/onest-Bold.woff2) format('woff2')}
+@font-face{font-family:"Fira Math";font-display:swap;src:url(fonts/fira-math.woff2) format('woff2')}
+math{font-family:"Fira Math",math}
+.e-fg{grid-template-columns:1.4fr repeat(4,1fr)}
+.sub{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 clamp(40px,6vw,88px);font-size:17px}.sub a{text-decoration:none;color:#CFCCC5}.sub a:hover{color:#fff;text-decoration:underline}.sub a[aria-current]{color:#fff;box-shadow:0 2px 0 #B8D4F0}
+.sthead{padding-top:36px}.sthead .bar{background:var(--c,#B8D4F0)}.sthead h1 small{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:400;margin-top:.7em}.sthead .split{align-items:end}.sthead .plate{margin:0}.sthead .plate img{width:100%;max-width:440px;margin-left:auto}.sthead figcaption b,.labs figcaption b{font-size:inherit;letter-spacing:0}.sthead .plate figcaption{max-width:440px;margin-left:auto;font-size:15px;color:#CFCCC5;display:block}.et{font-size:17px;color:#CFCCC5;margin:0}
+.sthead h1{font-size:clamp(40px,6vw,88px);overflow-wrap:anywhere}html[lang=ru] .sthead h1{font-size:clamp(36px,5.6vw,82px)}
+.bk{max-width:none}.bk>*{max-width:41em}.bk>figure,.bk>.tw{max-width:900px}.bk>h2:first-child,.bk>section:first-child h2{margin-top:0}.bk h2 .no{display:block;font-size:18px;font-weight:400;letter-spacing:0;margin-bottom:10px}.bk h2 small,.bk h3 small{display:block;font-size:.55em;line-height:1.25;letter-spacing:-.01em;font-weight:400;margin-top:.4em}.bk h3{font-size:25px;letter-spacing:-.025em;margin:2em 0 .7em}
+.bk figure{margin:2.4em 0}.bk figure img,.gal img{width:100%}.bk figure.plate{max-width:560px}.bk figcaption,.gal figcaption{display:block;font-size:16px;line-height:1.45;margin-top:12px}.bk figcaption b,.gal figcaption b{font-size:inherit;letter-spacing:0}.bk ul{padding-left:1.2em}.bk li{margin-bottom:.4em}.bk p a,.bk .rel a{text-decoration-color:#1115}.bk a:hover{text-decoration-color:currentColor}
+.bk .eq{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:1.3em 0;font-size:20px;overflow-x:auto;overflow-y:hidden;padding:4px 0}.bk .eq p{margin:0}.bk .eq .n{color:#5F5C57;font-size:15px}.bk .eq.key{border-top:3px solid;border-bottom:1px solid;padding:18px 0;font-size:24px}
+.bk .acc{font-size:clamp(23px,2.2vw,30px);font-weight:700;line-height:1.22;letter-spacing:-.025em;margin:1.7em 0;border-top:8px solid var(--c,#B8D4F0);padding-top:18px;text-wrap:balance}.bk .lab{background:var(--c,#B8D4F0);padding:12px 18px;font-weight:700}
+.bk table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4;border-bottom:1px solid}.bk caption{text-align:left;padding-bottom:12px}.bk th,.bk td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-top:1px solid #11111155}.bk thead th{border-top:1px solid #111}.bk td p,.bk th p{margin:0}.bk .bib{padding-left:2.2em;font-size:16px;line-height:1.45}.bk .bib li{margin-bottom:.8em;overflow-wrap:anywhere}
+.bk .rel{font-size:16px;display:block}.toc small{display:none}
+.chs{list-style:none;margin:0;padding:0;border-bottom:1px solid}.chs>li{border-top:1px solid;padding:22px 0 24px;display:grid;grid-template-columns:72px 5fr 6fr;gap:8px clamp(16px,3vw,48px)}.chs .no{font-size:18px;padding-top:.5em}.chs .no:before{content:"";display:block;width:36px;height:8px;background:var(--c);margin-bottom:10px;box-shadow:0 0 0 1px #0002}.chs .z:before{display:none}.chs h3{font-size:clamp(27px,3.1vw,46px);line-height:1.04;letter-spacing:-.04em;overflow-wrap:anywhere}.chs h3 a{text-decoration:none}.chs h3 a:hover{text-decoration:underline}.chs p{margin:6px 0 0;font-size:18px;line-height:1.35}.chs summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}.chs summary::-webkit-details-marker{display:none}.chs ol{list-style:none;padding:0;margin:0;font-size:16px;line-height:1.4}.chs li li{padding:5px 0}.chs li li a{text-decoration:none}.chs li li a:hover{text-decoration:underline}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}.doors a{border-top:2px solid;padding-top:18px;text-decoration:none;display:grid;gap:10px;align-content:start}.doors b{font-size:clamp(26px,2.8vw,42px);line-height:1.05;letter-spacing:-.035em;overflow-wrap:anywhere}.doors a:hover b{text-decoration:underline;text-decoration-thickness:2px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:48px clamp(18px,2.4vw,36px);margin:0}.gal figure{margin:0;min-width:0}.gal.f{grid-template-columns:repeat(3,1fr)}.gal .cr{display:block;font-size:14px;color:#5F5C57;margin-top:6px}.gch{border-top:1px solid;padding-top:26px;margin-top:72px}.gch h2{margin-bottom:32px}.gch h2 a{text-decoration:none}
+.labs article{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,5vw,80px);border-top:1px solid;padding:28px 0 48px}.labs h3{font-size:clamp(24px,2.5vw,38px);line-height:1.08;letter-spacing:-.035em;margin:10px 0 14px}.labs h3 a{text-decoration:none}.labs h3 a:hover{text-decoration:underline}.labs p{margin:0 0 14px}.labs .no{display:inline-block;background:var(--c);padding:4px 10px;font-weight:700;font-size:16px}.labs figure{margin:0;min-width:0}.labs figcaption{display:block;font-size:15px}
+.tdef{font-size:clamp(20px,1.7vw,24px);line-height:1.45;max-width:34em}.tdef p{margin:0 0 .9em}.secs{list-style:none;margin:0;padding:0;border-bottom:1px solid}.secs li{border-top:1px solid;padding:13px 0;display:grid;grid-template-columns:4.2em 1fr;gap:12px}.secs a{text-decoration:none}.secs a:hover{text-decoration:underline}.secs small{display:block;color:#5F5C57}.stat{border-left:8px solid #B8D4F0;padding-left:20px;max-width:44em}.sums{font-size:15px;overflow-wrap:anywhere;min-width:14em}
+.band.next2{padding:64px 0}
+@media(min-width:1181px){.sub{display:none}.sthead{padding-top:clamp(72px,8vw,120px)}.bookhero{padding-top:72px}}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(3,1fr)}.gal.f{grid-template-columns:1fr 1fr}.e-fg{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.sthead .plate img,.sthead .plate figcaption{margin-left:0}.sthead .plate img{max-width:300px}.chs>li{grid-template-columns:52px minmax(0,1fr)}.chs details{grid-column:2}.doors,.labs article{grid-template-columns:minmax(0,1fr)}.gal,.gal.f{grid-template-columns:1fr 1fr;gap:32px 16px}.gal figcaption{font-size:14px}.toc{max-height:250px;overflow:auto}.bk .eq{font-size:17px}.bk .eq.key{font-size:19px}}
+@media(max-width:560px){.gal.f,.e-fg{grid-template-columns:1fr}.bk table{font-size:15px}}
+@media print{.sub,.pn{display:none}}
+/* Alignment */
+mtable.right-align mtd,
+mtable mtd.right-align,
+mtable.left-align mtd.right-align,
+mtable.aligned mtd:nth-child(odd) {
+  justify-items: end;
+  text-align: right;
+}
+mtable.cases mtd,
+mtable.left-align mtd,
+mtable mtd.left-align,
+mtable.aligned mtd:nth-child(even),
+math:is(:not([display])) > mtable.multiline-equation mtd {
+  justify-items: start;
+  text-align: left;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.left-flush {
+  padding-left: 0;
+}
+mtable.cases mtd,
+mtable.aligned mtd,
+mtable mtd.flushed,
+mtable mtd.right-flush {
+  padding-right: 0;
+}
+
+/* Tables */
+mtable {
+  math-style: inherit;
+}
+mtd {
+  math-depth: auto-add;
+  math-style: compact;
+  math-shift: compact;
+}
+
+/* Equations */
+mtable.multiline-equation mtd {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+  padding: 0;
+}
+math > mtable.multiline-equation mtr:not(:last-child) mtd {
+  padding-bottom: 0.5em;
+}
+
+/* Fractions */
+mfrac {
+  padding-inline: 0;
+  margin-inline: 0.1em;
+}
+
+/* Accents */
+mover[accent="true" i] > :first-child {
+  font-feature-settings: "dtls";
+}
+mover.dotted[accent="true" i] > :first-child {
+  font-feature-settings: "dtls" 0;
+}
+
+/* Other rules for scriptlevel, displaystyle and math-shift */
+munder > :nth-child(2),
+munderover > :nth-child(2) {
+  math-shift: compact
+}
+munder[accentunder="true" i] > :not(:first-child),
+mover[accent="true" i] > :not(:first-child) {
+  math-depth: inherit;
+  math-style: inherit;
+  math-shift: inherit;
+}
