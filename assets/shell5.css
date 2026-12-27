@@ -10,3 +10,4 @@
 body h1{font-weight:700;letter-spacing:-.045em;line-height:1}body h2{font-weight:700;letter-spacing:-.035em}body h3{font-weight:700;letter-spacing:-.02em}body .lead,body .prose{font-weight:400}body{background:#111;font-weight:400}.earlier{background:#B8D4F0!important;color:#111!important;border:0!important}.earlier p,.earlier a{color:#111!important}.earlier a{text-decoration:underline;text-underline-offset:3px}
 .e-lang{display:flex;gap:4px;margin-left:4px}.e-lang a{color:#CFCCC5;text-decoration:none;padding:8px 7px;font-size:15px}.e-lang a[aria-current]{color:#fff}
 @media(max-width:1180px){.e-links{display:none}.e-menu{display:block}.e-nav .e-w{gap:18px}}@media(max-width:430px){.e-nav .e-w{gap:10px}.e-brand{gap:9px;font-size:14.5px}.e-brand svg{height:22px}.e-lang{gap:0}.e-lang a{padding:8px 5px;font-size:14px}.e-menu summary{font-size:15px}}@media(max-width:350px){.e-brand{font-size:12.5px}}
+.e-links a{white-space:nowrap}
