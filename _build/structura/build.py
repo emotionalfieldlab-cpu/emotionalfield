@@ -11,6 +11,7 @@ BASE = 'https://emotionalfield.org'
 DOI, CONCEPT, CORE = '10.5281/zenodo.25477777', '10.5281/zenodo.25477776', '10.5281/zenodo.25477785'
 DATE = '2026-12-21'
 UPDATED = '2026-12-26'
+LEX_UPDATED = '2026-12-27'
 LIC = 'https://creativecommons.org/licenses/by-nc-nd/4.0/'
 ARCH = '/archive/structura/nova-editio/'
 SIZES = json.loads((HERE / 'image-sizes.json').read_text())
@@ -30,7 +31,8 @@ T = {
   cite='Cite', citation=f'Pavlova, E. (2026). STRUCTURA. Nova Editio. The Architecture of Reality. EF Editions. https://doi.org/{DOI}', rel='Related notions', where='In the book', defi='Definition', terms='Notions in this chapter', all75='All notions', difs='Boundaries between terms',
   plates='Plates', figs='Figures', plate='plate', ed='Edition and archive', arch='Files, checksums and version history', credit='© Elena Pavlova, CC BY-NC-ND 4.0', back='Contents of the book', langs=('English', 'Русский'), pages=303, fulltext='Full text',
   nav=[('/en/books/structura/', 'STRUCTURA'), ('/en/lexicon/', 'Lexicon'), ('/en/laboratorium/', 'Laboratorium'), ('/en/science-art/', 'Science Art')],
-  tdesc='{la}, {na}: ', tt='{la}: {na}. Definition', from_='From the book', rights='All texts and illustrations: © Elena Pavlova, CC BY-NC-ND 4.0.'),
+  tdesc='{la}, {na}: ', tt='{la}: {na}. Definition', from_='From the book', rights='All texts and illustrations: © Elena Pavlova, CC BY-NC-ND 4.0.',
+  gl='Glossary of EF v5.0', glset='These are the notions as the book STRUCTURA uses them. The canonical terms of the theory are in the {g}.', glterm='Definition from the book STRUCTURA. Canonical term of the core: {g}.', glnone='Definition from the book STRUCTURA. The canonical terms of the core are in the {g}.'),
  'ru': dict(locale='ru_RU', other='en', sub='Архитектура организации реальности', author='Елена Павлова', book='Книга', lex='Словарь', lab='Лаборатория', art='Science Art',
   desc='Полный текст книги Елены Павловой о том, как движение, плотность и скорость образуют форму, как форма сохраняется, меняется и передаётся.',
   lead='Книга о том, как движение, плотность и скорость образуют форму, как форма сохраняется, меняется и передаётся.',
@@ -40,7 +42,8 @@ T = {
   cite='Цитировать', citation=f'Павлова Е. STRUCTURA. Nova Editio. Архитектура организации реальности. EF Editions, 2026. https://doi.org/{DOI}', rel='Связанные понятия', where='В книге', defi='Определение', terms='Понятия этой главы', all75='Все понятия', difs='Границы между терминами',
   plates='Листы', figs='Рисунки', plate='лист', ed='Издание и архив', arch='Файлы, контрольные суммы и история редакций', credit='© Елена Павлова, CC BY-NC-ND 4.0', back='Содержание книги', langs=('English', 'Русский'), pages=310, fulltext='Полный текст',
   nav=[('/ru/books/structura/', 'STRUCTURA'), ('/ru/lexicon/', 'Словарь'), ('/ru/laboratorium/', 'Лаборатория'), ('/ru/science-art/', 'Science Art')],
-  tdesc='{la}, {na}: ', tt='{la}, {na}. Определение', from_='Из книги', rights='Все тексты и иллюстрации: © Елена Павлова, CC BY-NC-ND 4.0.'),
+  tdesc='{la}, {na}: ', tt='{la}, {na}. Определение', from_='Из книги', rights='Все тексты и иллюстрации: © Елена Павлова, CC BY-NC-ND 4.0.',
+  gl='глоссарии EF v5.0', glset='Здесь понятия даны так, как они используются в книге STRUCTURA. Канонические термины теории собраны в {g} (на английском).', glterm='Определение из книги STRUCTURA. Канонический термин ядра: {g} (на английском).', glnone='Определение из книги STRUCTURA. Канонические термины ядра собраны в {g} (на английском).'),
 }
 PERSON = json.loads(re.search(r'\{"@type": "Person", "@id".*?"url": "https://emotionalfield.org/about/"\}', (ROOT / 'index.html').read_text())[0])
 HOME = (ROOT / 'index.html').read_text()
@@ -193,6 +196,11 @@ def footer(l):
 def with_book_nav(t):
     t = t.replace(ST_NAV + '\n', '')
     return t.replace('<nav aria-label="EF v5.0"><b>', ST_NAV + '\n<nav aria-label="EF v5.0"><b>', 1)
+MENU = '<a href="/en/books/structura/">STRUCTURA</a><a href="/theory/v5/"'
+def with_menu(t):
+    """The book comes first in the main menu of every page outside /en and /ru."""
+    t = re.sub(r'(<nav (?:class="e-links" )?aria-label="Main">)<a href="/theory/v5/"', lambda m: m[1] + MENU, t)
+    return re.sub(r'(<nav aria-label="Main">(?:(?!</nav>).)*<a href="/glossary/v5/"[^>]*>)Glossary</a>', r'\1Glossary of EF v5.0</a>', t)
 def subnav(l, cur):
     q = T[l]
     return '<nav class="sub" aria-label="STRUCTURA">' + ''.join(f'<a href="{u}"{" aria-current=page" if k == cur else ""}>{n}</a>' for k, (u, n) in zip(('book', 'lex', 'lab', 'art'), [(book_url(l), 'STRUCTURA'), (f'/{l}/lexicon/', q['lex']), (f'/{l}/laboratorium/', q['lab']), (f'/{l}/science-art/', q['art'])])) + '</nav>'
@@ -300,6 +308,12 @@ def build_book(l):
         if hero: ch['image'] = f'{BASE}/assets/structura/{hero["key"]}-1280.webp'
         g = [ch, book_ld(l), crumbs([home, (c['la'], me)])] + [image_ld(f['key'], f['lab'], f['alt'], l, me) for f in figs]
         page(l, f'books/structura/{s}', f'{c["la"]}. {c["name"]} | STRUCTURA' + (f', {q["author"]}' if s == 'epilogus' else ''), desc, body, g, s if s in CH else 'book', COLOR.get(s, '#B8D4F0'))
+CANON = dict(re.findall(r'<div id="([^"]+)"><dt><a [^>]*>([^<]+)</a>', (ROOT / 'glossary/v5/index.html').read_text()))
+def canon(l, slug=None):
+    """Tells the lexicon of the book from the canonical glossary of the core and links the two."""
+    q = T[l]; h = ' hreflang="en"' if l == 'ru' else ''
+    if slug in CANON: return q['glterm'].format(g=f'<a href="/glossary/v5/#{slug}"{h}>{CANON[slug]}, EF v5.0</a>')
+    return q['glnone' if slug else 'glset'].format(g=f'<a href="/glossary/v5/"{h}>{q["gl"]}</a>')
 def build_lexicon(l):
     q = T[l]; ts = TERMS[l]; by = {t['la']: t for t in ts}; u = f'/{l}/lexicon/'; home = ('STRUCTURA', book_url(l))
     out = ''; g0 = None
@@ -311,7 +325,7 @@ def build_lexicon(l):
     out += '</dl>'
     dist = BOOK[l]['lexicon']['body']; dist = dist[dist.index('<h2>DISTINCTIO'):]
     dist = re.sub(r'<h2>.*?</h2>', '', dist, count=1, flags=re.S).replace('<div class="tw">', '<div class="tw" tabindex="0">')
-    body = f'<section class="band ink sthead"><div class="e-w">{subnav(l, "lex")}<h1>LEXICON<small>{q["lexl"]}</small></h1></div></section><section class="band paper"><div class="e-w"><div style="margin-top:-96px">{out}</div></div></section><section class="band paper edge" id="distinctio"><div class="e-w"><div class="split t"><h2 class="sm">{q["difs"]}</h2><div class="text bk">{dist}</div></div></div></section>'
+    body = f'<section class="band ink sthead"><div class="e-w">{subnav(l, "lex")}<h1>LEXICON<small>{q["lexl"]}</small></h1><p class="canon">{canon(l)}</p></div></section><section class="band paper"><div class="e-w"><div style="margin-top:-96px">{out}</div></div></section><section class="band paper edge" id="distinctio"><div class="e-w"><div class="split t"><h2 class="sm">{q["difs"]}</h2><div class="text bk">{dist}</div></div></div></section>'
     sid = BASE + u + '#set'
     tset = {'@type': 'DefinedTermSet', '@id': sid, 'name': 'STRUCTURA. Lexicon', 'url': BASE + u, 'inLanguage': l, 'author': {'@id': PERSON['@id']}, 'license': LIC, 'isPartOf': {'@id': BASE + book_url(l) + '#book'}, 'about': {'@id': EF['@id']}, 'hasDefinedTerm': [{'@type': 'DefinedTerm', '@id': f'{BASE}{u}{t["slug"]}/#term', 'name': t['la'], 'url': f'{BASE}{u}{t["slug"]}/'} for t in ts]}
     title = {'en': 'Lexicon: 75 notions of STRUCTURA with definitions', 'ru': 'Словарь: 75 понятий STRUCTURA с определениями'}[l]
@@ -325,7 +339,7 @@ def build_lexicon(l):
         pv, nx = ts[k - 1] if k else None, ts[k + 1] if k + 1 < len(ts) else None
         a = lambda x, w: f'<a href="{u}{x["slug"]}/"><small>{w}</small>{x["la"]}</a>' if x else '<span></span>'
         body = (f'<section class="band ink sthead"><div class="e-w">{subnav(l, "lex")}<h1>{t["la"]}<small>{esc(t["name"])}</small></h1></div></section>'
-          f'<section class="band paper"><div class="e-w"><div class="split"><div><h2 class="sm">{q["defi"]}</h2><div class="tdef text bk">{t["body"]}</div></div>' + (f'<div><h2 class="sm">{q["where"]}</h2><ol class="secs">{secs}</ol></div>' if secs else '') + '</div></div></section>'
+          f'<section class="band paper"><div class="e-w"><div class="split"><div><h2 class="sm">{q["defi"]}</h2><div class="tdef text bk">{t["body"]}</div><p class="canon">{canon(l, t["slug"])}</p></div>' + (f'<div><h2 class="sm">{q["where"]}</h2><ol class="secs">{secs}</ol></div>' if secs else '') + '</div></div></section>'
           + (f'<section class="band blue"><div class="e-w"><h2 class="sm">{q["rel"]}</h2><div class="doors" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">{rel}</div></div></section>' if rel else '')
           + f'<section class="band ink next2"><div class="e-w"><nav class="pn" aria-label="{q["lex"]}">{a(pv, q["prev"])}{a(nx, q["next"])}</nav><p class="next"><a href="{u}#{t["slug"]}">{q["all75"]}</a></p></div></section>')
         df = plain(re.search(r'<p>(.*?)</p>', t['body'], re.S)[1])
@@ -343,10 +357,10 @@ def build_lab(l):
     page(l, 'laboratorium', {'en': 'Laboratorium: computational experiments of STRUCTURA', 'ru': 'Лаборатория: вычислительные эксперименты STRUCTURA'}[l] + f', {q["author"]}', clip(lead + ' ' + '; '.join(x['name'] for x in LABS[l])), body, g, 'laboratorium')
 def build_art(l):
     q = T[l]; u = f'/{l}/science-art/'; pl = [f for s in CH for f in FIGS[l][s] if f['plate']]; fg = [f for s in CH for f in FIGS[l][s] if not f['plate']]
-    def item(f, sizes):
+    def item(f, sizes, eager=False):
         href = f'{book_url(l, f["ch"])}#{f["id"]}'
-        return f'<figure id="{f["id"]}"><a href="{href}">{figure_html(f, sizes, a=False)}</a><figcaption><b><a href="{href}">{f["lab"]}</a></b> {f["cap"]}<span class="cr">{q["credit"]}</span></figcaption></figure>'
-    out = f'<h2>{q["plates"]}</h2><div class="gal" style="margin-top:48px">' + ''.join(item(f, '(max-width:800px) 45vw, 320px') for f in pl) + '</div>'
+        return f'<figure id="{f["id"]}"><a href="{href}">{figure_html(f, sizes, eager, a=False)}</a><figcaption><b><a href="{href}">{f["lab"]}</a></b> {f["cap"]}<span class="cr">{q["credit"]}</span></figcaption></figure>'
+    out = f'<h2>{q["plates"]}</h2><div class="gal" style="margin-top:48px">' + ''.join(item(f, '(max-width:800px) 45vw, 320px', f is pl[0]) for f in pl) + '</div>'
     for s in CH:
         out += f'<section class="gch"><h2 class="sm"><a href="{book_url(l, s)}">{BOOK[l][s]["la"]}. {esc(BOOK[l][s]["name"])}</a></h2><div class="gal f">' + ''.join(item(f, '(max-width:560px) 90vw, (max-width:1000px) 45vw, 430px') for f in FIGS[l][s] if not f['plate']) + '</div></section>'
     lead = q['artl'].format(p=len(pl), f=len(fg))
@@ -411,14 +425,14 @@ def sitemap():
             s = path.split('/')[-1]; im = ''
             if path.startswith('books') and s in CH: im = ''.join(f'<image:image><image:loc>{BASE}/assets/structura/{x["key"]}-{SIZES[x["key"]][0]}.webp</image:loc></image:image>' for x in FIGS[l][s])
             if path == 'books/structura': im = f'<image:image><image:loc>{BASE}/assets/structura/cover-{l}-960.webp</image:loc></image:image>'
-            new.append(f'<url><loc>{BASE}{d[l]}</loc><lastmod>{UPDATED}</lastmod>{alts}{im}</url>')
+            new.append(f'<url><loc>{BASE}{d[l]}</loc><lastmod>{LEX_UPDATED if path.startswith("lexicon") else UPDATED}</lastmod>{alts}{im}</url>')
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(keep + new) + '\n</urlset>\n')
 def footers():
     n = 0
     for f in [*ROOT.rglob('index.html'), ROOT / '404.html']:
         rel = f.relative_to(ROOT).parts
         if rel[0] in ('en', 'ru', 'archive', '_build', '.git'): continue
-        t = f.read_text(); u = with_book_nav(t)
+        t = f.read_text(); u = with_menu(with_book_nav(t))
         if u != t: f.write_text(u)
         n += ST_NAV in u
     for c in ('ef5.css', 'shell5.css'):
