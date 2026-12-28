@@ -7,3 +7,4 @@
 
 A published edition is never replaced: a new edition gets a new folder in `/archive/structura/`.
 Print PDFs and Typst sources are in the publication package, not on the site.
+- `cover_series.js`: the cover in the 5:8 format of the series (`cover-series-en-*.webp`), used only in rows with the other covers.
