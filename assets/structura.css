@@ -1,8 +1,9 @@
 /* STRUCTURA on emotionalfield.org: book, lexicon, laboratorium, plates. Loaded after ef5.css. */
 @font-face{font-family:Onest;font-weight:400;font-display:swap;src:url(fonts/onest-Regular.woff2) format('woff2')}
 @font-face{font-family:Onest;font-weight:700;font-display:swap;src:url(fonts/onest-Bold.woff2) format('woff2')}
-@font-face{font-family:"Fira Math";font-display:swap;src:url(fonts/fira-math.woff2) format('woff2')}
-math{font-family:"Fira Math",math}
+@font-face{font-family:"Fira Math";font-display:swap;src:url(fonts/fira-math-2.woff2) format('woff2')}
+@font-face{font-family:"EF Script";font-display:swap;src:url(fonts/ef-script.woff2) format('woff2');unicode-range:U+210B-2133,U+1D49C-1D4B5}
+math{font-family:"Fira Math","EF Script",math}
 .e-fg{grid-template-columns:1.4fr repeat(4,1fr)}
 .sub{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 clamp(40px,6vw,88px);font-size:17px}.sub a{text-decoration:none;color:#CFCCC5}.sub a:hover{color:#fff;text-decoration:underline}.sub a[aria-current]{color:#fff;box-shadow:0 2px 0 #B8D4F0}
 .sthead{padding-top:36px}.sthead .bar{background:var(--c,#B8D4F0)}.sthead h1 small{display:block;font-size:clamp(20px,2.3vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:400;margin-top:.7em}.sthead .split{align-items:end}.sthead .plate{margin:0}.sthead .plate img{width:100%;max-width:440px;margin-left:auto}.sthead figcaption b,.labs figcaption b{font-size:inherit;letter-spacing:0}.sthead .plate figcaption{max-width:440px;margin-left:auto;font-size:15px;color:#CFCCC5;display:block}.et{font-size:17px;color:#CFCCC5;margin:0}

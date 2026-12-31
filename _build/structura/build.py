@@ -3,6 +3,7 @@ python3 _build/structura/build.py   writes book, lexicon, laboratorium and scien
 updates sitemap.xml, footers of all pages and the archive register. No dependencies. Idempotent.
 Input: source/{en,ru}/*.html (text of the final edition, verbatim), image-sizes.json, structura.css."""
 import datetime, hashlib, html, json, re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -12,6 +13,7 @@ DOI, CONCEPT, CORE = '10.5281/zenodo.25477777', '10.5281/zenodo.25477776', '10.5
 DATE = '2026-12-21'
 UPDATED = '2026-12-26'
 LEX_UPDATED = '2026-12-27'
+MATH_UPDATED = '2026-12-31'  # pages with formulas
 LIC = 'https://creativecommons.org/licenses/by-nc-nd/4.0/'
 ARCH = '/archive/structura/nova-editio/'
 SIZES = json.loads((HERE / 'image-sizes.json').read_text())
@@ -75,6 +77,30 @@ def img(key, alt, cls='', eager=False, sizes='(max-width:800px) 90vw, 900px'):
 # ---------- read the edition ----------
 # Browsers place a combining accent off its letter in MathML; the spacing form of the same accent is centred.
 ACCENT = {'\u0302': '\u02c6', '\u0303': '\u02dc', '\u0304': '\u00af', '\u0307': '\u02d9', '\u0308': '\u00a8'}
+# Safari and Chrome read the same formula differently. The signs stay as in the edition; only attributes and nesting change:
+# accents are set as accents, brackets around one line keep their size, function names add no space inside an index.
+SCRIPTS_ML = ('msub', 'msup', 'msubsup')
+def flat(e): return e.tag in ('mi', 'mn', 'mo', 'mtext', 'mspace') or (e.tag == 'mrow' or e.tag == 'mover' and e.get('accent')) and all(map(flat, e))
+def mathml(m):
+    r = ET.fromstring(m[0])
+    def walk(e):
+        for i, c in enumerate(list(e)):
+            walk(c)
+            if c.tag in ('msup', 'msubsup') and c[-1].text == '\u0308':  # a second derivative, set in the source as a superscript
+                o = ET.Element('mover', accent='true'); o.append(c[0]); o.append(c[-1]); c[-1].text = '\u00a8'; c[-1].set('stretchy', 'true')
+                if c.tag == 'msup': o.tail = c.tail; e[i] = c = o
+                else: k = c[1]; t = c.tail; c.clear(); c.tag = 'msub'; c.tail = t; c.extend([o, k])
+        if e.tag == 'mover' and e.get('accent') and e[1].tag == 'mo': e[1].set('stretchy', 'true')
+        if e.tag in SCRIPTS_ML:
+            for c in e[1:]:
+                if c.tag == 'mo': c.set('lspace', '0em'); c.set('rspace', '0em')
+        if e.tag == 'mrow' and len(e) > 2 and e[0].tag == e[-1].tag == 'mo' and e[0].text in list('([{|') and all(map(flat, e[1:-1])):
+            e[0].set('stretchy', 'false'); e[-1].set('stretchy', 'false')
+        for i, c in reversed(list(enumerate(e))):
+            if c.tag in (*SCRIPTS_ML, 'munder') and c[0].tag == 'mo' and (c[0].text or '').isalpha() and c[0].get('rspace', '0em') != '0em':
+                e.insert(i + 1, ET.Element('mspace', width=c[0].get('rspace'))); c[0].set('rspace', '0em')
+    walk(r)
+    return ET.tostring(r, encoding='unicode', short_empty_elements=True).replace(' />', '/>')
 def load(l):
     B = {}
     for s in ORDER:
@@ -82,6 +108,7 @@ def load(l):
         t = re.sub(r'id="fig-Fig-\s', 'id="fig-', t)
         t = t.replace('<span style="white-space: pre-wrap">&#x20;</span>', '')
         t = re.sub(r'(<mo[^>]*>)([\u0302\u0303\u0304\u0307\u0308])(</mo></mover>)', lambda m: m[1] + ACCENT[m[2]] + m[3], t)
+        t = re.sub(r'<math.*?</math>', mathml, t, flags=re.S)
         h1 = re.search(r'<h1>(.*?)</h1>', t, re.S)
         la, ru = re.match(r'(.*?)\s*<small>(.*?)</small>', h1[1], re.S).groups()
         body = t[h1.end():]
@@ -425,7 +452,7 @@ def sitemap():
             s = path.split('/')[-1]; im = ''
             if path.startswith('books') and s in CH: im = ''.join(f'<image:image><image:loc>{BASE}/assets/structura/{x["key"]}-{SIZES[x["key"]][0]}.webp</image:loc></image:image>' for x in FIGS[l][s])
             if path == 'books/structura': im = f'<image:image><image:loc>{BASE}/assets/structura/cover-{l}-960.webp</image:loc></image:image>'
-            new.append(f'<url><loc>{BASE}{d[l]}</loc><lastmod>{LEX_UPDATED if path.startswith("lexicon") else UPDATED}</lastmod>{alts}{im}</url>')
+            new.append(f'<url><loc>{BASE}{d[l]}</loc><lastmod>{MATH_UPDATED if "<math" in (ROOT / d[l].strip("/") / "index.html").read_text() else LEX_UPDATED if path.startswith("lexicon") else UPDATED}</lastmod>{alts}{im}</url>')
     f.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(keep + new) + '\n</urlset>\n')
 def footers():
     n = 0
