@@ -44,6 +44,7 @@ words = 0
 for l in ('en', 'ru'):
     for src in (H / f'source/{l}').glob('*.html'):
         s = re.sub(r'<mo[^>]*>[^<]</mo></mover>', lambda m: m[0].translate(accents), src.read_text())
+        s = re.sub(r'(<mn>\d+</mn>|</mi>)<mo>\u0308</mo>(?=</msub?sup>|</msup>)', lambda m: ('\u00a8' + m[1]) if m[1] != '</mi>' else m[1] + '\u00a8', s)  # second derivatives: the dots stand over the letter
         if src.stem == 'lexicon':
             for sec in re.findall(r'<section class="lx".*?</section>', s, re.S):
                 slug = re.search(r'<h3>\d+\.\s*(.*?)\s*<small>', sec)[1].lower().replace(' ', '-')
